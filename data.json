@@ -1,7 +1,7 @@
 {
   "meta": {
     "resort": "Deer Valley",
-    "generated_at": "2026-12-12T11:49:03Z",
+    "generated_at": "2026-12-12T11:50:02Z",
     "latest_data_at": "2026-12-12T06:20:32.296000Z",
     "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
     "active_lift_count": 9,
