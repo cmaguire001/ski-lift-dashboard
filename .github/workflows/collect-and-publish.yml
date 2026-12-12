@@ -1,5 +1,5 @@
 # Place in PUBLIC dashboard repo at .github/workflows/collect-and-publish.yml
-# Secrets required in THIS repo: NEON_CONNECTION, OCCUSPACE_TOKEN
+# Secret required in THIS repo: NEON_CONNECTION only (token scraped from widget)
 # One long-running job per ski day: collect + export + commit every 15 min
 # during lift hours. Public repo = unlimited Actions minutes; a single
 # daily trigger avoids GitHub schedule throttling of */15 crons.
@@ -43,7 +43,6 @@ jobs:
       - name: Collect + publish loop
         env:
           NEON_CONNECTION: ${{ secrets.NEON_CONNECTION }}
-          OCCUSPACE_TOKEN: ${{ secrets.OCCUSPACE_TOKEN }}
           RUN_MINUTES: ${{ inputs.run_minutes || '600' }}
         run: |
           git config user.name "github-actions[bot]"

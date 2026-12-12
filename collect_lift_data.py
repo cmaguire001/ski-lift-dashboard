@@ -1,8 +1,10 @@
 """Collect current ski lift wait times from Occuspace into Neon Postgres.
 
-Secrets are read from the environment only:
-    OCCUSPACE_TOKEN   Authorization token for the Occuspace API
-    NEON_CONNECTION   Postgres connection string for the Neon database
+Only secret needed: NEON_CONNECTION (Postgres connection string).
+The Occuspace token is extracted at runtime from Deer Valley's public
+wait-times widget JS, exactly as a visitor's browser receives it, so
+token rotation does not break collection. OCCUSPACE_TOKEN env, if set,
+overrides extraction.
 
 Fails loudly (nonzero exit) if either variable is missing, if the API
 request fails, or if the database write fails. Inserts one row per lift
@@ -11,6 +13,7 @@ database is at or after the payload timestamp (dedupe).
 """
 
 import os
+import re
 import sys
 from datetime import datetime
 
@@ -18,6 +21,9 @@ import psycopg2
 import requests
 
 API_URL = "https://api.occuspace.io/v1/locations/944/now"
+WIDGET_JS_URL = (
+    "https://report.mtnfeed.com/dvLiftWaitTimes/public/js/deerValleyWinter.js"
+)
 
 INSERT_SQL = (
     "INSERT INTO lift_wait_times "
@@ -33,8 +39,20 @@ def require_env(name):
     return value
 
 
+def fetch_widget_token():
+    """Extract current Bearer token from Deer Valley's public widget JS."""
+    resp = requests.get(WIDGET_JS_URL, timeout=30)
+    resp.raise_for_status()
+    match = re.search(r'"Authorization"\s*:\s*"Bearer\s+([^"]+)"', resp.text)
+    if not match:
+        match = re.search(r"Bearer\s+([A-Za-z0-9._-]{20,})", resp.text)
+    if not match:
+        raise SystemExit("ERROR: no Bearer token found in widget JS.")
+    return match.group(1)
+
+
 def main():
-    token = require_env("OCCUSPACE_TOKEN")
+    token = os.environ.get("OCCUSPACE_TOKEN") or fetch_widget_token()
     conn_str = require_env("NEON_CONNECTION")
 
     headers = {"Authorization": f"Bearer {token}"}
