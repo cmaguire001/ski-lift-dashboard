@@ -17,9 +17,16 @@ Occuspace API ──► private collector repo (GitHub Actions, ~every 15 min)
 ```
 
 - `index.html` — single-file static dashboard, no build step. Fetches
-  `data.json`, renders open lifts with Deer Valley's wait buckets,
-  closed / sensor-offline lifts collapsed, a 7-day trend chart, and
-  busiest hours.
+  `data.json` and leads with trends: insight cards (busiest lift, peak
+  hour, today vs typical), today's per-lift curve against a typical
+  day, a 14-day day×hour heatmap, lift peaks, then current open lifts
+  with Deer Valley's wait buckets and closed / sensor-offline lifts
+  collapsed.
+- `collect_lift_data.py` records MtnPowder open/closed status with
+  each snapshot (status column added idempotently), so trend
+  aggregates can exclude closed-but-reporting lifts. Trend queries
+  cover canonical lifts only, reporting sensors, and lift hours
+  (08:30–16:30 Mountain); pre-status history is approximate.
 - `data.json` — snapshot exported from Neon by a scheduled Action in the
   private collector repo. Contains no credentials.
 - Database credentials live only in the private repo's Actions secrets.

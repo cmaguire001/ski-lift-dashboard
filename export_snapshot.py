@@ -184,7 +184,8 @@ def hourly_row_to_dict(row):
     """row: (hour_bucket, avg_percentage, avg_wait, samples)"""
     bucket, avg_pct, avg_wait, samples = row
     return {
-        "hour": bucket.isoformat() + "Z" if bucket is not None else None,
+        # Mountain-local hour bucket (no offset; UI labels it as such)
+        "hour": bucket.isoformat() if bucket is not None else None,
         "avg_percentage": _num(avg_pct),
         "avg_wait_count": _num(avg_wait),
         "samples": _int(samples),
@@ -192,18 +193,85 @@ def hourly_row_to_dict(row):
 
 
 def busiest_row_to_dict(row):
-    """row: (hour_of_day_utc, avg_percentage, avg_wait, samples)"""
+    """row: (hour_of_day_mountain, avg_percentage, avg_wait, samples)"""
     hour, avg_pct, avg_wait, samples = row
     return {
-        "hour_utc": _int(hour),
+        "hour_local": _int(hour),
+        "hour_utc": _int(hour),  # legacy key; value is Mountain hour
         "avg_percentage": _num(avg_pct),
         "avg_wait_count": _num(avg_wait),
         "samples": _int(samples),
     }
 
 
+
+def today_series_to_dict(rows):
+    """rows: (lift_name, local_ts, wait_count, percentage) for today.
+
+    Returns {lift: [{time, wait_count, percentage}, ...]} in time order.
+    """
+    series = {}
+    for lift_name, local_ts, wait_count, percentage in rows:
+        series.setdefault(lift_name, []).append(
+            {
+                "time": local_ts.strftime("%H:%M") if local_ts else None,
+                "wait_count": _int(wait_count),
+                "percentage": _num(percentage),
+            }
+        )
+    return series
+
+
+def typical_profile_to_dict(rows):
+    """rows: (lift_name, hour_local, avg_wait, avg_pct, samples).
+
+    Returns {lift: [{hour, avg_wait_count, avg_percentage, samples}]}.
+    """
+    profile = {}
+    for lift_name, hour, avg_wait, avg_pct, samples in rows:
+        profile.setdefault(lift_name, []).append(
+            {
+                "hour": _int(hour),
+                "avg_wait_count": _num(avg_wait),
+                "avg_percentage": _num(avg_pct),
+                "samples": _int(samples),
+            }
+        )
+    return profile
+
+
+def heatmap_row_to_dict(row):
+    """row: (local_date, hour_local, avg_wait, samples)"""
+    local_date, hour, avg_wait, samples = row
+    return {
+        "date": local_date.isoformat() if local_date else None,
+        "hour": _int(hour),
+        "avg_wait_count": _num(avg_wait),
+        "samples": _int(samples),
+    }
+
+
+def lift_summary_to_dict(row):
+    """row: (lift_name, peak_wait, peak_local_ts, avg_wait, samples,
+    share_wait_4plus) for today."""
+    lift_name, peak_wait, peak_ts, avg_wait, samples, share = row
+    return {
+        "name": lift_name,
+        "peak_wait_count": _int(peak_wait),
+        "peak_time": peak_ts.strftime("%H:%M") if peak_ts else None,
+        "avg_wait_count": _num(avg_wait),
+        "samples": _int(samples),
+        "share_wait_4plus": _num(share),
+    }
+
+
 def build_snapshot(
-    latest_rows, hourly_rows, busiest_rows, generated_at=None, lift_statuses=None
+    latest_rows,
+    hourly_rows,
+    busiest_rows,
+    generated_at=None,
+    lift_statuses=None,
+    trend_rows=None,
 ):
     """Assemble the snapshot dict from raw query rows. Pure function."""
     lifts = sort_lifts(
@@ -240,6 +308,30 @@ def build_snapshot(
         "lifts": lifts,
         "trend_7d_hourly": [hourly_row_to_dict(r) for r in hourly_rows],
         "busiest_hours": [busiest_row_to_dict(r) for r in busiest_rows],
+        "trends": build_trends(trend_rows or {}),
+    }
+
+
+def build_trends(trend_rows):
+    """Assemble trend payloads from raw query rows. Pure function.
+
+    All trend aggregates cover canonical lifts only (no Hub3/Summer/
+    Winter variants), reporting sensors, lift hours (08:30-16:30
+    Mountain), and lifts known open; pre-status history (status NULL)
+    is included and flagged via meta in the UI as approximate.
+    """
+    return {
+        "timezone": "America/Denver",
+        "today_by_lift": today_series_to_dict(trend_rows.get("today", [])),
+        "typical_by_lift": typical_profile_to_dict(
+            trend_rows.get("typical", [])
+        ),
+        "heatmap_14d": [
+            heatmap_row_to_dict(r) for r in trend_rows.get("heatmap", [])
+        ],
+        "lift_summary_today": [
+            lift_summary_to_dict(r) for r in trend_rows.get("summary", [])
+        ],
     }
 
 
@@ -254,30 +346,101 @@ FROM lift_wait_times
 ORDER BY lift_name, timestamp DESC
 """
 
-HOURLY_7D_SQL = """
+# Trend aggregates share one cleaned base: canonical lifts only,
+# reporting sensors, lift hours in Mountain time, and lifts not known
+# closed. {status_filter} is filled in once we know whether the
+# collector has added the status column yet.
+_TREND_BASE = """
+WITH base AS (
+    SELECT
+        lift_name,
+        wait_count,
+        percentage,
+        (timestamp AT TIME ZONE 'UTC'
+            AT TIME ZONE 'America/Denver') AS local_ts
+    FROM lift_wait_times
+    WHERE is_active
+      AND percentage IS NOT NULL
+      AND lift_name NOT LIKE '%Hub3'
+      AND lift_name NOT LIKE '%Summer'
+      AND lift_name NOT LIKE '%Winter'
+      {status_filter}
+      AND (timestamp AT TIME ZONE 'UTC'
+            AT TIME ZONE 'America/Denver')::time
+            BETWEEN TIME '08:30' AND TIME '16:30'
+)
+"""
+
+HOURLY_7D_SQL = _TREND_BASE + """
 SELECT
-    date_trunc('hour', timestamp) AS hour_bucket,
+    date_trunc('hour', local_ts) AS hour_bucket,
     AVG(percentage) AS avg_percentage,
     AVG(wait_count) AS avg_wait_count,
     COUNT(*) AS samples
-FROM lift_wait_times
-WHERE timestamp >= NOW() - INTERVAL '7 days'
-  AND is_active
+FROM base
+WHERE local_ts >= (NOW() AT TIME ZONE 'America/Denver') - INTERVAL '7 days'
 GROUP BY hour_bucket
 ORDER BY hour_bucket
 """
 
-BUSIEST_SQL = """
+BUSIEST_SQL = _TREND_BASE + """
 SELECT
-    EXTRACT(HOUR FROM timestamp)::int AS hour_utc,
+    EXTRACT(HOUR FROM local_ts)::int AS hour_local,
     AVG(percentage) AS avg_percentage,
     AVG(wait_count) AS avg_wait_count,
     COUNT(*) AS samples
-FROM lift_wait_times
-WHERE timestamp >= NOW() - INTERVAL '30 days'
-  AND is_active
-GROUP BY hour_utc
-ORDER BY avg_percentage DESC NULLS LAST
+FROM base
+WHERE local_ts >= (NOW() AT TIME ZONE 'America/Denver') - INTERVAL '30 days'
+GROUP BY hour_local
+ORDER BY avg_wait_count DESC NULLS LAST
+"""
+
+TODAY_SQL = _TREND_BASE + """
+SELECT lift_name, local_ts, wait_count, percentage
+FROM base
+WHERE local_ts::date = (NOW() AT TIME ZONE 'America/Denver')::date
+ORDER BY lift_name, local_ts
+"""
+
+TYPICAL_SQL = _TREND_BASE + """
+SELECT
+    lift_name,
+    EXTRACT(HOUR FROM local_ts)::int AS hour_local,
+    AVG(wait_count) AS avg_wait_count,
+    AVG(percentage) AS avg_percentage,
+    COUNT(*) AS samples
+FROM base
+WHERE local_ts >= (NOW() AT TIME ZONE 'America/Denver') - INTERVAL '28 days'
+  AND local_ts::date < (NOW() AT TIME ZONE 'America/Denver')::date
+GROUP BY lift_name, hour_local
+ORDER BY lift_name, hour_local
+"""
+
+HEATMAP_SQL = _TREND_BASE + """
+SELECT
+    local_ts::date AS local_date,
+    EXTRACT(HOUR FROM local_ts)::int AS hour_local,
+    AVG(wait_count) AS avg_wait_count,
+    COUNT(*) AS samples
+FROM base
+WHERE local_ts >= (NOW() AT TIME ZONE 'America/Denver') - INTERVAL '14 days'
+GROUP BY local_date, hour_local
+ORDER BY local_date, hour_local
+"""
+
+SUMMARY_SQL = _TREND_BASE + """
+SELECT
+    lift_name,
+    MAX(wait_count) AS peak_wait_count,
+    (ARRAY_AGG(local_ts ORDER BY wait_count DESC NULLS LAST))[1] AS peak_ts,
+    AVG(wait_count) AS avg_wait_count,
+    COUNT(*) AS samples,
+    AVG(CASE WHEN percentage >= 3 THEN 1.0 ELSE 0.0 END)
+        AS share_wait_4plus
+FROM base
+WHERE local_ts::date = (NOW() AT TIME ZONE 'America/Denver')::date
+GROUP BY lift_name
+ORDER BY peak_wait_count DESC NULLS LAST
 """
 
 
@@ -286,12 +449,33 @@ def fetch_snapshot(conn):
         cur.execute("SET TRANSACTION READ ONLY")
         cur.execute(LATEST_SQL)
         latest = cur.fetchall()
-        cur.execute(HOURLY_7D_SQL)
-        hourly = cur.fetchall()
-        cur.execute(BUSIEST_SQL)
-        busiest = cur.fetchall()
+        cur.execute(
+            "SELECT 1 FROM information_schema.columns "
+            "WHERE table_name = 'lift_wait_times' AND column_name = 'status'"
+        )
+        has_status = cur.fetchone() is not None
+        status_filter = (
+            "AND (status IS NULL OR status = 'Open')" if has_status else ""
+        )
+
+        def run(sql):
+            cur.execute(sql.format(status_filter=status_filter))
+            return cur.fetchall()
+
+        hourly = run(HOURLY_7D_SQL)
+        busiest = run(BUSIEST_SQL)
+        trend_rows = {
+            "today": run(TODAY_SQL),
+            "typical": run(TYPICAL_SQL),
+            "heatmap": run(HEATMAP_SQL),
+            "summary": run(SUMMARY_SQL),
+        }
     return build_snapshot(
-        latest, hourly, busiest, lift_statuses=fetch_lift_statuses()
+        latest,
+        hourly,
+        busiest,
+        lift_statuses=fetch_lift_statuses(),
+        trend_rows=trend_rows,
     )
 
 

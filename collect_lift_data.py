@@ -10,6 +10,11 @@ Fails loudly (nonzero exit) if either variable is missing, if the API
 request fails, or if the database write fails. Inserts one row per lift
 into lift_wait_times, unless the newest timestamp already in the
 database is at or after the payload timestamp (dedupe).
+
+Each row also records the lift's MtnPowder open/closed status at
+collection time (status column, added idempotently), so historical
+trends can exclude closed-but-reporting lifts. A status-feed outage
+never blocks collection: status is stored as NULL for that cycle.
 """
 
 import os
@@ -25,11 +30,48 @@ WIDGET_JS_URL = (
     "https://report.mtnfeed.com/dvLiftWaitTimes/public/js/deerValleyWinter.js"
 )
 
+MTNPOWDER_URL = "https://www.mtnpowder.com/feed?resortId=49"
+
 INSERT_SQL = (
     "INSERT INTO lift_wait_times "
-    "(timestamp, lift_name, wait_count, percentage, is_active) "
-    "VALUES (%s, %s, %s, %s, %s)"
+    "(timestamp, lift_name, wait_count, percentage, is_active, status) "
+    "VALUES (%s, %s, %s, %s, %s, %s)"
 )
+
+ENSURE_STATUS_COLUMN_SQL = (
+    "ALTER TABLE lift_wait_times ADD COLUMN IF NOT EXISTS status TEXT"
+)
+
+
+def base_name(lift_name):
+    """Strip sensor-variant suffixes to match MtnPowder lift names."""
+    name = lift_name or ""
+    for suffix in (" Winter - Hub3", " - Hub3", " - Summer", " - Winter",
+                   " Summer", " Winter"):
+        if name.endswith(suffix):
+            return name[: -len(suffix)]
+    return name
+
+
+def fetch_lift_statuses():
+    """{lift name: status} from MtnPowder; {} on any failure."""
+    try:
+        resp = requests.get(
+            MTNPOWDER_URL,
+            timeout=15,
+            headers={"User-Agent": "ski-lift-dashboard-collector"},
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+    except Exception as exc:  # status is enrichment, never fatal
+        print(f"WARNING: lift status feed unavailable: {exc}", file=sys.stderr)
+        return {}
+    statuses = {}
+    for area in payload.get("MountainAreas") or []:
+        for lift in area.get("Lifts") or []:
+            if lift.get("Name") and lift.get("Status"):
+                statuses[lift["Name"]] = lift["Status"]
+    return statuses
 
 
 def require_env(name):
@@ -62,8 +104,16 @@ def main():
 
     timestamp = data["data"]["timestamp"]
     lifts = data["data"]["childCounts"]
+    statuses = fetch_lift_statuses()
     rows = [
-        (timestamp, lift["name"], lift["count"], lift["percentage"], lift["isActive"])
+        (
+            timestamp,
+            lift["name"],
+            lift["count"],
+            lift["percentage"],
+            lift["isActive"],
+            statuses.get(base_name(lift["name"])),
+        )
         for lift in lifts
     ]
 
@@ -71,6 +121,7 @@ def main():
     try:
         cur = conn.cursor()
         try:
+            cur.execute(ENSURE_STATUS_COLUMN_SQL)
             cur.execute("SELECT MAX(timestamp) FROM lift_wait_times")
             (max_timestamp,) = cur.fetchone()
             cur.execute("SELECT %s::timestamp", (timestamp,))

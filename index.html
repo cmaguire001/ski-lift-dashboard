@@ -48,13 +48,24 @@
   .hour .h{font-weight:700} .hour .v{color:var(--muted);font-size:.9rem}
   footer{color:var(--muted);text-align:center;font-size:.9rem;padding:0 1rem 2rem}
   .error{color:var(--bad)}
+  .insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+  .insight{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:.7rem}
+  .insight .k{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  .insight .v{font-size:1.25rem;font-weight:700;margin-top:.2rem}
+  .insight .d{color:var(--muted);font-size:.88rem;margin-top:.15rem}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--muted);font-size:.9rem;margin-top:.5rem}
+  .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+  .heat{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}
+  .heat .cell{border-radius:4px;padding:.28rem 0;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
+  .heat .lab{text-align:right;padding-right:.4rem;align-self:center}
+  .note{color:var(--muted);font-size:.88rem;margin-top:.6rem}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 <header>
   <h1>🎿 Deer Valley Lift Waits</h1>
-  <p class="sub">Current lift wait snapshot · updates about every 15 minutes in season</p>
+  <p class="sub">Wait trends from collected history · updates about every 15 minutes in season</p>
 </header>
 <main>
   <div id="sample-banner" class="sample" role="status">Sample data preview — not live yet.</div>
@@ -69,6 +80,27 @@
     </div>
   </section>
 
+  <section class="card" aria-label="Trend insights">
+    <div class="insights" id="insights"><p class="sub">Loading trends…</p></div>
+  </section>
+
+  <section class="card" aria-label="Today by lift">
+    <h2>Today — estimated people at each lift (Mountain Time)</h2>
+    <div id="today-chart"><p class="sub">Loading…</p></div>
+    <div class="legend" id="today-legend"></div>
+    <p class="note">Dashed = typical day at that hour (last 28 days, excluding today). Sensor-zone headcount estimates, open lifts only; history before status tracking is approximate.</p>
+  </section>
+
+  <section class="card" aria-label="Fourteen day heatmap">
+    <h2>Last 14 days — avg. people per lift by hour</h2>
+    <div id="heatmap"><p class="sub">Loading…</p></div>
+  </section>
+
+  <section class="card" aria-label="Lift peaks today">
+    <h2>Lift peaks today</h2>
+    <div id="lift-summary"><p class="sub">Loading…</p></div>
+  </section>
+
   <section class="card" aria-label="Open lifts">
     <h2>Open lifts — busiest first</h2>
     <div id="active-lifts"><p class="sub">Loading…</p></div>
@@ -81,13 +113,8 @@
     </details>
   </section>
 
-  <section class="card" aria-label="Seven day trend">
-    <h2>7-day trend — average sensor-zone occupancy</h2>
-    <div id="trend"></div>
-  </section>
-
   <section class="card" aria-label="Busiest hours">
-    <h2>Busiest hours (last 30 days, Mountain Time)</h2>
+    <h2>Busiest hours — avg. people per lift (last 30 days, Mountain Time)</h2>
     <div class="hours" id="busiest"></div>
   </section>
 </main>
@@ -140,36 +167,132 @@ function renderLifts(lifts){
     `<li>${esc(l.name)}${l.variant ? ` <span class="badge">${esc(l.variant)}</span>` : ""} <span class="badge">${esc(otherLabel(l))}</span></li>`).join("");
 }
 
-function renderTrend(points){
-  const el = $("trend");
-  const pts = (points || []).filter(p => p.avg_percentage != null);
-  if (pts.length < 2){ el.innerHTML = "<p class='sub'>Not enough data yet.</p>"; return; }
-  const W = 820, H = 220, pad = 34;
-  const maxY = Math.max(0.2, ...pts.map(p => p.avg_percentage)) * 1.15;
-  const x = i => pad + (W - pad * 2) * i / (pts.length - 1);
-  const y = v => H - pad - (H - pad * 2) * v / maxY;
-  const line = pts.map((p,i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.avg_percentage).toFixed(1)}`).join(" ");
-  const area = `${line} L${x(pts.length-1).toFixed(1)},${H-pad} L${x(0).toFixed(1)},${H-pad} Z`;
-  const first = new Date(pts[0].hour), last = new Date(pts[pts.length-1].hour);
-  const fmt = d => d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average sensor-zone occupancy over the last 7 days">
-    <path d="${area}" fill="rgba(94,200,230,.18)"></path>
-    <path d="${line}" fill="none" stroke="#5ec8e6" stroke-width="2.5" stroke-linejoin="round"></path>
-    <text x="${pad}" y="${H-8}" fill="#9db4c6" font-size="13">${fmt(first)}</text>
-    <text x="${W-pad}" y="${H-8}" fill="#9db4c6" font-size="13" text-anchor="end">${fmt(last)}</text>
-    <text x="4" y="${y(maxY/1.15)+4}" fill="#9db4c6" font-size="13">${pct(maxY/1.15)}</text>
-  </svg>`;
+const COLORS = ["#5ec8e6","#f5c542","#3ecf8e","#f26d6d","#c792ea"];
+const hourLabel = (h) => {
+  const hr = ((h + 11) % 12) + 1;
+  return hr + (h < 12 ? "am" : "pm");
+};
+const timeToX = (t) => { const [h,m] = t.split(":").map(Number); return h + m/60; };
+
+function topLifts(trends, n){
+  const summary = trends.lift_summary_today || [];
+  return summary.slice(0,n).map(r => r.name);
+}
+
+function renderInsights(trends, meta){
+  const el = $("insights");
+  const summary = trends.lift_summary_today || [];
+  const heat = trends.heatmap_14d || [];
+  if(!summary.length){ el.innerHTML = "<p class='sub'>Trend data builds up during lift hours.</p>"; return; }
+  const busiest = summary[0];
+  const todayStr = heat.length ? heat[heat.length-1].date : null;
+  const todayHeat = heat.filter(r => r.date === todayStr && r.avg_wait_count != null);
+  const peakHour = todayHeat.length
+    ? todayHeat.reduce((a,b) => b.avg_wait_count > a.avg_wait_count ? b : a) : null;
+  // Today vs typical at the latest hour with data
+  const typical = trends.typical_by_lift || {};
+  let vsTypical = null;
+  if(peakHour){
+    const vals = Object.values(typical).flat()
+      .filter(r => r.hour === peakHour.hour && r.avg_wait_count != null)
+      .map(r => r.avg_wait_count);
+    if(vals.length){
+      const typ = vals.reduce((a,b)=>a+b,0)/vals.length;
+      if(typ > 0) vsTypical = Math.round((peakHour.avg_wait_count/typ - 1) * 100);
+    }
+  }
+  const card = (k,v,d) => `<div class="insight"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  el.innerHTML = [
+    card("Busiest lift today", esc(busiest.name),
+      `peak ~${busiest.peak_wait_count ?? "—"} people at ${esc(busiest.peak_time ?? "—")} MT`),
+    peakHour ? card("Peak hour today", hourLabel(peakHour.hour),
+      `avg ~${peakHour.avg_wait_count.toFixed(1)} people per lift`) : "",
+    vsTypical != null ? card("Vs typical day",
+      (vsTypical >= 0 ? "+" : "") + vsTypical + "%",
+      `at the ${hourLabel(peakHour.hour)} hour vs last 28 days`) : "",
+    card("Open now", meta.open_lift_count ?? "—",
+      `${meta.reporting_lift_count ?? meta.active_lift_count ?? "—"} sensors reporting`),
+  ].join("");
+}
+
+function renderToday(trends){
+  const el = $("today-chart"), legend = $("today-legend");
+  const today = trends.today_by_lift || {};
+  const typical = trends.typical_by_lift || {};
+  const names = topLifts(trends, 5).filter(n => (today[n]||[]).length);
+  if(!names.length){ el.innerHTML = "<p class='sub'>No lift-hours data yet today.</p>"; legend.innerHTML=""; return; }
+  const W=820,H=260,padL=38,padR=10,padT=12,padB=30;
+  const x0=8.5,x1=16.5;
+  let maxY=5;
+  names.forEach(n => (today[n]||[]).forEach(pt => { if(pt.wait_count!=null) maxY=Math.max(maxY,pt.wait_count); }));
+  maxY *= 1.15;
+  const X = t => padL + (W-padL-padR) * (t-x0)/(x1-x0);
+  const Y = v => H-padB - (H-padT-padB) * v/maxY;
+  const line = (pts, get) => {
+    let d="", prev=null;
+    pts.forEach(pt => {
+      const v=get(pt); if(v==null) return;
+      const t=typeof pt.time==="string" ? timeToX(pt.time) : pt.hour+0.5;
+      d += (prev==null || t-prev>0.6 ? "M" : "L") + X(t).toFixed(1)+","+Y(v).toFixed(1)+" ";
+      prev=t;
+    });
+    return d;
+  };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated people at top lifts today versus typical day">`;
+  for(let h=9; h<=16; h++){
+    svg += `<line x1="${X(h)}" y1="${padT}" x2="${X(h)}" y2="${H-padB}" stroke="#1e3a52" stroke-width="1"/>`
+      + `<text x="${X(h)}" y="${H-8}" fill="#9db4c6" font-size="12" text-anchor="middle">${hourLabel(h)}</text>`;
+  }
+  svg += `<text x="2" y="${Y(maxY/1.15)+4}" fill="#9db4c6" font-size="12">${Math.round(maxY/1.15)}</text>`;
+  names.forEach((n,i) => {
+    const typ = (typical[n]||[]).filter(r=>r.avg_wait_count!=null);
+    if(typ.length>1)
+      svg += `<path d="${line(typ, r=>r.avg_wait_count)}" fill="none" stroke="${COLORS[i]}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".55"/>`;
+    svg += `<path d="${line(today[n], pt=>pt.wait_count)}" fill="none" stroke="${COLORS[i]}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  });
+  svg += "</svg>";
+  el.innerHTML = svg;
+  legend.innerHTML = names.map((n,i)=>
+    `<span><i style="background:${COLORS[i]}"></i>${esc(n)}</span>`).join("");
+}
+
+function renderHeatmap(trends){
+  const el = $("heatmap");
+  const rows = (trends.heatmap_14d||[]).filter(r=>r.avg_wait_count!=null);
+  if(!rows.length){ el.innerHTML = "<p class='sub'>Not enough history yet.</p>"; return; }
+  const dates=[...new Set(rows.map(r=>r.date))].sort();
+  const hours=[9,10,11,12,13,14,15,16];
+  const byKey={}; let maxV=1;
+  rows.forEach(r=>{ byKey[r.date+"|"+r.hour]=r.avg_wait_count; maxV=Math.max(maxV,r.avg_wait_count); });
+  const fmtDate = d => new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"numeric",day:"numeric"});
+  let html = `<div class="heat" style="grid-template-columns:74px repeat(${hours.length},1fr)">`;
+  html += "<div></div>" + hours.map(h=>`<div class="cell" style="background:none;color:var(--muted)">${hourLabel(h)}</div>`).join("");
+  dates.forEach(d=>{
+    html += `<div class="lab">${fmtDate(d)}</div>`;
+    hours.forEach(h=>{
+      const v=byKey[d+"|"+h];
+      if(v==null){ html += `<div class="cell" style="background:var(--panel2)">·</div>`; return; }
+      const a=(0.12+0.83*Math.min(1,v/maxV)).toFixed(2);
+      html += `<div class="cell" title="${fmtDate(d)} ${hourLabel(h)}: avg ${v.toFixed(1)} people per lift" style="background:rgba(94,200,230,${a})">${v.toFixed(0)}</div>`;
+    });
+  });
+  el.innerHTML = html + "</div>";
+}
+
+function renderSummary(trends){
+  const el = $("lift-summary");
+  const rows = trends.lift_summary_today || [];
+  if(!rows.length){ el.innerHTML = "<p class='sub'>No data yet today.</p>"; return; }
+  el.innerHTML = rows.map(r=>`<div class="lift">
+    <div class="name">${esc(r.name)}</div>
+    <div class="nums">peak <strong>~${r.peak_wait_count ?? "—"}</strong> at ${esc(r.peak_time ?? "—")} MT · avg ~${r.avg_wait_count!=null?r.avg_wait_count.toFixed(1):"—"}${r.share_wait_4plus>0?` · ${Math.round(r.share_wait_4plus*100)}% of samples 4+ min wait`:""}</div>
+  </div>`).join("");
 }
 
 function renderBusiest(rows){
-  // Convert UTC hour to Mountain Time label (America/Denver, DST-aware via Intl on a sample date)
-  const label = (hUtc) => {
-    const d = new Date(Date.UTC(2026,0,15,hUtc));
-    return new Intl.DateTimeFormat(undefined,{hour:"numeric",timeZone:"America/Denver"}).format(d);
-  };
   $("busiest").innerHTML = (rows || []).slice(0,5).map(r =>
-    `<div class="hour"><div class="h">${label(r.hour_utc)}</div>
-     <div class="v">${pct(r.avg_percentage)} avg zone occupancy</div></div>`).join("")
+    `<div class="hour"><div class="h">${hourLabel(r.hour_local ?? r.hour_utc)}</div>
+     <div class="v">avg ~${r.avg_wait_count!=null?r.avg_wait_count.toFixed(1):"—"} people/lift</div></div>`).join("")
      || "<p class='sub'>No data yet.</p>";
 }
 
@@ -195,8 +318,12 @@ async function load(){
         b.textContent = `⚠️ Data may be stale — last snapshot was ${ageH.toFixed(1)} hours ago. Lifts may be closed or collection paused.`;
       }
     }
+    const trends = data.trends || {};
+    renderInsights(trends, meta);
+    renderToday(trends);
+    renderHeatmap(trends);
+    renderSummary(trends);
     renderLifts(data.lifts || []);
-    renderTrend(data.trend_7d_hourly);
     renderBusiest(data.busiest_hours);
   }catch(err){
     $("active-lifts").innerHTML = `<p class="error">Could not load data.json (${esc(err.message)}).</p>`;

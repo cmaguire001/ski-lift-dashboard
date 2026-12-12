@@ -6,6 +6,7 @@ from datetime import datetime
 
 from export_snapshot import (
     build_snapshot,
+    build_trends,
     lift_row_to_dict,
     parse_lift_statuses,
     wait_bucket,
@@ -112,6 +113,48 @@ class BuildSnapshotTest(unittest.TestCase):
         self.assertIsNone(snap["lifts"][0]["status"])
         self.assertIsNone(snap["lifts"][0]["wait_bucket"])
         self.assertEqual(snap["meta"]["lift_status_source"], "unavailable")
+
+
+class BuildTrendsTest(unittest.TestCase):
+    def test_trend_payload_shapes(self):
+        from datetime import date
+
+        trends = build_trends(
+            {
+                "today": [
+                    ("Carpenter Express", datetime(2026, 12, 12, 9, 15), 40, 0.99),
+                    ("Carpenter Express", datetime(2026, 12, 12, 9, 30), 22, 0.99),
+                ],
+                "typical": [("Carpenter Express", 9, 18.5, 0.8, 12)],
+                "heatmap": [(date(2026, 12, 12), 9, 11.2, 36)],
+                "summary": [
+                    (
+                        "Carpenter Express",
+                        74,
+                        datetime(2026, 12, 12, 9, 57),
+                        31.4,
+                        8,
+                        0.0,
+                    )
+                ],
+            }
+        )
+        self.assertEqual(
+            trends["today_by_lift"]["Carpenter Express"][0],
+            {"time": "09:15", "wait_count": 40, "percentage": 0.99},
+        )
+        self.assertEqual(
+            trends["typical_by_lift"]["Carpenter Express"][0]["hour"], 9
+        )
+        self.assertEqual(trends["heatmap_14d"][0]["date"], "2026-12-12")
+        summary = trends["lift_summary_today"][0]
+        self.assertEqual(summary["peak_wait_count"], 74)
+        self.assertEqual(summary["peak_time"], "09:57")
+
+    def test_empty_trends(self):
+        trends = build_trends({})
+        self.assertEqual(trends["today_by_lift"], {})
+        self.assertEqual(trends["heatmap_14d"], [])
 
 
 if __name__ == "__main__":
