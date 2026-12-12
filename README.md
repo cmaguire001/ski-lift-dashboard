@@ -17,8 +17,9 @@ Occuspace API ──► private collector repo (GitHub Actions, ~every 15 min)
 ```
 
 - `index.html` — single-file static dashboard, no build step. Fetches
-  `data.json`, renders active lifts sorted by capacity, inactive lifts
-  collapsed, a 7-day trend chart, and busiest hours.
+  `data.json`, renders open lifts with Deer Valley's wait buckets,
+  closed / sensor-offline lifts collapsed, a 7-day trend chart, and
+  busiest hours.
 - `data.json` — snapshot exported from Neon by a scheduled Action in the
   private collector repo. Contains no credentials.
 - Database credentials live only in the private repo's Actions secrets.
@@ -29,7 +30,16 @@ Occuspace API ──► private collector repo (GitHub Actions, ~every 15 min)
 - 47 tracked lifts, including `- Hub3` sensor duplicates and
   Summer/Winter name variants; variants are flagged in the JSON and
   badged in the UI.
-- `wait_count` is null for inactive lifts; the UI handles that.
+- `wait_count` is null for lifts whose sensor is not reporting; the
+  UI handles that.
+- Field semantics: `is_active` means the Occuspace sensor is
+  returning valid data, not that the lift is open. `wait_count` is an
+  estimated headcount in the sensor zone and `percentage` is that
+  count divided by the zone capacity (0.99 = 99% zone occupancy).
+  Deer Valley maps the raw percentage to wait buckets (<3 → 0–3 min,
+  ≤5 → 4–6, ≤9 → 7–9, otherwise 10+); the dashboard mirrors that.
+  Open/closed status comes from the MtnPowder feed Deer Valley's own
+  widget cross-references, matched by lift name at export time.
 - Timestamps in the source table are naive and treated as UTC.
 - GitHub Actions schedules are best-effort and get throttled on
   inactive repos, so snapshots can lag. The page shows a staleness

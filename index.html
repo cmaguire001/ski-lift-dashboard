@@ -63,25 +63,26 @@
   <section class="card" aria-label="Snapshot status">
     <div class="meta">
       <span>Last updated: <strong id="updated">loading…</strong></span>
-      <span>Active lifts: <strong id="active-count">–</strong></span>
+      <span>Open lifts: <strong id="open-count">–</strong></span>
+      <span>Sensors reporting: <strong id="reporting-count">–</strong></span>
       <span>Total tracked: <strong id="total-count">–</strong></span>
     </div>
   </section>
 
-  <section class="card" aria-label="Active lifts">
-    <h2>Active lifts — busiest first</h2>
+  <section class="card" aria-label="Open lifts">
+    <h2>Open lifts — busiest first</h2>
     <div id="active-lifts"><p class="sub">Loading…</p></div>
   </section>
 
-  <section class="card" aria-label="Inactive lifts">
+  <section class="card" aria-label="Other lifts">
     <details>
-      <summary id="inactive-summary">Inactive lifts</summary>
+      <summary id="inactive-summary">Closed / sensor offline</summary>
       <ul class="inactive-list" id="inactive-lifts"></ul>
     </details>
   </section>
 
   <section class="card" aria-label="Seven day trend">
-    <h2>7-day trend — average capacity %</h2>
+    <h2>7-day trend — average sensor-zone occupancy</h2>
     <div id="trend"></div>
   </section>
 
@@ -90,7 +91,7 @@
     <div class="hours" id="busiest"></div>
   </section>
 </main>
-<footer>Data collected from lift wait snapshots · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
+<footer>Wait buckets match Deer Valley’s mapping of Occuspace sensor estimates; open/closed status from the MtnPowder feed · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
 
 <script>
 "use strict";
@@ -99,23 +100,44 @@ const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function barClass(p){ return p >= 0.75 ? "high" : p >= 0.45 ? "mid" : ""; }
+// Bar scale follows Deer Valley's wait buckets on the raw percentage
+// value (<3, <=5, <=9, above), not percent points.
+function barClass(p){ return p > 9 ? "high" : p > 5 ? "mid" : ""; }
+function waitBucket(p){
+  if(p == null || p < 3) return "0 - 3 Minutes";
+  if(p <= 5) return "4 - 6 Minutes";
+  if(p <= 9) return "7 - 9 Minutes";
+  return "10+ Minutes";
+}
 
 function renderLifts(lifts){
-  const active = lifts.filter(l => l.is_active);
-  const inactive = lifts.filter(l => !l.is_active);
-  $("active-lifts").innerHTML = active.length ? active.map(l => {
+  const reporting = (l) => l.sensor_reporting ?? l.is_active;
+  // Older snapshots have no status field; fall back to reporting lifts
+  // so the page still shows waits until the next export lands.
+  const hasStatus = lifts.some(l => l.status != null);
+  const open = lifts.filter(l => reporting(l) && (!hasStatus || l.status === "Open"));
+  const other = lifts.filter(l => !open.includes(l));
+  $("active-lifts").innerHTML = open.length ? open.map(l => {
     const p = l.percentage;
-    const width = p == null ? 0 : Math.min(100, Math.max(0, p * 100));
+    const bucket = l.wait_bucket || waitBucket(p);
+    const width = p == null ? 0 : Math.min(100, Math.max(2, p / 9 * 100));
+    const detail = [
+      l.wait_count != null ? `~${l.wait_count} est. in area` : null,
+      p != null ? `${pct(p)} zone occupancy` : null,
+    ].filter(Boolean).join(" · ");
     return `<div class="lift">
       <div class="name">${esc(l.name)}${l.variant ? `<span class="badge">${esc(l.variant)}</span>` : ""}</div>
-      <div class="nums"><strong>${pct(p)}</strong> capacity${l.wait_count != null ? ` · ${l.wait_count} waiting` : ""}</div>
-      <div class="bar" role="img" aria-label="${esc(l.name)} at ${pct(p)} capacity"><i class="${barClass(p ?? 0)}" style="width:${width}%"></i></div>
+      <div class="nums"><strong>${esc(bucket)}</strong>${detail ? `<br>${esc(detail)}` : ""}</div>
+      <div class="bar" role="img" aria-label="${esc(l.name)} estimated wait ${esc(bucket)}"><i class="${barClass(p ?? 0)}" style="width:${width}%"></i></div>
     </div>`;
-  }).join("") : "<p class='sub'>No lifts reporting active right now.</p>";
-  $("inactive-summary").textContent = `Inactive lifts (${inactive.length})`;
-  $("inactive-lifts").innerHTML = inactive.map(l =>
-    `<li>${esc(l.name)}${l.variant ? ` <span class="badge">${esc(l.variant)}</span>` : ""}</li>`).join("");
+  }).join("") : "<p class='sub'>No open lifts with a reporting sensor right now.</p>";
+  const otherLabel = (l) => {
+    if(!reporting(l)) return l.status ? `${l.status} · sensor offline` : "sensor offline";
+    return l.status || "reporting";
+  };
+  $("inactive-summary").textContent = `Closed / sensor offline (${other.length})`;
+  $("inactive-lifts").innerHTML = other.map(l =>
+    `<li>${esc(l.name)}${l.variant ? ` <span class="badge">${esc(l.variant)}</span>` : ""} <span class="badge">${esc(otherLabel(l))}</span></li>`).join("");
 }
 
 function renderTrend(points){
@@ -130,7 +152,7 @@ function renderTrend(points){
   const area = `${line} L${x(pts.length-1).toFixed(1)},${H-pad} L${x(0).toFixed(1)},${H-pad} Z`;
   const first = new Date(pts[0].hour), last = new Date(pts[pts.length-1].hour);
   const fmt = d => d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average lift capacity over the last 7 days">
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average sensor-zone occupancy over the last 7 days">
     <path d="${area}" fill="rgba(94,200,230,.18)"></path>
     <path d="${line}" fill="none" stroke="#5ec8e6" stroke-width="2.5" stroke-linejoin="round"></path>
     <text x="${pad}" y="${H-8}" fill="#9db4c6" font-size="13">${fmt(first)}</text>
@@ -147,7 +169,7 @@ function renderBusiest(rows){
   };
   $("busiest").innerHTML = (rows || []).slice(0,5).map(r =>
     `<div class="hour"><div class="h">${label(r.hour_utc)}</div>
-     <div class="v">${pct(r.avg_percentage)} avg capacity</div></div>`).join("")
+     <div class="v">${pct(r.avg_percentage)} avg zone occupancy</div></div>`).join("")
      || "<p class='sub'>No data yet.</p>";
 }
 
@@ -162,7 +184,8 @@ async function load(){
     $("updated").textContent = latest
       ? latest.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})
       : "unknown";
-    $("active-count").textContent = meta.active_lift_count ?? "–";
+    $("open-count").textContent = meta.open_lift_count ?? "–";
+    $("reporting-count").textContent = meta.reporting_lift_count ?? meta.active_lift_count ?? "–";
     $("total-count").textContent = meta.total_lift_count ?? "–";
     if(latest && !meta.sample){
       const ageH = (Date.now() - latest.getTime()) / 3.6e6;

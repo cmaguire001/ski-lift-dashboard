@@ -22,15 +22,33 @@ Variant handling: the source contains "- Hub3" duplicates and
 Summer/Winter name variants for some lifts. Rows are kept as-is (the
 dashboard shows exactly what the collector recorded), but each lift is
 flagged with "variant": "hub3" | "summer" | "winter" | null so the UI
-can group/badge them. Inactive variants are rendered in the collapsed
-inactive section by the dashboard, so duplicates do not clutter the
-active list.
+can group/badge them.
+
+Field semantics (verified against Occuspace docs and Deer Valley's
+wait-times widget, 2026-12-12):
+    is_active   The Occuspace sensor is returning valid data. It does
+                NOT mean the lift is open.
+    wait_count  Estimated headcount in the sensor zone, not a counted
+                queue.
+    percentage  wait_count / sensor-zone capacity (a fraction, so
+                0.99 = 99% zone occupancy). Deer Valley maps the raw
+                value to wait buckets: <3 -> "0 - 3 Minutes",
+                <=5 -> "4 - 6 Minutes", <=9 -> "7 - 9 Minutes",
+                otherwise "10+ Minutes".
+
+Lift open/closed status comes from the MtnPowder feed Deer Valley's
+own widget cross-references, matched by canonical lift name. If that
+feed is unreachable the snapshot is still written, with status null.
 """
 
 import json
 import os
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
+
+MTNPOWDER_URL = "https://www.mtnpowder.com/feed?resortId=49"
 
 # ---------------------------------------------------------------------------
 # Pure transform helpers (unit-tested without a database)
@@ -74,29 +92,90 @@ def _int(value):
     return int(value)
 
 
-def lift_row_to_dict(row):
+def wait_bucket(percentage):
+    """Deer Valley's wait bucket for a raw Occuspace percentage value.
+
+    Mirrors the mapping in Deer Valley's wait-times widget JS. Note the
+    thresholds compare against the raw fraction (0.99), not percent
+    points (99), so a full sensor zone still reads "0 - 3 Minutes".
+    """
+    if percentage is None or percentage < 3:
+        return "0 - 3 Minutes"
+    if percentage <= 5:
+        return "4 - 6 Minutes"
+    if percentage <= 9:
+        return "7 - 9 Minutes"
+    return "10+ Minutes"
+
+
+def parse_lift_statuses(payload):
+    """Extract {lift name: status} from a MtnPowder feed payload."""
+    statuses = {}
+    for area in payload.get("MountainAreas") or []:
+        for lift in area.get("Lifts") or []:
+            name, status = lift.get("Name"), lift.get("Status")
+            if name and status:
+                statuses[name] = status
+    return statuses
+
+
+def fetch_lift_statuses(url=MTNPOWDER_URL, timeout=15):
+    """Fetch MtnPowder lift statuses; {} (not an exception) on failure.
+
+    Status is enrichment: a feed outage must not block publishing the
+    Occuspace snapshot.
+    """
+    try:
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "ski-lift-dashboard-export"}
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
+            payload = json.load(resp)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"WARNING: lift status feed unavailable: {exc}", file=sys.stderr)
+        return {}
+    return parse_lift_statuses(payload)
+
+
+def lift_row_to_dict(row, lift_statuses=None):
     """row: (lift_name, wait_count, percentage, is_active, timestamp)"""
     lift_name, wait_count, percentage, is_active, ts = row
+    canonical = base_name(lift_name)
+    status = (lift_statuses or {}).get(canonical)
+    reporting = bool(is_active)
+    pct = _num(percentage)
     return {
         "name": lift_name,
-        "base_name": base_name(lift_name),
+        "base_name": canonical,
         "variant": variant_of(lift_name),
         "wait_count": _int(wait_count),
-        "percentage": _num(percentage),
-        "is_active": bool(is_active),
+        "percentage": pct,
+        # is_active = sensor returning valid data (Occuspace semantics),
+        # kept for compatibility; sensor_reporting says what it means.
+        "is_active": reporting,
+        "sensor_reporting": reporting,
+        "status": status,
+        # A wait estimate only means something for an open lift whose
+        # sensor is reporting, matching Deer Valley's widget.
+        "wait_bucket": (
+            wait_bucket(pct) if reporting and status == "Open" else None
+        ),
         "timestamp": ts.isoformat() + "Z" if ts is not None else None,
     }
 
 
 def sort_lifts(lifts):
-    """Active first by percentage desc (NULLs last), then inactive by name."""
+    """Open+reporting first by percentage desc, then other reporting
+    lifts, then sensor-offline lifts by name."""
     def key(lift):
         pct = lift["percentage"]
-        return (
-            0 if lift["is_active"] else 1,
-            -(pct if pct is not None else -1),
-            lift["name"].lower(),
-        )
+        if lift["sensor_reporting"] and lift["status"] == "Open":
+            group = 0
+        elif lift["sensor_reporting"]:
+            group = 1
+        else:
+            group = 2
+        return (group, -(pct if pct is not None else -1), lift["name"].lower())
 
     return sorted(lifts, key=key)
 
@@ -123,9 +202,17 @@ def busiest_row_to_dict(row):
     }
 
 
-def build_snapshot(latest_rows, hourly_rows, busiest_rows, generated_at=None):
+def build_snapshot(
+    latest_rows, hourly_rows, busiest_rows, generated_at=None, lift_statuses=None
+):
     """Assemble the snapshot dict from raw query rows. Pure function."""
-    lifts = sort_lifts([lift_row_to_dict(r) for r in latest_rows])
+    lifts = sort_lifts(
+        [lift_row_to_dict(r, lift_statuses) for r in latest_rows]
+    )
+    reporting = sum(1 for l in lifts if l["sensor_reporting"])
+    open_count = sum(
+        1 for l in lifts if l["status"] == "Open" and l["variant"] is None
+    )
     timestamps = [r[4] for r in latest_rows if r[4] is not None]
     latest_ts = max(timestamps) if timestamps else None
     generated = generated_at or datetime.now(timezone.utc)
@@ -139,7 +226,14 @@ def build_snapshot(latest_rows, hourly_rows, busiest_rows, generated_at=None):
                 latest_ts.isoformat() + "Z" if latest_ts is not None else None
             ),
             "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
-            "active_lift_count": sum(1 for l in lifts if l["is_active"]),
+            # active_lift_count kept for compatibility; it counts
+            # reporting sensors, not open lifts.
+            "active_lift_count": reporting,
+            "reporting_lift_count": reporting,
+            "open_lift_count": open_count,
+            "lift_status_source": (
+                "mtnpowder" if lift_statuses else "unavailable"
+            ),
             "total_lift_count": len(lifts),
             "sample": False,
         },
@@ -196,7 +290,9 @@ def fetch_snapshot(conn):
         hourly = cur.fetchall()
         cur.execute(BUSIEST_SQL)
         busiest = cur.fetchall()
-    return build_snapshot(latest, hourly, busiest)
+    return build_snapshot(
+        latest, hourly, busiest, lift_statuses=fetch_lift_statuses()
+    )
 
 
 def main(argv):
@@ -224,7 +320,8 @@ def main(argv):
         fh.write("\n")
     print(
         f"Wrote {output_path}: {snapshot['meta']['total_lift_count']} lifts "
-        f"({snapshot['meta']['active_lift_count']} active), "
+        f"({snapshot['meta']['open_lift_count']} open, "
+        f"{snapshot['meta']['reporting_lift_count']} sensors reporting), "
         f"latest data {snapshot['meta']['latest_data_at']}"
     )
     return 0
