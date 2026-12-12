@@ -1,0 +1,882 @@
+{
+  "meta": {
+    "resort": "Deer Valley",
+    "generated_at": "2026-12-11T21:40:00Z",
+    "latest_data_at": "2026-12-11T21:35:06Z",
+    "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
+    "active_lift_count": 6,
+    "total_lift_count": 46,
+    "sample": true,
+    "sample_note": "SAMPLE DATA for preview only - generated from inspection fixture, not live."
+  },
+  "lifts": [
+    {
+      "name": "Carpenter Express",
+      "base_name": "Carpenter Express",
+      "variant": null,
+      "wait_count": 11,
+      "percentage": 0.61,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Jordanelle Express Gondola",
+      "base_name": "Jordanelle Express Gondola",
+      "variant": null,
+      "wait_count": 8,
+      "percentage": 0.45,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Empire Express",
+      "base_name": "Empire Express",
+      "variant": null,
+      "wait_count": 6,
+      "percentage": 0.34,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Silver Lake Express - Winter",
+      "base_name": "Silver Lake Express",
+      "variant": "winter",
+      "wait_count": 4,
+      "percentage": 0.22,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Sterling Express",
+      "base_name": "Sterling Express",
+      "variant": null,
+      "wait_count": 3,
+      "percentage": 0.18,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Crown Point",
+      "base_name": "Crown Point",
+      "variant": null,
+      "wait_count": 1,
+      "percentage": 0.1,
+      "is_active": true,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Aurora",
+      "base_name": "Aurora",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Carpenter Express - Hub3",
+      "base_name": "Carpenter Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Crown Point - Hub3",
+      "base_name": "Crown Point",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "East Village Gondola",
+      "base_name": "East Village Gondola",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Empire Express - Hub3",
+      "base_name": "Empire Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Galena Express",
+      "base_name": "Galena Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Homestake - Summer",
+      "base_name": "Homestake",
+      "variant": "summer",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Homestake Express",
+      "base_name": "Homestake Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Homestake Express Winter - Hub3",
+      "base_name": "Homestake Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Hoodoo Express",
+      "base_name": "Hoodoo Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Jordanelle Express Gondola - Hub3",
+      "base_name": "Jordanelle Express Gondola",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Judge",
+      "base_name": "Judge",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Judge - Hub3",
+      "base_name": "Judge",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Keetley Express",
+      "base_name": "Keetley Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Lady Morgan Express",
+      "base_name": "Lady Morgan Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Lady Morgan Express - Hub3",
+      "base_name": "Lady Morgan Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Mountaineer Express",
+      "base_name": "Mountaineer Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Mountaineer Express - Hub3",
+      "base_name": "Mountaineer Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Neptune Express",
+      "base_name": "Neptune Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Northside Express",
+      "base_name": "Northside Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Northside Express - Hub3",
+      "base_name": "Northside Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Pinyon Express",
+      "base_name": "Pinyon Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Pioche Express",
+      "base_name": "Pioche Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Quincy Express",
+      "base_name": "Quincy Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Quincy Express - Hub3",
+      "base_name": "Quincy Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Red Cloud",
+      "base_name": "Red Cloud",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Revelator Express",
+      "base_name": "Revelator Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Ruby Express",
+      "base_name": "Ruby Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Ruby Express - Hub3",
+      "base_name": "Ruby Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Silver Lake Express - Summer",
+      "base_name": "Silver Lake Express",
+      "variant": "summer",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Silver Strike Express",
+      "base_name": "Silver Strike Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Silver Strike Express - Hub3",
+      "base_name": "Silver Strike Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Sterling Express - Summer",
+      "base_name": "Sterling Express",
+      "variant": "summer",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Sterling Express Winter - Hub3",
+      "base_name": "Sterling Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Sultan Express",
+      "base_name": "Sultan Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Sultan Express - Hub3",
+      "base_name": "Sultan Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Viking",
+      "base_name": "Viking",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Vulcan Express",
+      "base_name": "Vulcan Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Wasatch Express",
+      "base_name": "Wasatch Express",
+      "variant": null,
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    },
+    {
+      "name": "Wasatch Express - Hub3",
+      "base_name": "Wasatch Express",
+      "variant": "hub3",
+      "wait_count": null,
+      "percentage": null,
+      "is_active": false,
+      "timestamp": "2026-12-11T21:35:06Z"
+    }
+  ],
+  "trend_7d_hourly": [
+    {
+      "hour": "2026-12-05T14:00:00Z",
+      "avg_percentage": 0.35,
+      "avg_wait_count": 6.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-05T16:00:00Z",
+      "avg_percentage": 0.41,
+      "avg_wait_count": 7.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-05T18:00:00Z",
+      "avg_percentage": 0.467,
+      "avg_wait_count": 8.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-05T20:00:00Z",
+      "avg_percentage": 0.519,
+      "avg_wait_count": 9.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-05T22:00:00Z",
+      "avg_percentage": 0.565,
+      "avg_wait_count": 10.2,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T00:00:00Z",
+      "avg_percentage": 0.602,
+      "avg_wait_count": 10.8,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T02:00:00Z",
+      "avg_percentage": 0.63,
+      "avg_wait_count": 11.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T04:00:00Z",
+      "avg_percentage": 0.646,
+      "avg_wait_count": 11.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T06:00:00Z",
+      "avg_percentage": 0.65,
+      "avg_wait_count": 11.7,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T08:00:00Z",
+      "avg_percentage": 0.642,
+      "avg_wait_count": 11.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T10:00:00Z",
+      "avg_percentage": 0.623,
+      "avg_wait_count": 11.2,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T12:00:00Z",
+      "avg_percentage": 0.593,
+      "avg_wait_count": 10.7,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T14:00:00Z",
+      "avg_percentage": 0.553,
+      "avg_wait_count": 9.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T16:00:00Z",
+      "avg_percentage": 0.505,
+      "avg_wait_count": 9.1,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T18:00:00Z",
+      "avg_percentage": 0.45,
+      "avg_wait_count": 8.1,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T20:00:00Z",
+      "avg_percentage": 0.392,
+      "avg_wait_count": 7.1,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-06T22:00:00Z",
+      "avg_percentage": 0.332,
+      "avg_wait_count": 6.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T00:00:00Z",
+      "avg_percentage": 0.273,
+      "avg_wait_count": 4.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T02:00:00Z",
+      "avg_percentage": 0.217,
+      "avg_wait_count": 3.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T04:00:00Z",
+      "avg_percentage": 0.166,
+      "avg_wait_count": 3.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T06:00:00Z",
+      "avg_percentage": 0.123,
+      "avg_wait_count": 2.2,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T08:00:00Z",
+      "avg_percentage": 0.089,
+      "avg_wait_count": 1.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T10:00:00Z",
+      "avg_percentage": 0.065,
+      "avg_wait_count": 1.2,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T12:00:00Z",
+      "avg_percentage": 0.052,
+      "avg_wait_count": 0.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T14:00:00Z",
+      "avg_percentage": 0.051,
+      "avg_wait_count": 0.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T16:00:00Z",
+      "avg_percentage": 0.062,
+      "avg_wait_count": 1.1,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T18:00:00Z",
+      "avg_percentage": 0.085,
+      "avg_wait_count": 1.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T20:00:00Z",
+      "avg_percentage": 0.118,
+      "avg_wait_count": 2.1,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-07T22:00:00Z",
+      "avg_percentage": 0.161,
+      "avg_wait_count": 2.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T00:00:00Z",
+      "avg_percentage": 0.211,
+      "avg_wait_count": 3.8,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T02:00:00Z",
+      "avg_percentage": 0.266,
+      "avg_wait_count": 4.8,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T04:00:00Z",
+      "avg_percentage": 0.325,
+      "avg_wait_count": 5.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T06:00:00Z",
+      "avg_percentage": 0.385,
+      "avg_wait_count": 6.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T08:00:00Z",
+      "avg_percentage": 0.443,
+      "avg_wait_count": 8.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T10:00:00Z",
+      "avg_percentage": 0.498,
+      "avg_wait_count": 9.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T12:00:00Z",
+      "avg_percentage": 0.547,
+      "avg_wait_count": 9.8,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T14:00:00Z",
+      "avg_percentage": 0.588,
+      "avg_wait_count": 10.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T16:00:00Z",
+      "avg_percentage": 0.62,
+      "avg_wait_count": 11.2,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T18:00:00Z",
+      "avg_percentage": 0.64,
+      "avg_wait_count": 11.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T20:00:00Z",
+      "avg_percentage": 0.65,
+      "avg_wait_count": 11.7,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-08T22:00:00Z",
+      "avg_percentage": 0.647,
+      "avg_wait_count": 11.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T00:00:00Z",
+      "avg_percentage": 0.632,
+      "avg_wait_count": 11.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T02:00:00Z",
+      "avg_percentage": 0.606,
+      "avg_wait_count": 10.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T04:00:00Z",
+      "avg_percentage": 0.57,
+      "avg_wait_count": 10.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T06:00:00Z",
+      "avg_percentage": 0.525,
+      "avg_wait_count": 9.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T08:00:00Z",
+      "avg_percentage": 0.474,
+      "avg_wait_count": 8.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T10:00:00Z",
+      "avg_percentage": 0.417,
+      "avg_wait_count": 7.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T12:00:00Z",
+      "avg_percentage": 0.357,
+      "avg_wait_count": 6.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T14:00:00Z",
+      "avg_percentage": 0.298,
+      "avg_wait_count": 5.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T16:00:00Z",
+      "avg_percentage": 0.24,
+      "avg_wait_count": 4.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T18:00:00Z",
+      "avg_percentage": 0.187,
+      "avg_wait_count": 3.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T20:00:00Z",
+      "avg_percentage": 0.14,
+      "avg_wait_count": 2.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-09T22:00:00Z",
+      "avg_percentage": 0.102,
+      "avg_wait_count": 1.8,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T00:00:00Z",
+      "avg_percentage": 0.073,
+      "avg_wait_count": 1.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T02:00:00Z",
+      "avg_percentage": 0.056,
+      "avg_wait_count": 1.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T04:00:00Z",
+      "avg_percentage": 0.05,
+      "avg_wait_count": 0.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T06:00:00Z",
+      "avg_percentage": 0.056,
+      "avg_wait_count": 1.0,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T08:00:00Z",
+      "avg_percentage": 0.074,
+      "avg_wait_count": 1.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T10:00:00Z",
+      "avg_percentage": 0.103,
+      "avg_wait_count": 1.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T12:00:00Z",
+      "avg_percentage": 0.142,
+      "avg_wait_count": 2.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T14:00:00Z",
+      "avg_percentage": 0.189,
+      "avg_wait_count": 3.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T16:00:00Z",
+      "avg_percentage": 0.243,
+      "avg_wait_count": 4.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T18:00:00Z",
+      "avg_percentage": 0.3,
+      "avg_wait_count": 5.4,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T20:00:00Z",
+      "avg_percentage": 0.36,
+      "avg_wait_count": 6.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-10T22:00:00Z",
+      "avg_percentage": 0.419,
+      "avg_wait_count": 7.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-11T00:00:00Z",
+      "avg_percentage": 0.476,
+      "avg_wait_count": 8.6,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-11T02:00:00Z",
+      "avg_percentage": 0.528,
+      "avg_wait_count": 9.5,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-11T04:00:00Z",
+      "avg_percentage": 0.572,
+      "avg_wait_count": 10.3,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-11T06:00:00Z",
+      "avg_percentage": 0.608,
+      "avg_wait_count": 10.9,
+      "samples": 42
+    },
+    {
+      "hour": "2026-12-11T08:00:00Z",
+      "avg_percentage": 0.633,
+      "avg_wait_count": 11.4,
+      "samples": 42
+    }
+  ],
+  "busiest_hours": [
+    {
+      "hour_utc": 17,
+      "avg_percentage": 0.62,
+      "avg_wait_count": 11.2,
+      "samples": 900
+    },
+    {
+      "hour_utc": 18,
+      "avg_percentage": 0.58,
+      "avg_wait_count": 10.4,
+      "samples": 880
+    },
+    {
+      "hour_utc": 16,
+      "avg_percentage": 0.51,
+      "avg_wait_count": 9.1,
+      "samples": 860
+    },
+    {
+      "hour_utc": 19,
+      "avg_percentage": 0.44,
+      "avg_wait_count": 7.9,
+      "samples": 840
+    },
+    {
+      "hour_utc": 15,
+      "avg_percentage": 0.38,
+      "avg_wait_count": 6.8,
+      "samples": 820
+    }
+  ]
+}

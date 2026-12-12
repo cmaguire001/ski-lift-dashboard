@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deer Valley Lift Waits</title>
+<meta name="description" content="Live Deer Valley ski lift wait times, updated from collected snapshot data.">
+<style>
+  :root{
+    --bg:#0b1622; --panel:#122336; --panel2:#0f1e30; --text:#e8f1f8;
+    --muted:#9db4c6; --accent:#5ec8e6; --good:#3ecf8e; --warn:#f5c542;
+    --bad:#f26d6d; --border:#1e3a52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,#0b1622,#0d1d30 40%,#0b1622);color:var(--text)}
+  header{padding:2rem 1rem 1rem;text-align:center}
+  h1{margin:0;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:.02em}
+  .sub{color:var(--muted);margin-top:.4rem}
+  main{max-width:880px;margin:0 auto;padding:0 1rem 3rem}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:1rem 1.1rem;margin:1rem 0}
+  .meta{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;color:var(--muted);font-size:.95rem}
+  .meta strong{color:var(--text)}
+  .stale{background:#3a2b10;border:1px solid var(--warn);color:#ffe1a1;
+    border-radius:10px;padding:.7rem 1rem;margin:1rem 0;display:none}
+  .sample{background:#12303a;border:1px solid var(--accent);color:#cdeffb;
+    border-radius:10px;padding:.7rem 1rem;margin:1rem 0;display:none}
+  h2{font-size:1.15rem;margin:.2rem 0 .8rem}
+  .lift{display:grid;grid-template-columns:1fr auto;gap:.25rem .8rem;
+    padding:.65rem 0;border-bottom:1px solid var(--border)}
+  .lift:last-child{border-bottom:none}
+  .lift .name{font-weight:600}
+  .badge{font-size:.7rem;color:var(--muted);border:1px solid var(--border);
+    border-radius:999px;padding:.05rem .45rem;margin-left:.45rem;vertical-align:middle}
+  .lift .nums{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+  .lift .nums strong{color:var(--text);font-size:1.05rem}
+  .bar{grid-column:1/-1;height:10px;background:var(--panel2);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px;background:var(--good)}
+  .bar>i.mid{background:var(--warn)} .bar>i.high{background:var(--bad)}
+  details summary{cursor:pointer;color:var(--muted);padding:.4rem 0}
+  .inactive-list{color:var(--muted);columns:2;column-gap:2rem;font-size:.95rem}
+  @media(max-width:560px){.inactive-list{columns:1}}
+  .inactive-list li{margin:.25rem 0;break-inside:avoid}
+  svg{width:100%;height:auto;display:block}
+  .hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
+  .hour{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:.6rem;text-align:center}
+  .hour .h{font-weight:700} .hour .v{color:var(--muted);font-size:.9rem}
+  footer{color:var(--muted);text-align:center;font-size:.9rem;padding:0 1rem 2rem}
+  .error{color:var(--bad)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎿 Deer Valley Lift Waits</h1>
+  <p class="sub">Current lift wait snapshot · updates about every 15 minutes in season</p>
+</header>
+<main>
+  <div id="sample-banner" class="sample" role="status">Sample data preview — not live yet.</div>
+  <div id="stale-banner" class="stale" role="alert"></div>
+
+  <section class="card" aria-label="Snapshot status">
+    <div class="meta">
+      <span>Last updated: <strong id="updated">loading…</strong></span>
+      <span>Active lifts: <strong id="active-count">–</strong></span>
+      <span>Total tracked: <strong id="total-count">–</strong></span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Active lifts">
+    <h2>Active lifts — busiest first</h2>
+    <div id="active-lifts"><p class="sub">Loading…</p></div>
+  </section>
+
+  <section class="card" aria-label="Inactive lifts">
+    <details>
+      <summary id="inactive-summary">Inactive lifts</summary>
+      <ul class="inactive-list" id="inactive-lifts"></ul>
+    </details>
+  </section>
+
+  <section class="card" aria-label="Seven day trend">
+    <h2>7-day trend — average capacity %</h2>
+    <div id="trend"></div>
+  </section>
+
+  <section class="card" aria-label="Busiest hours">
+    <h2>Busiest hours (last 30 days, Mountain Time)</h2>
+    <div class="hours" id="busiest"></div>
+  </section>
+</main>
+<footer>Data collected from lift wait snapshots · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function barClass(p){ return p >= 0.75 ? "high" : p >= 0.45 ? "mid" : ""; }
+
+function renderLifts(lifts){
+  const active = lifts.filter(l => l.is_active);
+  const inactive = lifts.filter(l => !l.is_active);
+  $("active-lifts").innerHTML = active.length ? active.map(l => {
+    const p = l.percentage;
+    const width = p == null ? 0 : Math.min(100, Math.max(0, p * 100));
+    return `<div class="lift">
+      <div class="name">${esc(l.name)}${l.variant ? `<span class="badge">${esc(l.variant)}</span>` : ""}</div>
+      <div class="nums"><strong>${pct(p)}</strong> capacity${l.wait_count != null ? ` · ${l.wait_count} waiting` : ""}</div>
+      <div class="bar" role="img" aria-label="${esc(l.name)} at ${pct(p)} capacity"><i class="${barClass(p ?? 0)}" style="width:${width}%"></i></div>
+    </div>`;
+  }).join("") : "<p class='sub'>No lifts reporting active right now.</p>";
+  $("inactive-summary").textContent = `Inactive lifts (${inactive.length})`;
+  $("inactive-lifts").innerHTML = inactive.map(l =>
+    `<li>${esc(l.name)}${l.variant ? ` <span class="badge">${esc(l.variant)}</span>` : ""}</li>`).join("");
+}
+
+function renderTrend(points){
+  const el = $("trend");
+  const pts = (points || []).filter(p => p.avg_percentage != null);
+  if (pts.length < 2){ el.innerHTML = "<p class='sub'>Not enough data yet.</p>"; return; }
+  const W = 820, H = 220, pad = 34;
+  const maxY = Math.max(0.2, ...pts.map(p => p.avg_percentage)) * 1.15;
+  const x = i => pad + (W - pad * 2) * i / (pts.length - 1);
+  const y = v => H - pad - (H - pad * 2) * v / maxY;
+  const line = pts.map((p,i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.avg_percentage).toFixed(1)}`).join(" ");
+  const area = `${line} L${x(pts.length-1).toFixed(1)},${H-pad} L${x(0).toFixed(1)},${H-pad} Z`;
+  const first = new Date(pts[0].hour), last = new Date(pts[pts.length-1].hour);
+  const fmt = d => d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average lift capacity over the last 7 days">
+    <path d="${area}" fill="rgba(94,200,230,.18)"></path>
+    <path d="${line}" fill="none" stroke="#5ec8e6" stroke-width="2.5" stroke-linejoin="round"></path>
+    <text x="${pad}" y="${H-8}" fill="#9db4c6" font-size="13">${fmt(first)}</text>
+    <text x="${W-pad}" y="${H-8}" fill="#9db4c6" font-size="13" text-anchor="end">${fmt(last)}</text>
+    <text x="4" y="${y(maxY/1.15)+4}" fill="#9db4c6" font-size="13">${pct(maxY/1.15)}</text>
+  </svg>`;
+}
+
+function renderBusiest(rows){
+  // Convert UTC hour to Mountain Time label (America/Denver, DST-aware via Intl on a sample date)
+  const label = (hUtc) => {
+    const d = new Date(Date.UTC(2026,0,15,hUtc));
+    return new Intl.DateTimeFormat(undefined,{hour:"numeric",timeZone:"America/Denver"}).format(d);
+  };
+  $("busiest").innerHTML = (rows || []).slice(0,5).map(r =>
+    `<div class="hour"><div class="h">${label(r.hour_utc)}</div>
+     <div class="v">${pct(r.avg_percentage)} avg capacity</div></div>`).join("")
+     || "<p class='sub'>No data yet.</p>";
+}
+
+async function load(){
+  try{
+    const res = await fetch("data.json", {cache:"no-cache"});
+    if(!res.ok) throw new Error("data.json HTTP " + res.status);
+    const data = await res.json();
+    const meta = data.meta || {};
+    if(meta.sample) $("sample-banner").style.display = "block";
+    const latest = meta.latest_data_at ? new Date(meta.latest_data_at) : null;
+    $("updated").textContent = latest
+      ? latest.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})
+      : "unknown";
+    $("active-count").textContent = meta.active_lift_count ?? "–";
+    $("total-count").textContent = meta.total_lift_count ?? "–";
+    if(latest && !meta.sample){
+      const ageH = (Date.now() - latest.getTime()) / 3.6e6;
+      if(ageH > 1){
+        const b = $("stale-banner");
+        b.style.display = "block";
+        b.textContent = `⚠️ Data may be stale — last snapshot was ${ageH.toFixed(1)} hours ago. Lifts may be closed or collection paused.`;
+      }
+    }
+    renderLifts(data.lifts || []);
+    renderTrend(data.trend_7d_hourly);
+    renderBusiest(data.busiest_hours);
+  }catch(err){
+    $("active-lifts").innerHTML = `<p class="error">Could not load data.json (${esc(err.message)}).</p>`;
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
