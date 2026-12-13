@@ -1,8 +1,12 @@
 # Place in PUBLIC dashboard repo at .github/workflows/collect-and-publish.yml
 # Secret required in THIS repo: NEON_CONNECTION only (token scraped from widget)
-# One long-running job per ski day: collect + export + commit every 15 min
-# during lift hours. Public repo = unlimited Actions minutes; a single
-# daily trigger avoids GitHub schedule throttling of */15 crons.
+# Two long-running jobs per ski day: collect + export + commit every
+# 15 min during lift hours. Public repo = unlimited Actions minutes;
+# daily triggers avoid GitHub schedule throttling of */15 crons.
+# GitHub hard-cancels jobs at 6h (verified 2026-12-12: a 7h45m loop
+# was cancelled at exactly 6h0m), so each run caps at 330 minutes and
+# a second scheduled window queues behind the first via concurrency
+# to cover the rest of the lift day.
 # Times UTC; Deer Valley MST = UTC-7 (MDT = UTC-6 after mid-March:
 # shift crons/end time 1h earlier then).
 
@@ -15,12 +19,16 @@ on:
     - cron: "45 14 * * *"
     - cron: "15 15 * * *"
     - cron: "45 15 * * *"
+    # Second window (1:30 / 2:00pm MST): queues behind the morning
+    # loop, starts when its 330-minute cap ends, runs to 23:30 UTC.
+    - cron: "30 20 * * *"
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       run_minutes:
         description: "Loop duration cap in minutes (test with 1)"
         required: false
-        default: "600"
+        default: "330"
 
 permissions:
   contents: write
@@ -32,7 +40,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 600
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,7 +51,7 @@ jobs:
       - name: Collect + publish loop
         env:
           NEON_CONNECTION: ${{ secrets.NEON_CONNECTION }}
-          RUN_MINUTES: ${{ inputs.run_minutes || '600' }}
+          RUN_MINUTES: ${{ inputs.run_minutes || '330' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
