@@ -68,7 +68,7 @@ jobs:
               echo "Snapshot unchanged."
             else
               git commit -m "Update lift wait snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-              git push || { git pull --rebase && git push; }
+              git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
             fi
             NOW=$(date -u +%s)
             if [ "$NOW" -ge "$END_EPOCH" ]; then echo "Done for today."; break; fi
