@@ -7,6 +7,13 @@
 # was cancelled at exactly 6h0m), so each run caps at 330 minutes and
 # a second scheduled window queues behind the first via concurrency
 # to cover the rest of the lift day.
+# 2026-12-14: GitHub delayed triggers by hours overnight; queued runs
+# chained back-to-back and one started collecting at 10:51 UTC,
+# burning its start-anchored 330-minute cap before lifts opened and
+# ending mid-morning with no successor. Fixes: only two triggers
+# (extra ones just pile up in the concurrency queue when delayed),
+# and scheduled runs that start outside the collection window exit
+# immediately instead of burning their cap.
 # Times UTC; Deer Valley MST = UTC-7 (MDT = UTC-6 after mid-March:
 # shift crons/end time 1h earlier then).
 
@@ -14,15 +21,15 @@ name: Collect and publish lift waits
 
 on:
   schedule:
-    # 7:45 / 8:15 / 8:45am MST starts; concurrency keeps only one loop,
-    # later triggers queue then exit fast if past end time / already done.
+    # Morning start 7:45am MST. If GitHub drops/delays this, the
+    # external backup check dispatches manually; extra crons only
+    # pile up in the concurrency queue (see 2026-12-14 note above).
     - cron: "45 14 * * *"
-    - cron: "15 15 * * *"
-    - cron: "45 15 * * *"
-    # Second window (1:30 / 2:00pm MST): queues behind the morning
-    # loop, starts when its 330-minute cap ends, runs to 23:30 UTC.
-    - cron: "30 20 * * *"
-    - cron: "0 21 * * *"
+    # Second window 1:00pm MST: queues behind the morning loop and
+    # starts when its 330-minute cap ends (~1:15pm MST if on time),
+    # then runs to 23:30 UTC. If the morning run never fired, this
+    # still covers the afternoon.
+    - cron: "0 20 * * *"
   workflow_dispatch:
     inputs:
       run_minutes:
@@ -55,8 +62,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Collection window 14:00-23:30 UTC (7:00am-4:30pm MST).
+          # A scheduled run starting outside it is a GitHub-delayed
+          # trigger: exit fast rather than burn the 330-minute cap
+          # collecting before lifts open (2026-12-14 incident).
+          # Manual dispatches are exempt so tests/backup runs always go.
+          NOW_EPOCH=$(date -u +%s)
+          WINDOW_START=$(date -u -d "today 14:00" +%s)
+          WINDOW_END=$(date -u -d "today 23:30" +%s)
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$NOW_EPOCH" -lt "$WINDOW_START" ] || [ "$NOW_EPOCH" -ge "$WINDOW_END" ]; }; then
+            echo "Scheduled run started $(date -u +%FT%TZ), outside 14:00-23:30 UTC window; exiting."
+            exit 0
+          fi
           # End of lift day 16:30 MST = 23:30 UTC; also cap by RUN_MINUTES.
-          END_EPOCH=$(date -u -d "today 23:30" +%s)
+          END_EPOCH=$WINDOW_END
           CAP_EPOCH=$(( $(date -u +%s) + RUN_MINUTES * 60 ))
           if [ "$CAP_EPOCH" -lt "$END_EPOCH" ]; then END_EPOCH=$CAP_EPOCH; fi
           while :; do
