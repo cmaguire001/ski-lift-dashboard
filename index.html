@@ -88,6 +88,7 @@
     <h2>Today — estimated people at each lift (Mountain Time)</h2>
     <div id="today-chart"><p class="sub">Loading…</p></div>
     <div class="legend" id="today-legend"></div>
+    <p class="note" id="today-note"></p>
     <p class="note">Dashed = typical day at that hour (last 28 days, excluding today). Sensor-zone headcount estimates, open lifts only; history before status tracking is approximate.</p>
   </section>
 
@@ -216,11 +217,12 @@ function renderInsights(trends, meta){
 }
 
 function renderToday(trends){
-  const el = $("today-chart"), legend = $("today-legend");
+  const el = $("today-chart"), legend = $("today-legend"), note = $("today-note");
   const today = trends.today_by_lift || {};
   const typical = trends.typical_by_lift || {};
   const names = topLifts(trends, 5).filter(n => (today[n]||[]).length);
-  if(!names.length){ el.innerHTML = "<p class='sub'>No lift-hours data yet today.</p>"; legend.innerHTML=""; return; }
+  if(!names.length){ el.innerHTML = "<p class='sub'>No lift-hours data yet today.</p>"; legend.innerHTML=""; if(note) note.textContent=""; return; }
+  if(note) note.textContent = `Showing the ${names.length} busiest lift${names.length===1?"":"s"} with sensor data today (chart capped at 5). Open lifts without a reporting sensor have no line.`;
   const W=820,H=260,padL=38,padR=10,padT=12,padB=30;
   const x0=8.5,x1=16.5;
   let maxY=5;
