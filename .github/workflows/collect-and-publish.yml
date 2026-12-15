@@ -100,4 +100,3 @@ jobs:
           done
           export WINDOW_END
           bash scripts/chain_successor.sh
-                    
