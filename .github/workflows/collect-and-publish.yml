@@ -98,14 +98,6 @@ jobs:
             echo "Sleeping ${SLEEP}s"
             sleep "$SLEEP"
           done
-          # Self-chain: GitHub schedule triggers get delayed/dropped
-          # (2026-12-13 and 2026-12-15 the afternoon window never
-          # fired), so a loop ending before close dispatches its own
-          # successor instead of relying on the second cron.
-          NOW=$(date -u +%s)
-          REMAINING=$(( (WINDOW_END - NOW) / 60 ))
-          if [ "$REMAINING" -gt 20 ]; then
-            if [ "$REMAINING" -gt 330 ]; then REMAINING=330; fi
-            echo "Chaining successor run for ${REMAINING} minutes."
-            gh workflow run collect-and-publish.yml --ref main -f run_minutes="$REMAINING" || echo "chain dispatch failed; backup check will cover"
-          fi
+          export WINDOW_END
+          bash scripts/chain_successor.sh
+                    
