@@ -21,19 +21,31 @@ WORKFLOW = (
     / ".github" / "workflows" / "collect-and-publish.yml"
 )
 
-# Mirror of the chain block in the workflow, with the dispatch
-# command replaced by an echo so tests can observe the decision.
-CHAIN_SNIPPET = """
-NOW=$1
-WINDOW_END=$2
-REMAINING=$(( (WINDOW_END - NOW) / 60 ))
-if [ "$REMAINING" -gt 20 ]; then
-  if [ "$REMAINING" -gt 330 ]; then REMAINING=330; fi
-  echo "CHAIN $REMAINING"
-else
-  echo "NOCHAIN"
-fi
-"""
+def _extract_chain_snippet():
+    """Pull the chain block out of the workflow itself, so the tests
+    execute the shipped bash, not a copy that can drift. Only the
+    dispatch line is replaced with an echo to observe the decision,
+    and NOW/WINDOW_END are injected from argv."""
+    lines = WORKFLOW.read_text().splitlines()
+    start = next(i for i, l in enumerate(lines)
+                 if "Self-chain:" in l)
+    block = []
+    for line in lines[start:]:
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            continue
+        if "gh workflow run" in stripped:
+            block.append('echo "CHAIN $REMAINING"')
+            continue
+        if stripped.startswith("echo \"Chaining"):
+            continue
+        block.append(stripped)
+    body = "\n".join(block)
+    body += '\n[ "$REMAINING" -gt 20 ] || echo "NOCHAIN"\n' 
+    return "NOW=$1\nWINDOW_END=$2\n" + body.replace(
+        "NOW=$(date -u +%s)", ":").replace(
+        'echo "chain dispatch failed; backup check will cover"',
+        'echo "NOCHAIN"')
 
 # 2026-12-15 23:30 UTC (4:30pm MST close) as epoch anchor.
 CLOSE = 1797377400
@@ -41,7 +53,7 @@ CLOSE = 1797377400
 
 def chain_decision(now_epoch, close_epoch=CLOSE):
     out = subprocess.run(
-        ["bash", "-c", CHAIN_SNIPPET, "chain", str(now_epoch),
+        ["bash", "-c", _extract_chain_snippet(), "chain", str(now_epoch),
          str(close_epoch)],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
