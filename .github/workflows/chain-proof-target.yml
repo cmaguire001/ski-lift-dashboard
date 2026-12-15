@@ -1,0 +1,17 @@
+name: Chain proof target
+on:
+  workflow_dispatch:
+    inputs:
+      run_minutes:
+        description: "Passed by chain script; echoed only"
+        required: false
+        default: "0"
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Proof
+        run: echo "Chain dispatch landed, run_minutes=${{ inputs.run_minutes }}"
