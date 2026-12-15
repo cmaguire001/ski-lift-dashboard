@@ -16,36 +16,32 @@ import subprocess
 import unittest
 from pathlib import Path
 
-WORKFLOW = (
-    Path(__file__).resolve().parent.parent
-    / ".github" / "workflows" / "collect-and-publish.yml"
-)
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOW = ROOT / ".github" / "workflows" / "collect-and-publish.yml"
+SCRIPT = ROOT / "scripts" / "chain_successor.sh"
 
 def _extract_chain_snippet():
-    """Pull the chain block out of the workflow itself, so the tests
-    execute the shipped bash, not a copy that can drift. Only the
-    dispatch line is replaced with an echo to observe the decision,
-    and NOW/WINDOW_END are injected from argv."""
-    lines = WORKFLOW.read_text().splitlines()
-    start = next(i for i, l in enumerate(lines)
-                 if "Self-chain:" in l)
+    """Execute the shipped script with only the dispatch line
+    replaced by an echo, NOW/WINDOW_END injected from argv."""
+    lines = SCRIPT.read_text().splitlines()
     block = []
-    for line in lines[start:]:
-        stripped = line.strip()
-        if stripped.startswith("#"):
+    for line in lines:
+        s = line.strip()
+        if s.startswith("#") or s.startswith("set "):
             continue
-        if "gh workflow run" in stripped:
+        if s.startswith("gh workflow run"):
             block.append('echo "CHAIN $REMAINING"')
             continue
-        if stripped.startswith("echo \"Chaining"):
+        if s.startswith('echo "Chaining'):
             continue
-        block.append(stripped)
+        if s.startswith('echo "No chain'):
+            block.append('echo "NOCHAIN"')
+            continue
+        block.append(s)
     body = "\n".join(block)
-    body += '\n[ "$REMAINING" -gt 20 ] || echo "NOCHAIN"\n' 
     return "NOW=$1\nWINDOW_END=$2\n" + body.replace(
-        "NOW=$(date -u +%s)", ":").replace(
-        'echo "chain dispatch failed; backup check will cover"',
-        'echo "NOCHAIN"')
+        "NOW=$(date -u +%s)", ":")
+
 
 # 2026-12-15 23:30 UTC (4:30pm MST close) as epoch anchor.
 CLOSE = 1797377400
@@ -76,13 +72,13 @@ class WorkflowShapeTests(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", self.text)
 
     def test_chain_block_present(self):
-        self.assertIn("gh workflow run collect-and-publish.yml",
-                      self.text)
-        self.assertIn('run_minutes="$REMAINING"', self.text)
+        script = SCRIPT.read_text()
+        self.assertIn("gh workflow run", script)
+        self.assertIn('run_minutes="$REMAINING"', script)
 
     def test_chain_after_loop(self):
         self.assertLess(self.text.index("done\n"),
-                        self.text.index("Chaining successor"))
+                        self.text.index("chain_successor.sh"))
 
 
 class ChainDecisionTests(unittest.TestCase):
