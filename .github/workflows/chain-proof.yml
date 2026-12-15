@@ -1,0 +1,29 @@
+# Exercises scripts/chain_successor.sh (the production self-chain
+# code) end to end without touching the collector: dispatching
+# this workflow runs the script with a fake window end 25 minutes
+# out, and the script dispatches chain-proof-target.yml, which
+# just echoes. Proves gh + actions:write token + dispatch work.
+name: Chain proof
+on:
+  workflow_dispatch:
+    inputs:
+      run_minutes:
+        description: "Accepted so the chain script can pass it; unused"
+        required: false
+        default: "25"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run production chain script against proof target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN_WORKFLOW: chain-proof-target.yml
+        run: |
+          export WINDOW_END=$(( $(date -u +%s) + 25 * 60 ))
+          bash scripts/chain_successor.sh
