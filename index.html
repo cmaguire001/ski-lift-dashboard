@@ -109,7 +109,7 @@
 
   <section class="card" aria-label="Other lifts">
     <details>
-      <summary id="inactive-summary">Closed / sensor offline</summary>
+      <summary id="inactive-summary">Closed / other sensors</summary>
       <ul class="inactive-list" id="inactive-lifts"></ul>
     </details>
   </section>
@@ -144,8 +144,15 @@ function renderLifts(lifts){
   // so the page still shows waits until the next export lands.
   const hasStatus = lifts.some(l => l.status != null);
   const open = lifts.filter(l => reporting(l) && (!hasStatus || l.status === "Open"));
-  const other = lifts.filter(l => !open.includes(l));
-  $("active-lifts").innerHTML = open.length ? open.map(l => {
+  // Open lifts whose sensor is not reporting have no wait count upstream
+  // (Occuspace sends null); show them in a dropdown under the live
+  // counts instead of burying them with the closed lifts. Canonical
+  // lifts only: Hub3/Summer variants stay in the other group.
+  const openNoSensor = lifts
+    .filter(l => !reporting(l) && l.status === "Open" && !l.variant)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const other = lifts.filter(l => !open.includes(l) && !openNoSensor.includes(l));
+  const openHtml = open.map(l => {
     const p = l.percentage;
     const bucket = l.wait_bucket || waitBucket(p);
     const width = p == null ? 0 : Math.min(100, Math.max(2, p / 9 * 100));
@@ -158,12 +165,20 @@ function renderLifts(lifts){
       <div class="nums"><strong>${esc(bucket)}</strong>${detail ? `<br>${esc(detail)}` : ""}</div>
       <div class="bar" role="img" aria-label="${esc(l.name)} estimated wait ${esc(bucket)}"><i class="${barClass(p ?? 0)}" style="width:${width}%"></i></div>
     </div>`;
-  }).join("") : "<p class='sub'>No open lifts with a reporting sensor right now.</p>";
+  }).join("");
+  const noSensorHtml = openNoSensor.length ? `<details>
+      <summary>Open · sensor offline — no live count (${openNoSensor.length})</summary>
+      <ul class="inactive-list">${openNoSensor.map(l =>
+        `<li>${esc(l.name)}</li>`).join("")}</ul>
+    </details>` : "";
+  $("active-lifts").innerHTML =
+    (openHtml || "<p class='sub'>No open lifts with a reporting sensor right now.</p>") +
+    noSensorHtml;
   const otherLabel = (l) => {
     if(!reporting(l)) return l.status ? `${l.status} · sensor offline` : "sensor offline";
     return l.status || "reporting";
   };
-  $("inactive-summary").textContent = `Closed / sensor offline (${other.length})`;
+  $("inactive-summary").textContent = `Closed / other sensors (${other.length})`;
   $("inactive-lifts").innerHTML = other.map(l =>
     `<li>${esc(l.name)}${l.variant ? ` <span class="badge">${esc(l.variant)}</span>` : ""} <span class="badge">${esc(otherLabel(l))}</span></li>`).join("");
 }
