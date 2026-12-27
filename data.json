@@ -1,44 +1,68 @@
 {
   "meta": {
     "resort": "Deer Valley",
-    "generated_at": "2026-12-26T23:29:46Z",
-    "latest_data_at": "2026-12-26T23:29:43.145000Z",
+    "generated_at": "2026-12-27T14:51:57Z",
+    "latest_data_at": "2026-12-27T14:51:50.689000Z",
     "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
     "active_lift_count": 11,
     "reporting_lift_count": 11,
-    "open_lift_count": 1,
+    "open_lift_count": 0,
     "lift_status_source": "mtnpowder",
     "total_lift_count": 47,
     "sample": false
   },
   "lifts": [
     {
-      "name": "Silver Lake Express",
-      "base_name": "Silver Lake Express",
-      "variant": null,
-      "wait_count": 0,
-      "percentage": 0.0,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Open",
-      "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-26T23:29:43.145000Z"
-    },
-    {
       "name": "Carpenter Express",
       "base_name": "Carpenter Express",
       "variant": null,
-      "wait_count": 6,
-      "percentage": 0.33,
+      "wait_count": 16,
+      "percentage": 0.89,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Sterling Express",
       "base_name": "Sterling Express",
+      "variant": null,
+      "wait_count": 14,
+      "percentage": 0.7,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Scheduled",
+      "wait_bucket": null,
+      "timestamp": "2026-12-27T14:51:50.689000Z"
+    },
+    {
+      "name": "Silver Lake Express",
+      "base_name": "Silver Lake Express",
+      "variant": null,
+      "wait_count": 12,
+      "percentage": 0.67,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Scheduled",
+      "wait_bucket": null,
+      "timestamp": "2026-12-27T14:51:50.689000Z"
+    },
+    {
+      "name": "Crown Point",
+      "base_name": "Crown Point",
+      "variant": null,
+      "wait_count": 4,
+      "percentage": 0.4,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Scheduled",
+      "wait_bucket": null,
+      "timestamp": "2026-12-27T14:51:50.689000Z"
+    },
+    {
+      "name": "Ruby Express",
+      "base_name": "Ruby Express",
       "variant": null,
       "wait_count": 6,
       "percentage": 0.3,
@@ -46,19 +70,7 @@
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
-    },
-    {
-      "name": "Crown Point",
-      "base_name": "Crown Point",
-      "variant": null,
-      "wait_count": 2,
-      "percentage": 0.2,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Scheduled",
-      "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Mountaineer Express",
@@ -70,19 +82,31 @@
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Empire Express",
       "base_name": "Empire Express",
       "variant": null,
-      "wait_count": 0,
-      "percentage": 0.0,
+      "wait_count": 1,
+      "percentage": 0.05,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
+    },
+    {
+      "name": "Quincy Express",
+      "base_name": "Quincy Express",
+      "variant": null,
+      "wait_count": 1,
+      "percentage": 0.05,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Scheduled",
+      "wait_bucket": null,
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Jordanelle Express Gondola",
@@ -94,31 +118,7 @@
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
-    },
-    {
-      "name": "Quincy Express",
-      "base_name": "Quincy Express",
-      "variant": null,
-      "wait_count": 0,
-      "percentage": 0.0,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Scheduled",
-      "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
-    },
-    {
-      "name": "Ruby Express",
-      "base_name": "Ruby Express",
-      "variant": null,
-      "wait_count": 0,
-      "percentage": 0.0,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Scheduled",
-      "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Sultan Express",
@@ -130,7 +130,7 @@
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Wasatch Express",
@@ -142,7 +142,7 @@
       "sensor_reporting": true,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Aurora",
@@ -154,7 +154,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Carpenter Express - Hub3",
@@ -166,7 +166,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Crown Point - Hub3",
@@ -178,7 +178,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "East Village Gondola",
@@ -190,7 +190,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Empire Express - Hub3",
@@ -202,7 +202,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Galena Express",
@@ -214,7 +214,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Homestake - Summer",
@@ -226,7 +226,7 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Homestake Express",
@@ -238,7 +238,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Homestake Express Winter - Hub3",
@@ -250,7 +250,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Hoodoo Express",
@@ -274,7 +274,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Judge",
@@ -286,7 +286,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Judge - Hub3",
@@ -298,7 +298,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Keetley Express",
@@ -310,7 +310,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Lady Morgan Express",
@@ -322,7 +322,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Lady Morgan Express - Hub3",
@@ -334,7 +334,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Mountaineer Express - Hub3",
@@ -346,7 +346,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Neptune Express",
@@ -358,7 +358,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Northside Express",
@@ -370,7 +370,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Northside Express - Hub3",
@@ -382,7 +382,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Pinyon Express",
@@ -394,7 +394,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Pioche Express",
@@ -406,7 +406,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Quincy Express - Hub3",
@@ -418,7 +418,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Red Cloud",
@@ -430,7 +430,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Revelator Express",
@@ -440,9 +440,9 @@
       "percentage": null,
       "is_active": false,
       "sensor_reporting": false,
-      "status": "Closed",
+      "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Ruby Express - Hub3",
@@ -454,7 +454,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Silver Lake Express - Summer",
@@ -464,9 +464,9 @@
       "percentage": null,
       "is_active": false,
       "sensor_reporting": false,
-      "status": "Open",
+      "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Silver Lake Express Winter - Hub3",
@@ -476,9 +476,9 @@
       "percentage": null,
       "is_active": false,
       "sensor_reporting": false,
-      "status": "Open",
+      "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Silver Strike Express",
@@ -490,7 +490,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Silver Strike Express - Hub3",
@@ -502,7 +502,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Sterling Express - Summer",
@@ -514,7 +514,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Sterling Express Winter - Hub3",
@@ -526,7 +526,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Sultan Express - Hub3",
@@ -538,7 +538,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Viking",
@@ -550,7 +550,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Vulcan Express",
@@ -562,7 +562,7 @@
       "sensor_reporting": false,
       "status": "Scheduled",
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     },
     {
       "name": "Wasatch Expresss - Hub3",
@@ -574,16 +574,10 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-26T23:29:43.145000Z"
+      "timestamp": "2026-12-27T14:51:50.689000Z"
     }
   ],
   "trend_7d_hourly": [
-    {
-      "hour": "2026-12-19T16:00:00",
-      "avg_percentage": 0.28,
-      "avg_wait_count": 5.0,
-      "samples": 1
-    },
     {
       "hour": "2026-12-20T08:00:00",
       "avg_percentage": 0.72,
@@ -1030,1590 +1024,7 @@
   ],
   "trends": {
     "timezone": "America/Denver",
-    "today_by_lift": {
-      "Carpenter Express": [
-        {
-          "time": "09:07",
-          "wait_count": 63,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:22",
-          "wait_count": 98,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:37",
-          "wait_count": 89,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:53",
-          "wait_count": 71,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:08",
-          "wait_count": 84,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:23",
-          "wait_count": 86,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:38",
-          "wait_count": 149,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:53",
-          "wait_count": 132,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:08",
-          "wait_count": 96,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:23",
-          "wait_count": 73,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:38",
-          "wait_count": 65,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 48,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 37,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:23",
-          "wait_count": 95,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:39",
-          "wait_count": 78,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:54",
-          "wait_count": 38,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:09",
-          "wait_count": 35,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 50,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 51,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:37",
-          "wait_count": 60,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:52",
-          "wait_count": 46,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:07",
-          "wait_count": 64,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:23",
-          "wait_count": 76,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:38",
-          "wait_count": 39,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:53",
-          "wait_count": 61,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:08",
-          "wait_count": 32,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:23",
-          "wait_count": 36,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:38",
-          "wait_count": 30,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:53",
-          "wait_count": 25,
-          "percentage": 0.99
-        },
-        {
-          "time": "16:08",
-          "wait_count": 22,
-          "percentage": 0.99
-        }
-      ],
-      "Crown Point": [
-        {
-          "time": "09:07",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:22",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "09:37",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:53",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "10:08",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "10:23",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "10:38",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "10:53",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "11:08",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "11:23",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "11:38",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "11:53",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "12:08",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "12:23",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "12:39",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "12:54",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "13:09",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "13:22",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "13:22",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "13:37",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "13:52",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:07",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:23",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:38",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:53",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "15:08",
-          "wait_count": 3,
-          "percentage": 0.3
-        },
-        {
-          "time": "15:23",
-          "wait_count": 3,
-          "percentage": 0.3
-        },
-        {
-          "time": "15:38",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "15:53",
-          "wait_count": 2,
-          "percentage": 0.2
-        }
-      ],
-      "Empire Express": [
-        {
-          "time": "09:07",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "09:22",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:37",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "09:53",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "10:08",
-          "wait_count": 18,
-          "percentage": 0.9
-        },
-        {
-          "time": "10:23",
-          "wait_count": 17,
-          "percentage": 0.85
-        },
-        {
-          "time": "10:38",
-          "wait_count": 16,
-          "percentage": 0.8
-        },
-        {
-          "time": "10:53",
-          "wait_count": 20,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:08",
-          "wait_count": 18,
-          "percentage": 0.9
-        },
-        {
-          "time": "11:23",
-          "wait_count": 19,
-          "percentage": 0.95
-        },
-        {
-          "time": "11:38",
-          "wait_count": 25,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 25,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 23,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:23",
-          "wait_count": 16,
-          "percentage": 0.8
-        },
-        {
-          "time": "12:39",
-          "wait_count": 12,
-          "percentage": 0.6
-        },
-        {
-          "time": "12:54",
-          "wait_count": 13,
-          "percentage": 0.65
-        },
-        {
-          "time": "13:09",
-          "wait_count": 14,
-          "percentage": 0.7
-        },
-        {
-          "time": "13:22",
-          "wait_count": 16,
-          "percentage": 0.8
-        },
-        {
-          "time": "13:22",
-          "wait_count": 16,
-          "percentage": 0.8
-        },
-        {
-          "time": "13:37",
-          "wait_count": 17,
-          "percentage": 0.85
-        },
-        {
-          "time": "13:52",
-          "wait_count": 14,
-          "percentage": 0.7
-        },
-        {
-          "time": "14:07",
-          "wait_count": 13,
-          "percentage": 0.65
-        },
-        {
-          "time": "14:23",
-          "wait_count": 14,
-          "percentage": 0.7
-        },
-        {
-          "time": "14:38",
-          "wait_count": 15,
-          "percentage": 0.75
-        },
-        {
-          "time": "14:53",
-          "wait_count": 8,
-          "percentage": 0.4
-        }
-      ],
-      "Jordanelle Express Gondola": [
-        {
-          "time": "09:07",
-          "wait_count": 4,
-          "percentage": 0.4
-        },
-        {
-          "time": "09:22",
-          "wait_count": 4,
-          "percentage": 0.4
-        },
-        {
-          "time": "09:37",
-          "wait_count": 9,
-          "percentage": 0.9
-        },
-        {
-          "time": "09:53",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "10:08",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "10:23",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "10:38",
-          "wait_count": 7,
-          "percentage": 0.7
-        },
-        {
-          "time": "10:53",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "11:08",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "11:23",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "11:38",
-          "wait_count": 6,
-          "percentage": 0.6
-        },
-        {
-          "time": "11:53",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "12:08",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "12:23",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "12:39",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "12:54",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "13:09",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "13:22",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "13:22",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "13:37",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "13:52",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:07",
-          "wait_count": 1,
-          "percentage": 0.1
-        },
-        {
-          "time": "14:23",
-          "wait_count": 4,
-          "percentage": 0.4
-        },
-        {
-          "time": "14:38",
-          "wait_count": 2,
-          "percentage": 0.2
-        },
-        {
-          "time": "14:53",
-          "wait_count": 6,
-          "percentage": 0.6
-        }
-      ],
-      "Mountaineer Express": [
-        {
-          "time": "09:07",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "09:22",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "09:37",
-          "wait_count": 13,
-          "percentage": 0.65
-        },
-        {
-          "time": "09:53",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "10:08",
-          "wait_count": 15,
-          "percentage": 0.75
-        },
-        {
-          "time": "10:23",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "10:38",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "10:53",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "11:08",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "11:23",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "11:38",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "11:53",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "12:08",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "12:23",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "12:39",
-          "wait_count": 11,
-          "percentage": 0.55
-        },
-        {
-          "time": "12:54",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "13:09",
-          "wait_count": 11,
-          "percentage": 0.55
-        },
-        {
-          "time": "13:22",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "13:22",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "13:37",
-          "wait_count": 12,
-          "percentage": 0.6
-        },
-        {
-          "time": "13:52",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "14:07",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "14:23",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "14:38",
-          "wait_count": 15,
-          "percentage": 0.75
-        },
-        {
-          "time": "14:53",
-          "wait_count": 11,
-          "percentage": 0.55
-        },
-        {
-          "time": "15:08",
-          "wait_count": 14,
-          "percentage": 0.7
-        },
-        {
-          "time": "15:23",
-          "wait_count": 15,
-          "percentage": 0.75
-        },
-        {
-          "time": "15:38",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "15:53",
-          "wait_count": 12,
-          "percentage": 0.6
-        },
-        {
-          "time": "16:08",
-          "wait_count": 10,
-          "percentage": 0.5
-        }
-      ],
-      "Quincy Express": [
-        {
-          "time": "09:07",
-          "wait_count": 26,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:22",
-          "wait_count": 30,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:37",
-          "wait_count": 46,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:53",
-          "wait_count": 47,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:08",
-          "wait_count": 91,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:23",
-          "wait_count": 99,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:38",
-          "wait_count": 108,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:53",
-          "wait_count": 108,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:08",
-          "wait_count": 114,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:23",
-          "wait_count": 115,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:38",
-          "wait_count": 107,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 117,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 105,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:23",
-          "wait_count": 96,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:39",
-          "wait_count": 89,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:54",
-          "wait_count": 97,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:09",
-          "wait_count": 100,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 101,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 103,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:37",
-          "wait_count": 69,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:52",
-          "wait_count": 89,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:07",
-          "wait_count": 97,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:23",
-          "wait_count": 87,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:38",
-          "wait_count": 65,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:53",
-          "wait_count": 64,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:08",
-          "wait_count": 28,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:23",
-          "wait_count": 35,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:38",
-          "wait_count": 25,
-          "percentage": 0.99
-        }
-      ],
-      "Ruby Express": [
-        {
-          "time": "09:07",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:22",
-          "wait_count": 11,
-          "percentage": 0.55
-        },
-        {
-          "time": "09:37",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "09:53",
-          "wait_count": 16,
-          "percentage": 0.8
-        },
-        {
-          "time": "10:08",
-          "wait_count": 27,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:23",
-          "wait_count": 42,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:38",
-          "wait_count": 38,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:53",
-          "wait_count": 57,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:08",
-          "wait_count": 61,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:23",
-          "wait_count": 51,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:38",
-          "wait_count": 67,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 83,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 75,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:23",
-          "wait_count": 141,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:39",
-          "wait_count": 89,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:54",
-          "wait_count": 94,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:09",
-          "wait_count": 63,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 95,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 93,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:37",
-          "wait_count": 86,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:52",
-          "wait_count": 112,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:07",
-          "wait_count": 75,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:23",
-          "wait_count": 93,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:38",
-          "wait_count": 83,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:53",
-          "wait_count": 53,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:08",
-          "wait_count": 44,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:23",
-          "wait_count": 40,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:38",
-          "wait_count": 14,
-          "percentage": 0.7
-        }
-      ],
-      "Silver Lake Express": [
-        {
-          "time": "08:52",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "09:07",
-          "wait_count": 12,
-          "percentage": 0.67
-        },
-        {
-          "time": "09:22",
-          "wait_count": 13,
-          "percentage": 0.72
-        },
-        {
-          "time": "09:37",
-          "wait_count": 15,
-          "percentage": 0.83
-        },
-        {
-          "time": "09:53",
-          "wait_count": 15,
-          "percentage": 0.83
-        },
-        {
-          "time": "10:08",
-          "wait_count": 15,
-          "percentage": 0.83
-        },
-        {
-          "time": "10:23",
-          "wait_count": 16,
-          "percentage": 0.89
-        },
-        {
-          "time": "10:38",
-          "wait_count": 18,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:53",
-          "wait_count": 17,
-          "percentage": 0.94
-        },
-        {
-          "time": "11:08",
-          "wait_count": 13,
-          "percentage": 0.72
-        },
-        {
-          "time": "11:23",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "11:38",
-          "wait_count": 12,
-          "percentage": 0.67
-        },
-        {
-          "time": "11:53",
-          "wait_count": 9,
-          "percentage": 0.5
-        },
-        {
-          "time": "12:08",
-          "wait_count": 9,
-          "percentage": 0.5
-        },
-        {
-          "time": "12:23",
-          "wait_count": 17,
-          "percentage": 0.94
-        },
-        {
-          "time": "12:39",
-          "wait_count": 9,
-          "percentage": 0.5
-        },
-        {
-          "time": "12:54",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "13:09",
-          "wait_count": 17,
-          "percentage": 0.94
-        },
-        {
-          "time": "13:22",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "13:22",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "13:37",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "13:52",
-          "wait_count": 9,
-          "percentage": 0.5
-        },
-        {
-          "time": "14:07",
-          "wait_count": 13,
-          "percentage": 0.72
-        },
-        {
-          "time": "14:23",
-          "wait_count": 12,
-          "percentage": 0.67
-        },
-        {
-          "time": "14:38",
-          "wait_count": 10,
-          "percentage": 0.56
-        },
-        {
-          "time": "14:53",
-          "wait_count": 12,
-          "percentage": 0.67
-        },
-        {
-          "time": "15:08",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "15:23",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "15:38",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "15:53",
-          "wait_count": 11,
-          "percentage": 0.61
-        },
-        {
-          "time": "16:08",
-          "wait_count": 8,
-          "percentage": 0.44
-        },
-        {
-          "time": "16:23",
-          "wait_count": 4,
-          "percentage": 0.22
-        },
-        {
-          "time": "16:29",
-          "wait_count": 0,
-          "percentage": 0.0
-        }
-      ],
-      "Sterling Express": [
-        {
-          "time": "09:07",
-          "wait_count": 40,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:22",
-          "wait_count": 46,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:37",
-          "wait_count": 49,
-          "percentage": 0.99
-        },
-        {
-          "time": "09:53",
-          "wait_count": 56,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:08",
-          "wait_count": 56,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:23",
-          "wait_count": 67,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:38",
-          "wait_count": 53,
-          "percentage": 0.99
-        },
-        {
-          "time": "10:53",
-          "wait_count": 72,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:08",
-          "wait_count": 77,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:23",
-          "wait_count": 68,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:38",
-          "wait_count": 68,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 60,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 59,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:23",
-          "wait_count": 53,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:39",
-          "wait_count": 70,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:54",
-          "wait_count": 67,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:09",
-          "wait_count": 59,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 60,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:22",
-          "wait_count": 60,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:37",
-          "wait_count": 68,
-          "percentage": 0.99
-        },
-        {
-          "time": "13:52",
-          "wait_count": 66,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:07",
-          "wait_count": 56,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:23",
-          "wait_count": 49,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:38",
-          "wait_count": 49,
-          "percentage": 0.99
-        },
-        {
-          "time": "14:53",
-          "wait_count": 54,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:08",
-          "wait_count": 38,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:23",
-          "wait_count": 38,
-          "percentage": 0.99
-        },
-        {
-          "time": "15:38",
-          "wait_count": 28,
-          "percentage": 0.99
-        }
-      ],
-      "Sultan Express": [
-        {
-          "time": "09:07",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "09:22",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "09:37",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "09:53",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "10:08",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "10:23",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "10:38",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "10:53",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "11:08",
-          "wait_count": 2,
-          "percentage": 0.1
-        },
-        {
-          "time": "11:23",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "11:38",
-          "wait_count": 30,
-          "percentage": 0.99
-        },
-        {
-          "time": "11:53",
-          "wait_count": 24,
-          "percentage": 0.99
-        },
-        {
-          "time": "12:08",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "12:23",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "12:39",
-          "wait_count": 5,
-          "percentage": 0.25
-        },
-        {
-          "time": "12:54",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "13:09",
-          "wait_count": 6,
-          "percentage": 0.3
-        },
-        {
-          "time": "13:22",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "13:22",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "13:37",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "13:52",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "14:07",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "14:23",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "14:38",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "14:53",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "15:08",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "15:23",
-          "wait_count": 0,
-          "percentage": 0.0
-        },
-        {
-          "time": "15:38",
-          "wait_count": 0,
-          "percentage": 0.0
-        }
-      ],
-      "Wasatch Express": [
-        {
-          "time": "09:07",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:22",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:37",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "09:53",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "10:08",
-          "wait_count": 10,
-          "percentage": 0.5
-        },
-        {
-          "time": "10:23",
-          "wait_count": 15,
-          "percentage": 0.75
-        },
-        {
-          "time": "10:38",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "10:53",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "11:08",
-          "wait_count": 11,
-          "percentage": 0.55
-        },
-        {
-          "time": "11:23",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "11:38",
-          "wait_count": 4,
-          "percentage": 0.2
-        },
-        {
-          "time": "11:53",
-          "wait_count": 8,
-          "percentage": 0.4
-        },
-        {
-          "time": "12:08",
-          "wait_count": 6,
-          "percentage": 0.3
-        },
-        {
-          "time": "12:23",
-          "wait_count": 5,
-          "percentage": 0.25
-        },
-        {
-          "time": "12:39",
-          "wait_count": 9,
-          "percentage": 0.45
-        },
-        {
-          "time": "12:54",
-          "wait_count": 5,
-          "percentage": 0.25
-        },
-        {
-          "time": "13:09",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "13:22",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "13:22",
-          "wait_count": 7,
-          "percentage": 0.35
-        },
-        {
-          "time": "13:37",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "13:52",
-          "wait_count": 5,
-          "percentage": 0.25
-        },
-        {
-          "time": "14:07",
-          "wait_count": 13,
-          "percentage": 0.65
-        },
-        {
-          "time": "14:23",
-          "wait_count": 6,
-          "percentage": 0.3
-        },
-        {
-          "time": "14:38",
-          "wait_count": 1,
-          "percentage": 0.05
-        },
-        {
-          "time": "14:53",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "15:08",
-          "wait_count": 2,
-          "percentage": 0.1
-        },
-        {
-          "time": "15:23",
-          "wait_count": 3,
-          "percentage": 0.15
-        },
-        {
-          "time": "15:38",
-          "wait_count": 3,
-          "percentage": 0.15
-        }
-      ]
-    },
+    "today_by_lift": {},
     "typical_by_lift": {
       "Carpenter Express": [
         {
@@ -2624,51 +1035,51 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 38.689655172413794,
-          "avg_percentage": 0.9762068965517241,
-          "samples": 58
+          "avg_wait_count": 41.37096774193548,
+          "avg_percentage": 0.9770967741935483,
+          "samples": 62
         },
         {
           "hour": 10,
-          "avg_wait_count": 56.03703703703704,
-          "avg_percentage": 0.9842592592592593,
-          "samples": 54
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 37.39655172413793,
-          "avg_percentage": 0.9636206896551724,
+          "avg_wait_count": 59.94827586206897,
+          "avg_percentage": 0.9846551724137931,
           "samples": 58
         },
         {
+          "hour": 11,
+          "avg_wait_count": 39.53225806451613,
+          "avg_percentage": 0.9653225806451613,
+          "samples": 62
+        },
+        {
           "hour": 12,
-          "avg_wait_count": 29.05263157894737,
-          "avg_percentage": 0.9292982456140351,
-          "samples": 57
+          "avg_wait_count": 31.21311475409836,
+          "avg_percentage": 0.9332786885245902,
+          "samples": 61
         },
         {
           "hour": 13,
-          "avg_wait_count": 26.53846153846154,
-          "avg_percentage": 0.9212307692307692,
-          "samples": 65
+          "avg_wait_count": 28.1,
+          "avg_percentage": 0.9261428571428572,
+          "samples": 70
         },
         {
           "hour": 14,
-          "avg_wait_count": 21.233333333333334,
-          "avg_percentage": 0.8253333333333334,
-          "samples": 60
+          "avg_wait_count": 23.65625,
+          "avg_percentage": 0.835625,
+          "samples": 64
         },
         {
           "hour": 15,
-          "avg_wait_count": 18.32075471698113,
-          "avg_percentage": 0.7837735849056604,
-          "samples": 53
+          "avg_wait_count": 19.19298245614035,
+          "avg_percentage": 0.7982456140350878,
+          "samples": 57
         },
         {
           "hour": 16,
-          "avg_wait_count": 11.642857142857142,
-          "avg_percentage": 0.6157142857142858,
-          "samples": 14
+          "avg_wait_count": 12.333333333333334,
+          "avg_percentage": 0.6406666666666667,
+          "samples": 15
         }
       ],
       "Crown Point": [
@@ -2680,83 +1091,83 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 1.7,
-          "avg_percentage": 0.17,
-          "samples": 10
+          "avg_wait_count": 1.7142857142857142,
+          "avg_percentage": 0.17142857142857143,
+          "samples": 14
         },
         {
           "hour": 10,
-          "avg_wait_count": 2.0,
-          "avg_percentage": 0.2,
-          "samples": 5
+          "avg_wait_count": 1.777777777777778,
+          "avg_percentage": 0.17777777777777778,
+          "samples": 9
         },
         {
           "hour": 11,
-          "avg_wait_count": 1.6666666666666667,
-          "avg_percentage": 0.16666666666666666,
-          "samples": 6
+          "avg_wait_count": 1.6,
+          "avg_percentage": 0.16,
+          "samples": 10
         },
         {
           "hour": 12,
-          "avg_wait_count": 1.8,
-          "avg_percentage": 0.18,
-          "samples": 5
+          "avg_wait_count": 1.777777777777778,
+          "avg_percentage": 0.17777777777777778,
+          "samples": 9
         },
         {
           "hour": 13,
-          "avg_wait_count": 1.8333333333333333,
-          "avg_percentage": 0.18333333333333332,
-          "samples": 6
+          "avg_wait_count": 1.7272727272727273,
+          "avg_percentage": 0.17272727272727273,
+          "samples": 11
         },
         {
           "hour": 14,
-          "avg_wait_count": 1.5,
-          "avg_percentage": 0.15,
-          "samples": 8
+          "avg_wait_count": 1.4166666666666667,
+          "avg_percentage": 0.14166666666666666,
+          "samples": 12
         },
         {
           "hour": 15,
-          "avg_wait_count": 2.0,
-          "avg_percentage": 0.2,
-          "samples": 4
+          "avg_wait_count": 2.25,
+          "avg_percentage": 0.225,
+          "samples": 8
         }
       ],
       "Empire Express": [
         {
           "hour": 9,
-          "avg_wait_count": 4.35,
-          "avg_percentage": 0.2175,
-          "samples": 20
+          "avg_wait_count": 4.541666666666667,
+          "avg_percentage": 0.22708333333333333,
+          "samples": 24
         },
         {
           "hour": 10,
-          "avg_wait_count": 12.3,
-          "avg_percentage": 0.591,
-          "samples": 20
+          "avg_wait_count": 13.208333333333334,
+          "avg_percentage": 0.64,
+          "samples": 24
         },
         {
           "hour": 11,
-          "avg_wait_count": 15.75,
-          "avg_percentage": 0.715,
-          "samples": 20
+          "avg_wait_count": 16.75,
+          "avg_percentage": 0.7554166666666666,
+          "samples": 24
         },
         {
           "hour": 12,
-          "avg_wait_count": 14.95,
-          "avg_percentage": 0.7255,
-          "samples": 20
+          "avg_wait_count": 15.125,
+          "avg_percentage": 0.73125,
+          "samples": 24
         },
         {
           "hour": 13,
-          "avg_wait_count": 14.24,
-          "avg_percentage": 0.7016,
-          "samples": 25
+          "avg_wait_count": 14.433333333333334,
+          "avg_percentage": 0.713,
+          "samples": 30
         },
         {
           "hour": 14,
-          "avg_wait_count": 11.25,
-          "avg_percentage": 0.5625,
-          "samples": 20
+          "avg_wait_count": 11.458333333333334,
+          "avg_percentage": 0.5729166666666666,
+          "samples": 24
         }
       ],
       "Homestake Express": [
@@ -2818,39 +1229,39 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 4.416666666666667,
-          "avg_percentage": 0.36541666666666667,
-          "samples": 24
+          "avg_wait_count": 4.428571428571429,
+          "avg_percentage": 0.3775,
+          "samples": 28
         },
         {
           "hour": 10,
-          "avg_wait_count": 5.105263157894737,
-          "avg_percentage": 0.48210526315789476,
-          "samples": 19
+          "avg_wait_count": 4.6521739130434785,
+          "avg_percentage": 0.44173913043478263,
+          "samples": 23
         },
         {
           "hour": 11,
-          "avg_wait_count": 2.2857142857142856,
-          "avg_percentage": 0.22857142857142856,
-          "samples": 21
+          "avg_wait_count": 2.24,
+          "avg_percentage": 0.224,
+          "samples": 25
         },
         {
           "hour": 12,
-          "avg_wait_count": 0.42857142857142855,
-          "avg_percentage": 0.04285714285714286,
-          "samples": 21
+          "avg_wait_count": 0.48,
+          "avg_percentage": 0.048,
+          "samples": 25
         },
         {
           "hour": 13,
-          "avg_wait_count": 1.1538461538461537,
-          "avg_percentage": 0.11538461538461539,
-          "samples": 26
+          "avg_wait_count": 1.064516129032258,
+          "avg_percentage": 0.1064516129032258,
+          "samples": 31
         },
         {
           "hour": 14,
-          "avg_wait_count": 0.96,
-          "avg_percentage": 0.096,
-          "samples": 25
+          "avg_wait_count": 1.2758620689655171,
+          "avg_percentage": 0.12758620689655173,
+          "samples": 29
         },
         {
           "hour": 15,
@@ -2918,51 +1329,51 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 6.454545454545454,
-          "avg_percentage": 0.32272727272727275,
-          "samples": 22
+          "avg_wait_count": 6.923076923076923,
+          "avg_percentage": 0.34615384615384615,
+          "samples": 26
         },
         {
           "hour": 10,
-          "avg_wait_count": 7.277777777777778,
-          "avg_percentage": 0.3638888888888889,
-          "samples": 18
+          "avg_wait_count": 7.7727272727272725,
+          "avg_percentage": 0.3886363636363636,
+          "samples": 22
         },
         {
           "hour": 11,
-          "avg_wait_count": 7.333333333333333,
-          "avg_percentage": 0.36666666666666664,
-          "samples": 18
+          "avg_wait_count": 7.681818181818182,
+          "avg_percentage": 0.3840909090909091,
+          "samples": 22
         },
         {
           "hour": 12,
-          "avg_wait_count": 8.882352941176471,
-          "avg_percentage": 0.4435294117647059,
-          "samples": 17
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 9.058823529411764,
-          "avg_percentage": 0.45294117647058824,
-          "samples": 17
-        },
-        {
-          "hour": 14,
-          "avg_wait_count": 6.714285714285714,
-          "avg_percentage": 0.3357142857142857,
+          "avg_wait_count": 9.047619047619047,
+          "avg_percentage": 0.4519047619047619,
           "samples": 21
         },
         {
+          "hour": 13,
+          "avg_wait_count": 9.409090909090908,
+          "avg_percentage": 0.47045454545454546,
+          "samples": 22
+        },
+        {
+          "hour": 14,
+          "avg_wait_count": 7.4,
+          "avg_percentage": 0.37,
+          "samples": 25
+        },
+        {
           "hour": 15,
-          "avg_wait_count": 7.4375,
-          "avg_percentage": 0.371875,
-          "samples": 16
+          "avg_wait_count": 8.45,
+          "avg_percentage": 0.4225,
+          "samples": 20
         },
         {
           "hour": 16,
-          "avg_wait_count": 5.2,
-          "avg_percentage": 0.26,
-          "samples": 5
+          "avg_wait_count": 6.0,
+          "avg_percentage": 0.3,
+          "samples": 6
         }
       ],
       "Northside Express": [
@@ -3018,45 +1429,45 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 31.325581395348838,
-          "avg_percentage": 0.7544186046511628,
-          "samples": 43
+          "avg_wait_count": 31.829787234042552,
+          "avg_percentage": 0.774468085106383,
+          "samples": 47
         },
         {
           "hour": 10,
-          "avg_wait_count": 69.05263157894737,
-          "avg_percentage": 0.9302631578947368,
-          "samples": 38
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 75.05263157894737,
-          "avg_percentage": 0.9276315789473685,
-          "samples": 38
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 64.08108108108108,
-          "avg_percentage": 0.9389189189189189,
-          "samples": 37
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 70.6086956521739,
-          "avg_percentage": 0.9519565217391305,
-          "samples": 46
-        },
-        {
-          "hour": 14,
-          "avg_wait_count": 44.11904761904762,
-          "avg_percentage": 0.7738095238095238,
+          "avg_wait_count": 72.14285714285714,
+          "avg_percentage": 0.935952380952381,
           "samples": 42
         },
         {
+          "hour": 11,
+          "avg_wait_count": 78.69047619047619,
+          "avg_percentage": 0.9335714285714286,
+          "samples": 42
+        },
+        {
+          "hour": 12,
+          "avg_wait_count": 67.26829268292683,
+          "avg_percentage": 0.9439024390243902,
+          "samples": 41
+        },
+        {
+          "hour": 13,
+          "avg_wait_count": 72.74509803921569,
+          "avg_percentage": 0.9556862745098039,
+          "samples": 51
+        },
+        {
+          "hour": 14,
+          "avg_wait_count": 47.08695652173913,
+          "avg_percentage": 0.792608695652174,
+          "samples": 46
+        },
+        {
           "hour": 15,
-          "avg_wait_count": 23.037037037037038,
-          "avg_percentage": 0.7551851851851852,
-          "samples": 27
+          "avg_wait_count": 23.666666666666668,
+          "avg_percentage": 0.7786666666666666,
+          "samples": 30
         },
         {
           "hour": 16,
@@ -3074,45 +1485,45 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 7.814814814814815,
-          "avg_percentage": 0.37148148148148147,
-          "samples": 27
+          "avg_wait_count": 8.032258064516128,
+          "avg_percentage": 0.38483870967741934,
+          "samples": 31
         },
         {
           "hour": 10,
-          "avg_wait_count": 28.636363636363637,
-          "avg_percentage": 0.8959090909090909,
-          "samples": 22
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 49.666666666666664,
-          "avg_percentage": 0.9428571428571428,
-          "samples": 21
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 47.904761904761905,
-          "avg_percentage": 0.9428571428571428,
-          "samples": 21
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 54.92307692307692,
-          "avg_percentage": 0.9519230769230769,
+          "avg_wait_count": 30.53846153846154,
+          "avg_percentage": 0.9103846153846153,
           "samples": 26
         },
         {
-          "hour": 14,
-          "avg_wait_count": 42.48,
-          "avg_percentage": 0.792,
+          "hour": 11,
+          "avg_wait_count": 52.2,
+          "avg_percentage": 0.9504,
           "samples": 25
         },
         {
+          "hour": 12,
+          "avg_wait_count": 56.2,
+          "avg_percentage": 0.9504,
+          "samples": 25
+        },
+        {
+          "hour": 13,
+          "avg_wait_count": 60.54838709677419,
+          "avg_percentage": 0.9580645161290322,
+          "samples": 31
+        },
+        {
+          "hour": 14,
+          "avg_wait_count": 47.10344827586207,
+          "avg_percentage": 0.8193103448275862,
+          "samples": 29
+        },
+        {
           "hour": 15,
-          "avg_wait_count": 30.2,
-          "avg_percentage": 0.7433333333333333,
-          "samples": 15
+          "avg_wait_count": 30.61111111111111,
+          "avg_percentage": 0.7683333333333333,
+          "samples": 18
         },
         {
           "hour": 16,
@@ -3124,57 +1535,57 @@
       "Silver Lake Express": [
         {
           "hour": 8,
-          "avg_wait_count": 11.23076923076923,
-          "avg_percentage": 0.6238461538461538,
-          "samples": 13
+          "avg_wait_count": 11.214285714285714,
+          "avg_percentage": 0.6228571428571429,
+          "samples": 14
         },
         {
           "hour": 9,
-          "avg_wait_count": 11.283018867924529,
-          "avg_percentage": 0.6077358490566038,
-          "samples": 53
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 11.48,
-          "avg_percentage": 0.6242,
-          "samples": 50
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 9.068965517241379,
-          "avg_percentage": 0.501551724137931,
-          "samples": 58
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 7.719298245614035,
-          "avg_percentage": 0.426140350877193,
+          "avg_wait_count": 11.456140350877194,
+          "avg_percentage": 0.6185964912280701,
           "samples": 57
         },
         {
+          "hour": 10,
+          "avg_wait_count": 11.851851851851851,
+          "avg_percentage": 0.6455555555555555,
+          "samples": 54
+        },
+        {
+          "hour": 11,
+          "avg_wait_count": 9.209677419354838,
+          "avg_percentage": 0.5095161290322581,
+          "samples": 62
+        },
+        {
+          "hour": 12,
+          "avg_wait_count": 7.967213114754099,
+          "avg_percentage": 0.44,
+          "samples": 61
+        },
+        {
           "hour": 13,
-          "avg_wait_count": 8.723076923076922,
-          "avg_percentage": 0.4849230769230769,
-          "samples": 65
+          "avg_wait_count": 8.942857142857143,
+          "avg_percentage": 0.497,
+          "samples": 70
         },
         {
           "hour": 14,
-          "avg_wait_count": 7.310344827586207,
-          "avg_percentage": 0.4060344827586207,
-          "samples": 58
+          "avg_wait_count": 7.596774193548387,
+          "avg_percentage": 0.4220967741935484,
+          "samples": 62
         },
         {
           "hour": 15,
-          "avg_wait_count": 8.0,
-          "avg_percentage": 0.4449056603773585,
-          "samples": 53
+          "avg_wait_count": 8.210526315789474,
+          "avg_percentage": 0.45649122807017545,
+          "samples": 57
         },
         {
           "hour": 16,
-          "avg_wait_count": 5.027777777777778,
-          "avg_percentage": 0.2788888888888889,
-          "samples": 36
+          "avg_wait_count": 4.948717948717949,
+          "avg_percentage": 0.2743589743589744,
+          "samples": 39
         }
       ],
       "Sterling Express": [
@@ -3186,89 +1597,89 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 36.44642857142857,
-          "avg_percentage": 0.9782142857142857,
-          "samples": 56
+          "avg_wait_count": 37.2,
+          "avg_percentage": 0.979,
+          "samples": 60
         },
         {
           "hour": 10,
-          "avg_wait_count": 46.58490566037736,
+          "avg_wait_count": 47.666666666666664,
           "avg_percentage": 0.99,
-          "samples": 53
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 46.275862068965516,
-          "avg_percentage": 0.9763793103448276,
-          "samples": 58
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 44.19298245614035,
-          "avg_percentage": 0.988421052631579,
           "samples": 57
         },
         {
+          "hour": 11,
+          "avg_wait_count": 47.693548387096776,
+          "avg_percentage": 0.9772580645161291,
+          "samples": 62
+        },
+        {
+          "hour": 12,
+          "avg_wait_count": 45.377049180327866,
+          "avg_percentage": 0.9885245901639345,
+          "samples": 61
+        },
+        {
           "hour": 13,
-          "avg_wait_count": 46.215384615384615,
-          "avg_percentage": 0.9893846153846154,
-          "samples": 65
+          "avg_wait_count": 47.385714285714286,
+          "avg_percentage": 0.9894285714285714,
+          "samples": 70
         },
         {
           "hour": 14,
-          "avg_wait_count": 36.327586206896555,
-          "avg_percentage": 0.9724137931034482,
-          "samples": 58
+          "avg_wait_count": 37.33870967741935,
+          "avg_percentage": 0.9735483870967742,
+          "samples": 62
         },
         {
           "hour": 15,
-          "avg_wait_count": 27.95,
-          "avg_percentage": 0.913,
-          "samples": 40
+          "avg_wait_count": 28.41860465116279,
+          "avg_percentage": 0.9183720930232558,
+          "samples": 43
         }
       ],
       "Sultan Express": [
         {
           "hour": 9,
-          "avg_wait_count": 0.05,
-          "avg_percentage": 0.0025,
-          "samples": 20
+          "avg_wait_count": 0.041666666666666664,
+          "avg_percentage": 0.0020833333333333333,
+          "samples": 24
         },
         {
           "hour": 10,
-          "avg_wait_count": 1.6,
-          "avg_percentage": 0.08,
-          "samples": 20
+          "avg_wait_count": 2.2083333333333335,
+          "avg_percentage": 0.11041666666666666,
+          "samples": 24
         },
         {
           "hour": 11,
-          "avg_wait_count": 6.2,
-          "avg_percentage": 0.274,
-          "samples": 20
+          "avg_wait_count": 7.666666666666667,
+          "avg_percentage": 0.3233333333333333,
+          "samples": 24
         },
         {
           "hour": 12,
-          "avg_wait_count": 4.8,
-          "avg_percentage": 0.2345,
-          "samples": 20
+          "avg_wait_count": 4.666666666666667,
+          "avg_percentage": 0.22875,
+          "samples": 24
         },
         {
           "hour": 13,
-          "avg_wait_count": 2.28,
-          "avg_percentage": 0.114,
-          "samples": 25
+          "avg_wait_count": 2.3333333333333335,
+          "avg_percentage": 0.11666666666666667,
+          "samples": 30
         },
         {
           "hour": 14,
-          "avg_wait_count": 1.35,
-          "avg_percentage": 0.0675,
-          "samples": 20
+          "avg_wait_count": 1.5833333333333333,
+          "avg_percentage": 0.07916666666666666,
+          "samples": 24
         },
         {
           "hour": 15,
-          "avg_wait_count": 0.6,
-          "avg_percentage": 0.03,
-          "samples": 15
+          "avg_wait_count": 0.5555555555555556,
+          "avg_percentage": 0.027777777777777776,
+          "samples": 18
         }
       ],
       "Wasatch Express": [
@@ -3280,45 +1691,45 @@
         },
         {
           "hour": 9,
-          "avg_wait_count": 3.706896551724138,
-          "avg_percentage": 0.1853448275862069,
-          "samples": 58
+          "avg_wait_count": 3.774193548387097,
+          "avg_percentage": 0.18870967741935485,
+          "samples": 62
         },
         {
           "hour": 10,
-          "avg_wait_count": 4.444444444444445,
-          "avg_percentage": 0.2222222222222222,
-          "samples": 54
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 4.362068965517241,
-          "avg_percentage": 0.21810344827586206,
+          "avg_wait_count": 4.844827586206897,
+          "avg_percentage": 0.24224137931034484,
           "samples": 58
         },
         {
+          "hour": 11,
+          "avg_wait_count": 4.580645161290323,
+          "avg_percentage": 0.22903225806451613,
+          "samples": 62
+        },
+        {
           "hour": 12,
-          "avg_wait_count": 3.649122807017544,
-          "avg_percentage": 0.1824561403508772,
-          "samples": 57
+          "avg_wait_count": 3.819672131147541,
+          "avg_percentage": 0.19098360655737706,
+          "samples": 61
         },
         {
           "hour": 13,
-          "avg_wait_count": 3.9384615384615387,
-          "avg_percentage": 0.19692307692307692,
-          "samples": 65
+          "avg_wait_count": 4.071428571428571,
+          "avg_percentage": 0.20357142857142857,
+          "samples": 70
         },
         {
           "hour": 14,
-          "avg_wait_count": 3.2333333333333334,
-          "avg_percentage": 0.16166666666666665,
-          "samples": 60
+          "avg_wait_count": 3.390625,
+          "avg_percentage": 0.16953125,
+          "samples": 64
         },
         {
           "hour": 15,
-          "avg_wait_count": 3.0,
-          "avg_percentage": 0.15,
-          "samples": 40
+          "avg_wait_count": 2.9767441860465116,
+          "avg_percentage": 0.14883720930232558,
+          "samples": 43
         },
         {
           "hour": 16,
@@ -4080,95 +2491,6 @@
         "samples": 5
       }
     ],
-    "lift_summary_today": [
-      {
-        "name": "Carpenter Express",
-        "peak_wait_count": 149,
-        "peak_time": "10:38",
-        "avg_wait_count": 64.3,
-        "samples": 30,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Ruby Express",
-        "peak_wait_count": 141,
-        "peak_time": "12:23",
-        "avg_wait_count": 61.214285714285715,
-        "samples": 28,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Quincy Express",
-        "peak_wait_count": 117,
-        "peak_time": "11:53",
-        "avg_wait_count": 80.64285714285714,
-        "samples": 28,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Sterling Express",
-        "peak_wait_count": 77,
-        "peak_time": "11:08",
-        "avg_wait_count": 56.642857142857146,
-        "samples": 28,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Sultan Express",
-        "peak_wait_count": 30,
-        "peak_time": "11:38",
-        "avg_wait_count": 4.357142857142857,
-        "samples": 28,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Empire Express",
-        "peak_wait_count": 25,
-        "peak_time": "11:53",
-        "avg_wait_count": 14.84,
-        "samples": 25,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Silver Lake Express",
-        "peak_wait_count": 18,
-        "peak_time": "10:38",
-        "avg_wait_count": 11.666666666666666,
-        "samples": 33,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Wasatch Express",
-        "peak_wait_count": 15,
-        "peak_time": "10:23",
-        "avg_wait_count": 6.285714285714286,
-        "samples": 28,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Mountaineer Express",
-        "peak_wait_count": 15,
-        "peak_time": "14:38",
-        "avg_wait_count": 10.366666666666667,
-        "samples": 30,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Jordanelle Express Gondola",
-        "peak_wait_count": 9,
-        "peak_time": "09:37",
-        "avg_wait_count": 2.2,
-        "samples": 25,
-        "share_wait_4plus": 0.0
-      },
-      {
-        "name": "Crown Point",
-        "peak_wait_count": 3,
-        "peak_time": "15:08",
-        "avg_wait_count": 1.6896551724137931,
-        "samples": 29,
-        "share_wait_4plus": 0.0
-      }
-    ]
+    "lift_summary_today": []
   }
 }
