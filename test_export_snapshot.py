@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Unit tests for export_snapshot pure helpers (no database, no network)."""
 
+import io
+import json
 import unittest
+import urllib.error
 from datetime import datetime
+from unittest import mock
 
+import export_snapshot
 from export_snapshot import (
     build_snapshot,
     build_trends,
+    cm_to_inches,
+    fetch_weather,
     lift_row_to_dict,
     parse_lift_statuses,
+    parse_weather,
     wait_bucket,
 )
 
@@ -155,6 +163,149 @@ class BuildTrendsTest(unittest.TestCase):
         trends = build_trends({})
         self.assertEqual(trends["today_by_lift"], {})
         self.assertEqual(trends["heatmap_14d"], [])
+
+
+def sample_weather_payload():
+    """Open-Meteo-shaped payload; snowfall values are cm, as the API
+    returns them even with temperature_unit=fahrenheit."""
+    return {
+        "latitude": 40.63195,
+        "longitude": -111.486176,
+        "elevation": 2203.0,
+        "timezone": "America/Denver",
+        "current": {
+            "time": "2026-12-28T10:00",
+            "temperature_2m": 31.6,
+            "apparent_temperature": 19.6,
+            "weather_code": 73,
+            "is_day": 1,
+            "wind_speed_10m": 12.6,
+            "wind_gusts_10m": 15.4,
+            "snowfall": 1.27,
+        },
+        "hourly": {
+            "time": [
+                "2026-12-28T08:00",
+                "2026-12-28T09:00",
+                "2026-12-28T10:00",
+                "2026-12-28T11:00",
+                "2026-12-29T10:00",
+            ],
+            "temperature_2m": [26.0, 28.4, 31.6, 33.0, 30.0],
+            # cm: 2.54 + 1.27 + 0 so far = 1.5 in; 11:00 is future
+            # and must not count toward "so far"; next day excluded.
+            "snowfall": [2.54, 1.27, 0.0, 25.4, 25.4],
+            "weather_code": [71, 73, 73, 3, 3],
+            "wind_speed_10m": [9.0, 14.4, 12.6, 11.0, 8.0],
+        },
+        "daily": {
+            "time": ["2026-12-28", "2026-12-29"],
+            "snowfall_sum": [7.62, 0.0],  # cm -> 3.0 in forecast today
+            "temperature_2m_max": [36.3, 34.3],
+            "temperature_2m_min": [18.5, 23.5],
+        },
+    }
+
+
+class WeatherTest(unittest.TestCase):
+    def test_cm_to_inches(self):
+        self.assertEqual(cm_to_inches(2.54), 1.0)
+        self.assertEqual(cm_to_inches(0), 0.0)
+        self.assertIsNone(cm_to_inches(None))
+
+    def test_parse_weather_converts_and_labels(self):
+        weather = parse_weather(sample_weather_payload())
+        self.assertEqual(weather["source"], "open-meteo")
+        self.assertEqual(weather["elevation_ft"], 7228)
+        current = weather["current"]
+        self.assertEqual(current["temp_f"], 31.6)
+        self.assertEqual(current["feels_like_f"], 19.6)
+        self.assertEqual(current["condition"], "Snow")
+        self.assertIs(current["is_day"], True)
+        self.assertEqual(current["snowfall_in"], 0.5)  # 1.27 cm
+        today = weather["today"]
+        self.assertEqual(today["snowfall_so_far_in"], 1.5)
+        self.assertEqual(today["snowfall_forecast_in"], 3.0)
+        self.assertEqual(today["temp_high_f"], 36.3)
+        # Only today's hours are kept for the trend annotation.
+        self.assertEqual(
+            [h["time"] for h in weather["hourly_today"]],
+            ["08:00", "09:00", "10:00", "11:00"],
+        )
+        self.assertEqual(weather["hourly_today"][0]["snowfall_in"], 1.0)
+
+    def test_parse_weather_malformed_returns_none(self):
+        self.assertIsNone(parse_weather({}))
+        self.assertIsNone(parse_weather({"current": {}}))
+        self.assertIsNone(
+            parse_weather(
+                {"current": {"time": "2026-12-28T10:00",
+                             "temperature_2m": None}}
+            )
+        )
+        self.assertIsNone(parse_weather({"current": "nope"}))
+        self.assertIsNone(parse_weather(None))
+
+    def test_is_day_night_and_missing(self):
+        payload = sample_weather_payload()
+        payload["current"]["is_day"] = 0
+        self.assertIs(parse_weather(payload)["current"]["is_day"], False)
+        payload = sample_weather_payload()
+        del payload["current"]["is_day"]
+        self.assertIsNone(parse_weather(payload)["current"]["is_day"])
+
+    def test_open_meteo_url_requests_is_day(self):
+        self.assertIn("is_day", export_snapshot.OPEN_METEO_URL)
+
+    def test_unknown_weather_code(self):
+        payload = sample_weather_payload()
+        payload["current"]["weather_code"] = 1234
+        self.assertEqual(
+            parse_weather(payload)["current"]["condition"], "Unknown"
+        )
+
+    def test_fetch_weather_fail_soft_on_network_error(self):
+        with mock.patch.object(
+            export_snapshot.urllib.request,
+            "urlopen",
+            side_effect=urllib.error.URLError("down"),
+        ):
+            self.assertIsNone(fetch_weather())
+        with mock.patch.object(
+            export_snapshot.urllib.request,
+            "urlopen",
+            side_effect=TimeoutError("slow"),
+        ):
+            self.assertIsNone(fetch_weather())
+
+    def test_fetch_weather_fail_soft_on_malformed_json(self):
+        fake = mock.MagicMock()
+        fake.__enter__.return_value = io.BytesIO(b"not json")
+        with mock.patch.object(
+            export_snapshot.urllib.request, "urlopen", return_value=fake
+        ):
+            self.assertIsNone(fetch_weather())
+
+    def test_fetch_weather_parses_live_shape(self):
+        body = json.dumps(sample_weather_payload()).encode()
+        fake = mock.MagicMock()
+        fake.__enter__.return_value = io.BytesIO(body)
+        with mock.patch.object(
+            export_snapshot.urllib.request, "urlopen", return_value=fake
+        ) as urlopen:
+            weather = fetch_weather()
+        self.assertEqual(weather["current"]["temp_f"], 31.6)
+        # Short timeout so a hanging API cannot stall the loop.
+        self.assertLessEqual(urlopen.call_args.kwargs["timeout"], 10)
+
+    def test_snapshot_weather_block_and_meta(self):
+        weather = parse_weather(sample_weather_payload())
+        snap = build_snapshot([], [], [], weather=weather)
+        self.assertEqual(snap["weather"]["current"]["temp_f"], 31.6)
+        self.assertEqual(snap["meta"]["weather_source"], "open-meteo")
+        snap = build_snapshot([], [], [])
+        self.assertIsNone(snap["weather"])
+        self.assertEqual(snap["meta"]["weather_source"], "unavailable")
 
 
 if __name__ == "__main__":

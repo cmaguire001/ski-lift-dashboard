@@ -59,6 +59,8 @@
   .heat .cell{border-radius:4px;padding:.28rem 0;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
   .heat .lab{text-align:right;padding-right:.4rem;align-self:center}
   .note{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+  .wx-icon{display:inline-block;width:1.4em;height:1.4em;vertical-align:-0.25em;
+    margin-right:.35em;color:var(--accent)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <script data-goatcounter="https://ski-lift-dashboard.goatcounter.com/count"
@@ -82,6 +84,7 @@
     </div>
   </section>
 
+
   <section class="card" aria-label="Trend insights">
     <div class="insights" id="insights"><p class="sub">Loading trends…</p></div>
   </section>
@@ -91,6 +94,7 @@
     <div id="today-chart"><p class="sub">Loading…</p></div>
     <div class="legend" id="today-legend"></div>
     <p class="note" id="today-note"></p>
+    <p class="note" id="today-weather"></p>
     <p class="note">Dashed = typical day at that hour (last 28 days, excluding today). Sensor-zone headcount estimates, open lifts only; history before status tracking is approximate.</p>
   </section>
 
@@ -120,8 +124,13 @@
     <h2>Busiest hours — avg. people per lift (last 30 days, Mountain Time)</h2>
     <div class="hours" id="busiest"></div>
   </section>
+  <section class="card" id="weather-card" aria-label="Weather" hidden>
+    <h2>Weather at Deer Valley (model)</h2>
+    <div class="insights" id="weather"></div>
+    <p class="note" id="weather-note"></p>
+  </section>
 </main>
-<footer>Wait buckets match Deer Valley’s mapping of Occuspace sensor estimates; open/closed status from the MtnPowder feed · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
+<footer>Wait buckets match Deer Valley’s mapping of Occuspace sensor estimates; open/closed status from the MtnPowder feed · Weather data by <a href="https://open-meteo.com/" style="color:var(--accent)">Open-Meteo.com</a> (model data, not the resort snow report) · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
 
 <script>
 "use strict";
@@ -320,6 +329,109 @@ function renderSummary(trends){
   </div>`).join("");
 }
 
+// Inline SVG condition icon keyed to the WMO weather_code. Decorative
+// only (aria-hidden); the condition text beside it carries the meaning.
+function weatherIcon(code, isDay){
+  const day = isDay == null ? true : !!isDay;
+  const sun = '<circle cx="12" cy="12" r="4"/>'
+    + '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4'
+    + 'M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const moon = '<path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/>';
+  const cloud = '<path d="M17.5 18.5h-11a4 4 0 1 1 .6-7.95'
+    + 'A5.5 5.5 0 0 1 17.9 12a3.5 3.5 0 0 1-.4 6.5z"/>';
+  const smallSun = '<circle cx="7.5" cy="7" r="2.6"/>'
+    + '<path d="M7.5 1.8v1.6M2.3 7h1.6M3.8 3.3l1.1 1.1M11.2 3.3l-1.1 1.1"/>';
+  const smallMoon = '<path d="M15.5 3.2A4.6 4.6 0 1 0 18 9.6'
+    + 'a3.7 3.7 0 0 1-2.5-6.4z"/>';
+  const lowCloud = '<path d="M17.5 20.5h-9a3.6 3.6 0 1 1 .5-7.15'
+    + 'A5 5 0 0 1 17.8 15a3.2 3.2 0 0 1-.3 5.5z"/>';
+  const flake = (x, y) => `<path d="M${x} ${y - 1.6}v3.2`
+    + `M${x - 1.4} ${y - 0.8}l2.8 1.6M${x + 1.4} ${y - 0.8}l-2.8 1.6"/>`;
+  let name, body;
+  if(code === 0){ name = day ? "clear-day" : "clear-night"; body = day ? sun : moon; }
+  else if(code === 1 || code === 2){
+    name = day ? "partly-day" : "partly-night";
+    body = (day ? smallSun : smallMoon) + lowCloud;
+  }
+  else if(code === 3){
+    name = "overcast";
+    body = '<path d="M15 10.5H7.5a3.4 3.4 0 1 1 .5-6.75'
+      + 'A4.6 4.6 0 0 1 16.9 6 3 3 0 0 1 15 10.5z"/>' + lowCloud;
+  }
+  else if(code === 45 || code === 48){
+    name = "fog";
+    body = '<g transform="translate(0,-2.5)">' + cloud + '</g>'
+      + '<path d="M5 19h14M7 22h10"/>';
+  }
+  else if(code >= 51 && code <= 55){
+    name = "drizzle";
+    body = cloud + '<path d="M8 21h.01M12 22h.01M16 21h.01"/>';
+  }
+  else if(code === 56 || code === 57 || code === 66 || code === 67){
+    name = "freezing-rain";
+    body = cloud + '<path d="M9 20l-1 2.4M15 20l-1 2.4"/>' + flake(12, 21.2);
+  }
+  else if((code >= 61 && code <= 65) || (code >= 80 && code <= 82)){
+    name = "rain";
+    body = cloud + '<path d="M8.5 20l-1 2.6M12.5 20l-1 2.6M16.5 20l-1 2.6"/>';
+  }
+  else if(code === 71 || code === 73 || code === 75){
+    name = "snow";
+    body = cloud + flake(8.5, 21.2) + flake(15.5, 21.2);
+  }
+  else if(code === 77 || code === 85 || code === 86){
+    name = "snow-showers";
+    body = cloud + '<path d="M8 20.4h.01M16 22h.01"/>' + flake(12, 21.2);
+  }
+  else if(code >= 95 && code <= 99){
+    name = "thunderstorm";
+    body = cloud + '<path d="M13 15.5l-3.2 4.6h2.9l-1.4 3.4 4.4-5h-3l1.3-3z"/>';
+  }
+  else{
+    name = "unknown";
+    body = '<circle cx="12" cy="12" r="9"/>'
+      + '<path d="M9.6 9.2A2.6 2.6 0 1 1 13.2 12c-.8.3-1.2.9-1.2 1.8"/>'
+      + '<path d="M12 17.2h.01"/>';
+  }
+  return `<svg class="wx-icon" data-icon="${name}" viewBox="0 0 24 24"`
+    + ' fill="none" stroke="currentColor" stroke-width="1.8"'
+    + ' stroke-linecap="round" stroke-linejoin="round"'
+    + ` aria-hidden="true" focusable="false">${body}</svg>`;
+}
+
+function renderWeather(weather){
+  const card = $("weather-card");
+  // Old snapshots (and weather-feed outages) have no weather block:
+  // hide the card rather than showing blanks or breaking the page.
+  if(!weather || !weather.current){ card.hidden = true; $("today-weather").textContent = ""; return; }
+  card.hidden = false;
+  const c = weather.current, t = weather.today || {};
+  const deg = (v) => v == null ? "—" : Math.round(v) + "&deg;F";
+  const mph = (v) => v == null ? "—" : Math.round(v) + " mph";
+  const inch = (v) => v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1) + " in";
+  const cell = (k,v,d) => `<div class="insight"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("weather").innerHTML = [
+    cell("Now", deg(c.temp_f), `feels like ${deg(c.feels_like_f)}`),
+    cell("Conditions",
+      weatherIcon(c.weather_code, c.is_day) + esc(c.condition || "Unknown"),
+      t.temp_high_f != null ? `high ${deg(t.temp_high_f)} · low ${deg(t.temp_low_f)}` : ""),
+    cell("Wind", mph(c.wind_mph), `gusts ${mph(c.gust_mph)}`),
+    cell("Snow today (model)", inch(t.snowfall_so_far_in),
+      `so far · ${inch(t.snowfall_forecast_in)} forecast for the day`),
+  ].join("");
+  const elev = weather.elevation_ft ? ` at about ${weather.elevation_ft.toLocaleString()} ft` : "";
+  $("weather-note").textContent =
+    `Model weather for the Deer Valley area${elev} — not Deer Valley's official snow report. Weather data by Open-Meteo.com.`;
+  // Hourly annotation under today's trend chart (lift hours only).
+  const hours = (weather.hourly_today || []).filter(h => h.hour >= 9 && h.hour <= 16);
+  $("today-weather").textContent = hours.length
+    ? "Weather by hour (model): " + hours.map(h =>
+        `${hourLabel(h.hour)} ${h.temp_f == null ? "—" : Math.round(h.temp_f) + "\u00B0F"}` +
+        (h.snowfall_in > 0 ? `, snow ${(Math.round(h.snowfall_in * 10) / 10).toFixed(1)} in` : "")
+      ).join(" · ")
+    : "";
+}
+
 function renderBusiest(rows){
   $("busiest").innerHTML = (rows || []).slice(0,5).map(r =>
     `<div class="hour"><div class="h">${hourLabel(r.hour_local ?? r.hour_utc)}</div>
@@ -350,6 +462,7 @@ async function load(){
       }
     }
     const trends = data.trends || {};
+    renderWeather(data.weather);
     renderInsights(trends, meta);
     renderToday(trends);
     renderHeatmap(trends);

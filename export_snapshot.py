@@ -39,16 +39,46 @@ wait-times widget, 2026-12-12):
 Lift open/closed status comes from the MtnPowder feed Deer Valley's
 own widget cross-references, matched by canonical lift name. If that
 feed is unreachable the snapshot is still written, with status null.
+
+Weather comes from Open-Meteo (free, no API key, non-commercial use,
+attribution required), fetched here at export time so each snapshot
+carries the weather alongside the lift waits and page visitors never
+hit the API themselves. It is model data for the resort area, not
+Deer Valley's official snow report. Like lift status, it is
+enrichment: if the fetch fails the snapshot is still written, with
+weather null.
 """
 
 import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
 MTNPOWDER_URL = "https://www.mtnpowder.com/feed?resortId=49"
+
+# Deer Valley, Park City UT. Open-Meteo snaps this to its model grid
+# (verified 2026-12-28: 40.632, -111.486, elevation 2203 m, roughly
+# mid-mountain between the 6,570 ft base and 9,570 ft summit).
+OPEN_METEO_PARAMS = {
+    "latitude": 40.6374,
+    "longitude": -111.4783,
+    "current": (
+        "temperature_2m,apparent_temperature,weather_code,is_day,"
+        "wind_speed_10m,wind_gusts_10m,snowfall"
+    ),
+    "hourly": "temperature_2m,snowfall,weather_code,wind_speed_10m",
+    "daily": "snowfall_sum,temperature_2m_max,temperature_2m_min",
+    "temperature_unit": "fahrenheit",
+    "wind_speed_unit": "mph",
+    "timezone": "America/Denver",
+    "forecast_days": 2,
+}
+OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(
+    OPEN_METEO_PARAMS
+)
 
 # ---------------------------------------------------------------------------
 # Pure transform helpers (unit-tested without a database)
@@ -135,6 +165,171 @@ def fetch_lift_statuses(url=MTNPOWDER_URL, timeout=15):
         print(f"WARNING: lift status feed unavailable: {exc}", file=sys.stderr)
         return {}
     return parse_lift_statuses(payload)
+
+
+# WMO weather codes as documented by Open-Meteo.
+WEATHER_CONDITIONS = {
+    0: "Clear",
+    1: "Mostly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Fog",
+    51: "Light drizzle",
+    53: "Drizzle",
+    55: "Heavy drizzle",
+    56: "Freezing drizzle",
+    57: "Freezing drizzle",
+    61: "Light rain",
+    63: "Rain",
+    65: "Heavy rain",
+    66: "Freezing rain",
+    67: "Freezing rain",
+    71: "Light snow",
+    73: "Snow",
+    75: "Heavy snow",
+    77: "Snow grains",
+    80: "Light rain showers",
+    81: "Rain showers",
+    82: "Heavy rain showers",
+    85: "Snow showers",
+    86: "Heavy snow showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with hail",
+    99: "Thunderstorm with hail",
+}
+
+
+def cm_to_inches(cm):
+    """Open-Meteo reports snowfall in cm even when other units are
+    imperial (verified in current_units/hourly_units), so convert
+    explicitly. None passes through."""
+    if cm is None:
+        return None
+    return round(cm / 2.54, 2)
+
+
+def parse_weather(payload):
+    """Extract the dashboard weather block from an Open-Meteo payload.
+
+    Returns None for a malformed payload (missing current conditions)
+    so the caller can publish weather: null instead of failing.
+    Snowfall figures are model estimates, not resort-reported totals:
+    snowfall_so_far_in sums today's hourly model snowfall up to the
+    current hour; snowfall_forecast_in is the model's full-day total.
+    """
+    try:
+        current = payload["current"]
+        temp_f = current["temperature_2m"]
+        current_time = current["time"]  # local ISO, e.g. 2026-12-28T10:00
+        if temp_f is None or not current_time:
+            return None
+        today = current_time[:10]
+        hourly = payload.get("hourly") or {}
+        times = hourly.get("time") or []
+        hourly_today = []
+        snowfall_so_far_cm = 0.0
+        for i, ts in enumerate(times):
+            if not ts.startswith(today):
+                continue
+
+            def at(key, i=i):
+                values = hourly.get(key) or []
+                return values[i] if i < len(values) else None
+
+            snow_cm = at("snowfall")
+            if ts <= current_time and snow_cm is not None:
+                snowfall_so_far_cm += snow_cm
+            hourly_today.append(
+                {
+                    "time": ts[11:16],
+                    "hour": int(ts[11:13]),
+                    "temp_f": _num(at("temperature_2m")),
+                    "snowfall_in": cm_to_inches(snow_cm),
+                    "weather_code": _int(at("weather_code")),
+                    "wind_mph": _num(at("wind_speed_10m")),
+                }
+            )
+        daily = payload.get("daily") or {}
+        daily_dates = daily.get("time") or []
+        day_idx = daily_dates.index(today) if today in daily_dates else None
+
+        def daily_at(key):
+            if day_idx is None:
+                return None
+            values = daily.get(key) or []
+            return values[day_idx] if day_idx < len(values) else None
+
+        code = _int(current.get("weather_code"))
+        elevation_m = _num(payload.get("elevation"))
+        return {
+            "source": "open-meteo",
+            "attribution": "Weather data by Open-Meteo.com",
+            "note": (
+                "Model weather for the Deer Valley area, "
+                "not the resort's official snow report."
+            ),
+            "latitude": _num(payload.get("latitude")),
+            "longitude": _num(payload.get("longitude")),
+            "elevation_m": elevation_m,
+            "elevation_ft": (
+                round(elevation_m * 3.28084) if elevation_m else None
+            ),
+            "timezone": payload.get("timezone") or "America/Denver",
+            "current_time_local": current_time,
+            "current": {
+                "temp_f": _num(temp_f),
+                "feels_like_f": _num(current.get("apparent_temperature")),
+                "weather_code": code,
+                "condition": WEATHER_CONDITIONS.get(code, "Unknown"),
+                # 1 = day, 0 = night; drives the sun/moon icon.
+                # None when the feed omits it (UI defaults to day).
+                "is_day": (
+                    None
+                    if current.get("is_day") is None
+                    else bool(_int(current.get("is_day")))
+                ),
+                "wind_mph": _num(current.get("wind_speed_10m")),
+                "gust_mph": _num(current.get("wind_gusts_10m")),
+                "snowfall_in": cm_to_inches(current.get("snowfall")),
+            },
+            "today": {
+                "date": today,
+                "snowfall_so_far_in": cm_to_inches(snowfall_so_far_cm),
+                "snowfall_forecast_in": cm_to_inches(
+                    daily_at("snowfall_sum")
+                ),
+                "temp_high_f": _num(daily_at("temperature_2m_max")),
+                "temp_low_f": _num(daily_at("temperature_2m_min")),
+            },
+            "hourly_today": hourly_today,
+        }
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def fetch_weather(url=OPEN_METEO_URL, timeout=8):
+    """Fetch Open-Meteo weather; None (not an exception) on failure.
+
+    Weather is enrichment: an API outage, slowness, or malformed
+    payload must not block publishing the lift snapshot. Short
+    timeout, no retries, so a hanging API cannot stall the
+    15-minute collection loop.
+    """
+    try:
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "ski-lift-dashboard-export"}
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
+            payload = json.load(resp)
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+        print(f"WARNING: weather feed unavailable: {exc}", file=sys.stderr)
+        return None
+    weather = parse_weather(payload)
+    if weather is None:
+        print("WARNING: weather feed returned malformed payload",
+              file=sys.stderr)
+    return weather
 
 
 def lift_row_to_dict(row, lift_statuses=None):
@@ -272,6 +467,7 @@ def build_snapshot(
     generated_at=None,
     lift_statuses=None,
     trend_rows=None,
+    weather=None,
 ):
     """Assemble the snapshot dict from raw query rows. Pure function."""
     lifts = sort_lifts(
@@ -302,6 +498,7 @@ def build_snapshot(
             "lift_status_source": (
                 "mtnpowder" if lift_statuses else "unavailable"
             ),
+            "weather_source": "open-meteo" if weather else "unavailable",
             "total_lift_count": len(lifts),
             "sample": False,
         },
@@ -309,6 +506,8 @@ def build_snapshot(
         "trend_7d_hourly": [hourly_row_to_dict(r) for r in hourly_rows],
         "busiest_hours": [busiest_row_to_dict(r) for r in busiest_rows],
         "trends": build_trends(trend_rows or {}),
+        # null when the weather fetch failed; UI hides the card.
+        "weather": weather,
     }
 
 
@@ -476,6 +675,7 @@ def fetch_snapshot(conn):
         busiest,
         lift_statuses=fetch_lift_statuses(),
         trend_rows=trend_rows,
+        weather=fetch_weather(),
     )
 
 
