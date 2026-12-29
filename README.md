@@ -51,7 +51,7 @@ Occuspace API ──► private collector repo (GitHub Actions, ~every 15 min)
   [Open-Meteo](https://open-meteo.com/) (free, no API key,
   non-commercial use; weather data by Open-Meteo.com), fetched by
   `export_snapshot.py` at export time so visitors never hit the API.
-  It is model data for the Deer Valley area (grid elevation about
+  It is forecast data for the Deer Valley area (grid elevation about
   7,228 ft), not the resort's official snow report, and the UI
   labels it that way. If the fetch fails, the snapshot still
   publishes with `weather: null` and the page hides the card.

@@ -125,12 +125,12 @@
     <div class="hours" id="busiest"></div>
   </section>
   <section class="card" id="weather-card" aria-label="Weather" hidden>
-    <h2>Weather at Deer Valley (model)</h2>
+    <h2>Weather forecast at Deer Valley</h2>
     <div class="insights" id="weather"></div>
     <p class="note" id="weather-note"></p>
   </section>
 </main>
-<footer>Wait buckets match Deer Valley’s mapping of Occuspace sensor estimates; open/closed status from the MtnPowder feed · Weather data by <a href="https://open-meteo.com/" style="color:var(--accent)">Open-Meteo.com</a> (model data, not the resort snow report) · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
+<footer>Wait buckets match Deer Valley’s mapping of Occuspace sensor estimates; open/closed status from the MtnPowder feed · Weather data by <a href="https://open-meteo.com/" style="color:var(--accent)">Open-Meteo.com</a> (not the resort snow report) · Times shown in your local timezone · Not affiliated with Deer Valley Resort</footer>
 
 <script>
 "use strict";
@@ -416,16 +416,16 @@ function renderWeather(weather){
       weatherIcon(c.weather_code, c.is_day) + esc(c.condition || "Unknown"),
       t.temp_high_f != null ? `high ${deg(t.temp_high_f)} · low ${deg(t.temp_low_f)}` : ""),
     cell("Wind", mph(c.wind_mph), `gusts ${mph(c.gust_mph)}`),
-    cell("Snow today (model)", inch(t.snowfall_so_far_in),
+    cell("Snow today (estimated)", inch(t.snowfall_so_far_in),
       `so far · ${inch(t.snowfall_forecast_in)} forecast for the day`),
   ].join("");
   const elev = weather.elevation_ft ? ` at about ${weather.elevation_ft.toLocaleString()} ft` : "";
   $("weather-note").textContent =
-    `Model weather for the Deer Valley area${elev} — not Deer Valley's official snow report. Weather data by Open-Meteo.com.`;
+    `Forecast conditions for the Deer Valley area${elev} — not Deer Valley's official snow report. Weather data by Open-Meteo.com.`;
   // Hourly annotation under today's trend chart (lift hours only).
   const hours = (weather.hourly_today || []).filter(h => h.hour >= 9 && h.hour <= 16);
   $("today-weather").textContent = hours.length
-    ? "Weather by hour (model): " + hours.map(h =>
+    ? "Hourly forecast: " + hours.map(h =>
         `${hourLabel(h.hour)} ${h.temp_f == null ? "—" : Math.round(h.temp_f) + "\u00B0F"}` +
         (h.snowfall_in > 0 ? `, snow ${(Math.round(h.snowfall_in * 10) / 10).toFixed(1)} in` : "")
       ).join(" · ")
