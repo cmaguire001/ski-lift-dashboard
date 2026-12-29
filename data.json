@@ -1,8 +1,8 @@
 {
   "meta": {
     "resort": "Deer Valley",
-    "generated_at": "2026-12-29T21:09:04Z",
-    "latest_data_at": "2026-12-29T21:09:01.763000Z",
+    "generated_at": "2026-12-29T21:24:09Z",
+    "latest_data_at": "2026-12-29T21:24:06.827000Z",
     "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
     "active_lift_count": 10,
     "reporting_lift_count": 10,
@@ -17,77 +17,77 @@
       "name": "Carpenter Express",
       "base_name": "Carpenter Express",
       "variant": null,
-      "wait_count": 69,
+      "wait_count": 75,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
+    },
+    {
+      "name": "Mountaineer Express",
+      "base_name": "Mountaineer Express",
+      "variant": null,
+      "wait_count": 27,
+      "percentage": 0.99,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Open",
+      "wait_bucket": "0 - 3 Minutes",
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Quincy Express",
       "base_name": "Quincy Express",
       "variant": null,
-      "wait_count": 119,
+      "wait_count": 120,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Ruby Express",
       "base_name": "Ruby Express",
       "variant": null,
-      "wait_count": 105,
+      "wait_count": 99,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Silver Lake Express",
       "base_name": "Silver Lake Express",
       "variant": null,
-      "wait_count": 18,
+      "wait_count": 19,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Sterling Express",
       "base_name": "Sterling Express",
       "variant": null,
-      "wait_count": 98,
+      "wait_count": 86,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Empire Express",
       "base_name": "Empire Express",
-      "variant": null,
-      "wait_count": 17,
-      "percentage": 0.85,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Open",
-      "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
-    },
-    {
-      "name": "Mountaineer Express",
-      "base_name": "Mountaineer Express",
       "variant": null,
       "wait_count": 16,
       "percentage": 0.8,
@@ -95,31 +95,31 @@
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Wasatch Express",
       "base_name": "Wasatch Express",
       "variant": null,
-      "wait_count": 9,
-      "percentage": 0.45,
+      "wait_count": 13,
+      "percentage": 0.65,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Jordanelle Express Gondola",
       "base_name": "Jordanelle Express Gondola",
       "variant": null,
-      "wait_count": 0,
-      "percentage": 0.0,
+      "wait_count": 1,
+      "percentage": 0.1,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Sultan Express",
@@ -131,7 +131,7 @@
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Aurora",
@@ -143,7 +143,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Carpenter Express - Hub3",
@@ -155,7 +155,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Crown Point",
@@ -167,7 +167,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Crown Point - Hub3",
@@ -179,7 +179,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "East Village Gondola",
@@ -191,7 +191,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Empire Express - Hub3",
@@ -203,7 +203,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Galena Express",
@@ -215,7 +215,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Homestake - Summer",
@@ -227,7 +227,7 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Homestake Express",
@@ -239,7 +239,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Homestake Express Winter - Hub3",
@@ -251,7 +251,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Hoodoo Express",
@@ -275,7 +275,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Judge",
@@ -287,7 +287,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Judge - Hub3",
@@ -299,7 +299,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Keetley Express",
@@ -311,7 +311,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Lady Morgan Express",
@@ -323,7 +323,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Lady Morgan Express - Hub3",
@@ -335,7 +335,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Mountaineer Express - Hub3",
@@ -347,7 +347,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Neptune Express",
@@ -359,7 +359,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Northside Express",
@@ -371,7 +371,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Northside Express - Hub3",
@@ -383,7 +383,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Pinyon Express",
@@ -395,7 +395,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Pioche Express",
@@ -407,7 +407,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Quincy Express - Hub3",
@@ -419,7 +419,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Red Cloud",
@@ -431,7 +431,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Revelator Express",
@@ -443,7 +443,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Ruby Express - Hub3",
@@ -455,7 +455,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Silver Lake Express - Summer",
@@ -467,7 +467,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Silver Lake Express Winter - Hub3",
@@ -479,7 +479,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Silver Strike Express",
@@ -491,7 +491,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Silver Strike Express - Hub3",
@@ -503,7 +503,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Sterling Express - Summer",
@@ -515,7 +515,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Sterling Express Winter - Hub3",
@@ -527,7 +527,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Sultan Express - Hub3",
@@ -539,7 +539,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Viking",
@@ -551,7 +551,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Vulcan Express",
@@ -563,7 +563,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     },
     {
       "name": "Wasatch Expresss - Hub3",
@@ -575,15 +575,15 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-29T21:09:01.763000Z"
+      "timestamp": "2026-12-29T21:24:06.827000Z"
     }
   ],
   "trend_7d_hourly": [
     {
       "hour": "2026-12-22T14:00:00",
-      "avg_percentage": 0.5566666666666666,
-      "avg_wait_count": 20.866666666666667,
-      "samples": 30
+      "avg_percentage": 0.5535,
+      "avg_wait_count": 20.4,
+      "samples": 20
     },
     {
       "hour": "2026-12-22T15:00:00",
@@ -959,9 +959,9 @@
     },
     {
       "hour": "2026-12-29T14:00:00",
-      "avg_percentage": 0.705,
-      "avg_wait_count": 45.1,
-      "samples": 10
+      "avg_percentage": 0.727,
+      "avg_wait_count": 45.35,
+      "samples": 20
     }
   ],
   "busiest_hours": [
@@ -996,9 +996,9 @@
     {
       "hour_local": 14,
       "hour_utc": 14,
-      "avg_percentage": 0.5811408199643494,
-      "avg_wait_count": 23.823529411764707,
-      "samples": 561
+      "avg_percentage": 0.5840805604203152,
+      "avg_wait_count": 24.20490367775832,
+      "samples": 571
     },
     {
       "hour_local": 9,
@@ -1031,6 +1031,8 @@
   ],
   "trends": {
     "timezone": "America/Denver",
+    "today_date": "2026-12-29",
+    "comparison_date": "2026-12-22",
     "today_by_lift": {
       "Carpenter Express": [
         {
@@ -1151,6 +1153,11 @@
         {
           "time": "14:09",
           "wait_count": 69,
+          "percentage": 0.99
+        },
+        {
+          "time": "14:24",
+          "wait_count": 75,
           "percentage": 0.99
         }
       ],
@@ -1274,6 +1281,11 @@
           "time": "14:09",
           "wait_count": 17,
           "percentage": 0.85
+        },
+        {
+          "time": "14:24",
+          "wait_count": 16,
+          "percentage": 0.8
         }
       ],
       "Jordanelle Express Gondola": [
@@ -1396,6 +1408,11 @@
           "time": "14:09",
           "wait_count": 0,
           "percentage": 0.0
+        },
+        {
+          "time": "14:24",
+          "wait_count": 1,
+          "percentage": 0.1
         }
       ],
       "Mountaineer Express": [
@@ -1518,6 +1535,11 @@
           "time": "14:09",
           "wait_count": 16,
           "percentage": 0.8
+        },
+        {
+          "time": "14:24",
+          "wait_count": 27,
+          "percentage": 0.99
         }
       ],
       "Quincy Express": [
@@ -1639,6 +1661,11 @@
         {
           "time": "14:09",
           "wait_count": 119,
+          "percentage": 0.99
+        },
+        {
+          "time": "14:24",
+          "wait_count": 120,
           "percentage": 0.99
         }
       ],
@@ -1762,6 +1789,11 @@
           "time": "14:09",
           "wait_count": 105,
           "percentage": 0.99
+        },
+        {
+          "time": "14:24",
+          "wait_count": 99,
+          "percentage": 0.99
         }
       ],
       "Silver Lake Express": [
@@ -1863,6 +1895,11 @@
         {
           "time": "14:09",
           "wait_count": 18,
+          "percentage": 0.99
+        },
+        {
+          "time": "14:24",
+          "wait_count": 19,
           "percentage": 0.99
         }
       ],
@@ -1986,6 +2023,11 @@
           "time": "14:09",
           "wait_count": 98,
           "percentage": 0.99
+        },
+        {
+          "time": "14:24",
+          "wait_count": 86,
+          "percentage": 0.99
         }
       ],
       "Sultan Express": [
@@ -2106,6 +2148,11 @@
         },
         {
           "time": "14:09",
+          "wait_count": 0,
+          "percentage": 0.0
+        },
+        {
+          "time": "14:24",
           "wait_count": 0,
           "percentage": 0.0
         }
@@ -2230,732 +2277,4064 @@
           "time": "14:09",
           "wait_count": 9,
           "percentage": 0.45
+        },
+        {
+          "time": "14:24",
+          "wait_count": 13,
+          "percentage": 0.65
         }
       ]
     },
-    "typical_by_lift": {
+    "weekly_hourly_by_lift": {
       "Carpenter Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 68.2,
-          "avg_percentage": 0.99,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 71.25,
+          "peak_wait_count": 87,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 113.0,
+          "peak_wait_count": 172,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 58.25,
+          "peak_wait_count": 91,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 29.75,
+          "peak_wait_count": 39,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 33.4,
+          "peak_wait_count": 42,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 49.72463768115942,
-          "avg_percentage": 0.9871014492753624,
-          "samples": 69
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 71.68181818181819,
-          "avg_percentage": 0.9853030303030303,
-          "samples": 66
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 45.885714285714286,
-          "avg_percentage": 0.9681428571428572,
-          "samples": 70
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 33.82608695652174,
-          "avg_percentage": 0.9398550724637681,
-          "samples": 69
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 35.15,
-          "avg_percentage": 0.934125,
-          "samples": 80
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 29.87323943661972,
-          "avg_percentage": 0.8647887323943662,
-          "samples": 71
+          "avg_wait_count": 30.0,
+          "peak_wait_count": 43,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 23.553846153846155,
-          "avg_percentage": 0.8218461538461539,
-          "samples": 65
+          "avg_wait_count": 22.25,
+          "peak_wait_count": 26,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 16,
-          "avg_wait_count": 16.0,
-          "avg_percentage": 0.6817647058823529,
-          "samples": 17
+          "avg_wait_count": 19.0,
+          "peak_wait_count": 19,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 69.0,
+          "peak_wait_count": 99,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 111.5,
+          "peak_wait_count": 128,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 63.0,
+          "peak_wait_count": 76,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 57.5,
+          "peak_wait_count": 66,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 44.2,
+          "peak_wait_count": 56,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 41.5,
+          "peak_wait_count": 48,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 32.25,
+          "peak_wait_count": 37,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 16,
+          "avg_wait_count": 17.0,
+          "peak_wait_count": 17,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 54.0,
+          "peak_wait_count": 66,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 94.0,
+          "peak_wait_count": 115,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 84.75,
+          "peak_wait_count": 125,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 57.75,
+          "peak_wait_count": 82,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 39.8,
+          "peak_wait_count": 58,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 38.75,
+          "peak_wait_count": 42,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 27.75,
+          "peak_wait_count": 32,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 16,
+          "avg_wait_count": 18.0,
+          "peak_wait_count": 18,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 80.25,
+          "peak_wait_count": 98,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 112.75,
+          "peak_wait_count": 149,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 70.5,
+          "peak_wait_count": 96,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 62.0,
+          "peak_wait_count": 95,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 48.4,
+          "peak_wait_count": 60,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 60.0,
+          "peak_wait_count": 76,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 30.75,
+          "peak_wait_count": 36,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 16,
+          "avg_wait_count": 22.0,
+          "peak_wait_count": 22,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 45.0,
+          "peak_wait_count": 54,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 83.75,
+          "peak_wait_count": 130,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 132.25,
+          "peak_wait_count": 148,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 93.75,
+          "peak_wait_count": 131,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 53.5,
+          "peak_wait_count": 83,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 61.0,
+          "peak_wait_count": 66,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 50.5,
+          "peak_wait_count": 58,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 39.75,
+          "peak_wait_count": 42,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 16,
+          "avg_wait_count": 39.0,
+          "peak_wait_count": 39,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 88.5,
+          "peak_wait_count": 104,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 134.5,
+          "peak_wait_count": 198,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 181.25,
+          "peak_wait_count": 194,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 96.5,
+          "peak_wait_count": 136,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 54.0,
+          "peak_wait_count": 79,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 108.0,
+          "peak_wait_count": 127,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 101.25,
+          "peak_wait_count": 113,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 69.5,
+          "peak_wait_count": 101,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 16,
+          "avg_wait_count": 48.0,
+          "peak_wait_count": 48,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 77.5,
+          "peak_wait_count": 91,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 119.0,
+          "peak_wait_count": 148,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 217.75,
+          "peak_wait_count": 247,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 188.5,
+          "peak_wait_count": 210,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 96.0,
+          "peak_wait_count": 124,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 65.4,
+          "peak_wait_count": 75,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 72.0,
+          "peak_wait_count": 75,
+          "samples": 2
         }
       ],
       "Crown Point": [
         {
-          "hour": 8,
-          "avg_wait_count": 2.0,
-          "avg_percentage": 0.2,
-          "samples": 3
-        },
-        {
+          "date": "2026-12-25",
           "hour": 9,
-          "avg_wait_count": 1.8888888888888888,
-          "avg_percentage": 0.18888888888888888,
-          "samples": 18
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 3,
+          "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 10,
-          "avg_wait_count": 2.0,
-          "avg_percentage": 0.2,
-          "samples": 13
+          "avg_wait_count": 2.25,
+          "peak_wait_count": 3,
+          "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 11,
-          "avg_wait_count": 1.9285714285714286,
-          "avg_percentage": 0.19285714285714287,
-          "samples": 14
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 12,
-          "avg_wait_count": 2.1538461538461537,
-          "avg_percentage": 0.2153846153846154,
-          "samples": 13
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 13,
-          "avg_wait_count": 2.125,
-          "avg_percentage": 0.2125,
-          "samples": 16
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 5
         },
         {
+          "date": "2026-12-25",
           "hour": 14,
-          "avg_wait_count": 1.75,
-          "avg_percentage": 0.175,
-          "samples": 16
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 15,
-          "avg_wait_count": 2.5833333333333335,
-          "avg_percentage": 0.25833333333333336,
-          "samples": 12
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 1.5,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 1.5,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 1.6,
+          "peak_wait_count": 2,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 1.25,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 3,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 4,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 4,
+          "samples": 4
         }
       ],
       "Empire Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 1.75,
-          "avg_percentage": 0.0875,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 15,
           "samples": 4
         },
         {
-          "hour": 9,
-          "avg_wait_count": 4.59375,
-          "avg_percentage": 0.2296875,
-          "samples": 32
-        },
-        {
+          "date": "2026-12-23",
           "hour": 10,
-          "avg_wait_count": 12.78125,
-          "avg_percentage": 0.62375,
-          "samples": 32
+          "avg_wait_count": 21.0,
+          "peak_wait_count": 26,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 11,
-          "avg_wait_count": 17.03125,
-          "avg_percentage": 0.77625,
-          "samples": 32
+          "avg_wait_count": 25.5,
+          "peak_wait_count": 32,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 12,
-          "avg_wait_count": 17.125,
-          "avg_percentage": 0.7846875,
-          "samples": 32
+          "avg_wait_count": 22.0,
+          "peak_wait_count": 26,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 13,
-          "avg_wait_count": 15.175,
-          "avg_percentage": 0.73625,
-          "samples": 40
+          "avg_wait_count": 19.4,
+          "peak_wait_count": 25,
+          "samples": 5
         },
         {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 12.125,
-          "avg_percentage": 0.6028125,
-          "samples": 32
+          "avg_wait_count": 11.75,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 12.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 19.0,
+          "peak_wait_count": 23,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 15.0,
+          "peak_wait_count": 19,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 13.6,
+          "peak_wait_count": 18,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 14.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 10.5,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 12.8,
+          "peak_wait_count": 17,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 21.75,
+          "peak_wait_count": 25,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 16.0,
+          "peak_wait_count": 23,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 15.4,
+          "peak_wait_count": 17,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 4.5,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 13.75,
+          "peak_wait_count": 19,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 20.75,
+          "peak_wait_count": 24,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 25.75,
+          "peak_wait_count": 31,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 22.2,
+          "peak_wait_count": 24,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 13.5,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 1.5,
+          "peak_wait_count": 3,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 9.25,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 15.0,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 20.5,
+          "peak_wait_count": 28,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 12.6,
+          "peak_wait_count": 17,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 14.75,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 1.5,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 13.75,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 15.6,
+          "peak_wait_count": 20,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 16.5,
+          "peak_wait_count": 17,
+          "samples": 2
         }
       ],
       "Homestake Express": [
         {
+          "date": "2026-12-23",
           "hour": 9,
-          "avg_wait_count": 10.4,
-          "avg_percentage": 0.5195,
-          "samples": 20
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 27.0,
-          "avg_percentage": 0.9565,
-          "samples": 20
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 48.22222222222222,
-          "avg_percentage": 0.9572222222222222,
-          "samples": 18
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 48.25,
-          "avg_percentage": 0.99,
-          "samples": 16
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 37.5625,
-          "avg_percentage": 0.99,
-          "samples": 16
-        },
-        {
-          "hour": 14,
-          "avg_wait_count": 50.611111111111114,
-          "avg_percentage": 0.9133333333333333,
-          "samples": 18
-        },
-        {
-          "hour": 15,
-          "avg_wait_count": 64.75,
-          "avg_percentage": 0.99,
-          "samples": 16
-        },
-        {
-          "hour": 16,
-          "avg_wait_count": 28.0,
-          "avg_percentage": 0.9675,
+          "avg_wait_count": 10.75,
+          "peak_wait_count": 15,
           "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 25.25,
+          "peak_wait_count": 38,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 48.25,
+          "peak_wait_count": 54,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 44.0,
+          "peak_wait_count": 58,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 45.6,
+          "peak_wait_count": 57,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 14,
+          "avg_wait_count": 52.0,
+          "peak_wait_count": 70,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 15,
+          "avg_wait_count": 67.5,
+          "peak_wait_count": 76,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 16,
+          "avg_wait_count": 35.0,
+          "peak_wait_count": 35,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 10.5,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 34.25,
+          "peak_wait_count": 52,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 56.25,
+          "peak_wait_count": 62,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 68.75,
+          "peak_wait_count": 89,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 21.0,
+          "peak_wait_count": 21,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 83.25,
+          "peak_wait_count": 102,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 76.0,
+          "peak_wait_count": 96,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 16,
+          "avg_wait_count": 29.0,
+          "peak_wait_count": 29,
+          "samples": 1
         }
       ],
       "Jordanelle Express Gondola": [
         {
-          "hour": 8,
-          "avg_wait_count": 4.8,
-          "avg_percentage": 0.298,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 18,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 4.25,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 1.5,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 0.25,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 0.8,
+          "peak_wait_count": 2,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 4.885714285714286,
-          "avg_percentage": 0.4157142857142857,
-          "samples": 35
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 5.483870967741936,
-          "avg_percentage": 0.5038709677419355,
-          "samples": 31
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 2.9393939393939394,
-          "avg_percentage": 0.28454545454545455,
-          "samples": 33
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 1.0303030303030303,
-          "avg_percentage": 0.10272727272727272,
-          "samples": 33
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 1.024390243902439,
-          "avg_percentage": 0.1024390243902439,
-          "samples": 41
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 1.6388888888888888,
-          "avg_percentage": 0.1638888888888889,
-          "samples": 36
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 7,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 2.5714285714285716,
-          "avg_percentage": 0.23857142857142857,
-          "samples": 28
+          "avg_wait_count": 0.25,
+          "peak_wait_count": 1,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 16,
-          "avg_wait_count": 1.2857142857142858,
-          "avg_percentage": 0.12857142857142856,
-          "samples": 7
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 1,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 8.25,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 1.25,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 4,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 16,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 4,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 0.25,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 2.6,
+          "peak_wait_count": 4,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 16,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 2,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 4.5,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 0.75,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 0.6,
+          "peak_wait_count": 1,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 0.75,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 0.8,
+          "peak_wait_count": 2,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 5,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 16,
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 1,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 12.0,
+          "peak_wait_count": 19,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 8.75,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 10.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 7.5,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 4.75,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 3,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 8.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 16,
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 1,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 6.5,
+          "peak_wait_count": 11,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 7.5,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 8.0,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 5,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 0.8,
+          "peak_wait_count": 3,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 1,
+          "samples": 2
         }
       ],
       "Judge": [
         {
+          "date": "2026-12-23",
           "hour": 9,
-          "avg_wait_count": 1.1111111111111112,
-          "avg_percentage": 0.05555555555555555,
-          "samples": 9
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 2,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 10,
-          "avg_wait_count": 2.625,
-          "avg_percentage": 0.13125,
-          "samples": 8
+          "avg_wait_count": 2.25,
+          "peak_wait_count": 4,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 11,
-          "avg_wait_count": 5.5,
-          "avg_percentage": 0.275,
-          "samples": 8
+          "avg_wait_count": 4.75,
+          "peak_wait_count": 7,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 12,
-          "avg_wait_count": 3.375,
-          "avg_percentage": 0.16875,
-          "samples": 8
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 7,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 13,
-          "avg_wait_count": 3.7,
-          "avg_percentage": 0.185,
-          "samples": 10
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 6,
+          "samples": 5
         },
         {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 2.1,
-          "avg_percentage": 0.105,
-          "samples": 10
+          "avg_wait_count": 2.25,
+          "peak_wait_count": 3,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 2.375,
-          "avg_percentage": 0.11875,
-          "samples": 8
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 6,
+          "samples": 4
         }
       ],
       "Mountaineer Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 5.6,
-          "avg_percentage": 0.28,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 10.75,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 7.5,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 6.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 8.0,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 9.4,
+          "peak_wait_count": 11,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 8.303030303030303,
-          "avg_percentage": 0.41515151515151516,
-          "samples": 33
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 10.2,
-          "avg_percentage": 0.5076666666666667,
-          "samples": 30
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 10.866666666666667,
-          "avg_percentage": 0.517,
-          "samples": 30
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 10.448275862068966,
-          "avg_percentage": 0.5220689655172414,
-          "samples": 29
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 11.8125,
-          "avg_percentage": 0.586875,
-          "samples": 32
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 10.03125,
-          "avg_percentage": 0.4990625,
-          "samples": 32
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 9,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 11.678571428571429,
-          "avg_percentage": 0.56,
-          "samples": 28
+          "avg_wait_count": 6.75,
+          "peak_wait_count": 8,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 16,
-          "avg_wait_count": 8.375,
-          "avg_percentage": 0.41875,
-          "samples": 8
-        }
-      ],
-      "Northside Express": [
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 5,
+          "samples": 1
+        },
         {
+          "date": "2026-12-24",
           "hour": 9,
-          "avg_wait_count": 13.4,
-          "avg_percentage": 0.534,
-          "samples": 5
+          "avg_wait_count": 8.25,
+          "peak_wait_count": 10,
+          "samples": 4
         },
         {
+          "date": "2026-12-24",
           "hour": 10,
-          "avg_wait_count": 44.8,
-          "avg_percentage": 0.792,
-          "samples": 5
+          "avg_wait_count": 8.25,
+          "peak_wait_count": 11,
+          "samples": 4
         },
         {
+          "date": "2026-12-24",
           "hour": 11,
-          "avg_wait_count": 65.25,
-          "avg_percentage": 0.99,
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 10,
           "samples": 4
         },
         {
+          "date": "2026-12-24",
           "hour": 12,
-          "avg_wait_count": 54.25,
-          "avg_percentage": 0.99,
+          "avg_wait_count": 10.75,
+          "peak_wait_count": 16,
           "samples": 4
         },
         {
+          "date": "2026-12-24",
           "hour": 13,
-          "avg_wait_count": 42.0,
-          "avg_percentage": 0.99,
+          "avg_wait_count": 12.0,
+          "peak_wait_count": 12,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 9.0,
+          "peak_wait_count": 13,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 7.25,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 16,
+          "avg_wait_count": 7.0,
+          "peak_wait_count": 7,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 8.0,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 10.5,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 10.25,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 12.75,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 10.2,
+          "peak_wait_count": 12,
           "samples": 5
         },
         {
+          "date": "2026-12-25",
           "hour": 14,
-          "avg_wait_count": 32.0,
-          "avg_percentage": 0.8325,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 16,
           "samples": 4
         },
         {
+          "date": "2026-12-25",
           "hour": 15,
-          "avg_wait_count": 14.666666666666666,
-          "avg_percentage": 0.5866666666666667,
-          "samples": 3
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 16,
+          "avg_wait_count": 9.0,
+          "peak_wait_count": 9,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 9.5,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 9.25,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 9.75,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 10.6,
+          "peak_wait_count": 12,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 16,
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 10,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 7,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 18,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 15.0,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 25,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 12.25,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 17.6,
+          "peak_wait_count": 22,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 16.25,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 17.0,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 16,
+          "avg_wait_count": 14.0,
+          "peak_wait_count": 14,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 12,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 12.0,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 18.75,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 21.5,
+          "peak_wait_count": 27,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 16.0,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 16.6,
+          "peak_wait_count": 19,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 22.5,
+          "peak_wait_count": 29,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 16,
+          "avg_wait_count": 17.0,
+          "peak_wait_count": 17,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 13,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 17.0,
+          "peak_wait_count": 19,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 20.25,
+          "peak_wait_count": 24,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 21.25,
+          "peak_wait_count": 24,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 17.5,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 24.4,
+          "peak_wait_count": 33,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 21.5,
+          "peak_wait_count": 27,
+          "samples": 2
         }
       ],
       "Quincy Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 23.8,
-          "avg_percentage": 0.792,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 39.25,
+          "peak_wait_count": 59,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 83.5,
+          "peak_wait_count": 95,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 103.5,
+          "peak_wait_count": 125,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 86.5,
+          "peak_wait_count": 111,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 76.2,
+          "peak_wait_count": 93,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 38.074074074074076,
-          "avg_percentage": 0.8207407407407408,
-          "samples": 54
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 77.06,
-          "avg_percentage": 0.9446,
-          "samples": 50
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 86.1,
-          "avg_percentage": 0.9426,
-          "samples": 50
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 74.04081632653062,
-          "avg_percentage": 0.9514285714285714,
-          "samples": 49
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 78.72131147540983,
-          "avg_percentage": 0.9613114754098361,
-          "samples": 61
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 55.35849056603774,
-          "avg_percentage": 0.8373584905660377,
-          "samples": 53
+          "avg_wait_count": 50.75,
+          "peak_wait_count": 61,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 27.52777777777778,
-          "avg_percentage": 0.8138888888888889,
-          "samples": 36
+          "avg_wait_count": 30.0,
+          "peak_wait_count": 45,
+          "samples": 3
         },
         {
-          "hour": 16,
-          "avg_wait_count": 0.0,
-          "avg_percentage": 0.0,
-          "samples": 1
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 61.75,
+          "peak_wait_count": 87,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 110.75,
+          "peak_wait_count": 125,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 111.25,
+          "peak_wait_count": 118,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 115.75,
+          "peak_wait_count": 129,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 117.8,
+          "peak_wait_count": 124,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 78.0,
+          "peak_wait_count": 100,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 33.333333333333336,
+          "peak_wait_count": 42,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 38.0,
+          "peak_wait_count": 61,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 82.0,
+          "peak_wait_count": 92,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 101.5,
+          "peak_wait_count": 110,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 99.0,
+          "peak_wait_count": 110,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 95.4,
+          "peak_wait_count": 109,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 86.0,
+          "peak_wait_count": 100,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 39.0,
+          "peak_wait_count": 49,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 37.25,
+          "peak_wait_count": 47,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 101.5,
+          "peak_wait_count": 108,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 113.25,
+          "peak_wait_count": 117,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 96.75,
+          "peak_wait_count": 105,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 92.4,
+          "peak_wait_count": 103,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 78.25,
+          "peak_wait_count": 97,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 29.333333333333332,
+          "peak_wait_count": 35,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 33.0,
+          "peak_wait_count": 36,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 71.0,
+          "peak_wait_count": 105,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 97.5,
+          "peak_wait_count": 112,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 120.0,
+          "peak_wait_count": 126,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 101.0,
+          "peak_wait_count": 105,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 104.4,
+          "peak_wait_count": 113,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 80.0,
+          "peak_wait_count": 96,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 49.333333333333336,
+          "peak_wait_count": 60,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 26.5,
+          "peak_wait_count": 29,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 69.0,
+          "peak_wait_count": 98,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 108.25,
+          "peak_wait_count": 138,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 130.0,
+          "peak_wait_count": 142,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 116.5,
+          "peak_wait_count": 125,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 114.0,
+          "peak_wait_count": 128,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 112.0,
+          "peak_wait_count": 130,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 44.333333333333336,
+          "peak_wait_count": 60,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 23.0,
+          "peak_wait_count": 34,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 71.5,
+          "peak_wait_count": 85,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 113.75,
+          "peak_wait_count": 134,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 135.75,
+          "peak_wait_count": 153,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 122.0,
+          "peak_wait_count": 129,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 123.4,
+          "peak_wait_count": 132,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 119.5,
+          "peak_wait_count": 120,
+          "samples": 2
         }
       ],
       "Ruby Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 4.8,
-          "avg_percentage": 0.24,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 10.75,
+          "peak_wait_count": 19,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 43.5,
+          "peak_wait_count": 62,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 70.75,
+          "peak_wait_count": 86,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 61.0,
+          "peak_wait_count": 66,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 63.0,
+          "peak_wait_count": 80,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 12.394736842105264,
-          "avg_percentage": 0.5113157894736842,
-          "samples": 38
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 33.911764705882355,
-          "avg_percentage": 0.9291176470588235,
-          "samples": 34
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 55.78787878787879,
-          "avg_percentage": 0.96,
-          "samples": 33
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 64.27272727272727,
-          "avg_percentage": 0.96,
-          "samples": 33
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 68.21951219512195,
-          "avg_percentage": 0.9658536585365853,
-          "samples": 41
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 60.111111111111114,
-          "avg_percentage": 0.88,
-          "samples": 36
+          "avg_wait_count": 54.25,
+          "peak_wait_count": 61,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 35.0,
-          "avg_percentage": 0.7704166666666666,
-          "samples": 24
+          "avg_wait_count": 30.666666666666668,
+          "peak_wait_count": 53,
+          "samples": 3
         },
         {
-          "hour": 16,
-          "avg_wait_count": 0.0,
-          "avg_percentage": 0.0,
-          "samples": 1
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 10.5,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 33.25,
+          "peak_wait_count": 40,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 57.5,
+          "peak_wait_count": 71,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 57.0,
+          "peak_wait_count": 70,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 62.0,
+          "peak_wait_count": 77,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 57.5,
+          "peak_wait_count": 71,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 33.333333333333336,
+          "peak_wait_count": 65,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 28.75,
+          "peak_wait_count": 41,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 52.75,
+          "peak_wait_count": 60,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 41.0,
+          "peak_wait_count": 59,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 66.6,
+          "peak_wait_count": 95,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 64.75,
+          "peak_wait_count": 77,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 29.333333333333332,
+          "peak_wait_count": 48,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 9.5,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 41.0,
+          "peak_wait_count": 57,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 65.5,
+          "peak_wait_count": 83,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 99.75,
+          "peak_wait_count": 141,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 89.8,
+          "peak_wait_count": 112,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 76.0,
+          "peak_wait_count": 93,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 32.666666666666664,
+          "peak_wait_count": 44,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 7.5,
+          "peak_wait_count": 10,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 28.75,
+          "peak_wait_count": 42,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 44.5,
+          "peak_wait_count": 73,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 78.75,
+          "peak_wait_count": 90,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 94.75,
+          "peak_wait_count": 117,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 97.0,
+          "peak_wait_count": 109,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 105.0,
+          "peak_wait_count": 127,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 52.0,
+          "peak_wait_count": 101,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 4.5,
+          "peak_wait_count": 5,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 26.75,
+          "peak_wait_count": 37,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 45.25,
+          "peak_wait_count": 59,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 55.25,
+          "peak_wait_count": 63,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 84.25,
+          "peak_wait_count": 100,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 87.0,
+          "peak_wait_count": 94,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 94.5,
+          "peak_wait_count": 118,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 44.333333333333336,
+          "peak_wait_count": 76,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 7,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 29.75,
+          "peak_wait_count": 40,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 35.75,
+          "peak_wait_count": 48,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 50.0,
+          "peak_wait_count": 57,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 85.0,
+          "peak_wait_count": 96,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 91.6,
+          "peak_wait_count": 107,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 102.0,
+          "peak_wait_count": 105,
+          "samples": 2
         }
       ],
       "Silver Lake Express": [
         {
+          "date": "2026-12-23",
           "hour": 8,
-          "avg_wait_count": 11.88888888888889,
-          "avg_percentage": 0.6605555555555556,
-          "samples": 18
+          "avg_wait_count": 16.0,
+          "peak_wait_count": 16,
+          "samples": 1
         },
         {
+          "date": "2026-12-23",
           "hour": 9,
-          "avg_wait_count": 12.615384615384615,
-          "avg_percentage": 0.6570769230769231,
-          "samples": 65
+          "avg_wait_count": 18.75,
+          "peak_wait_count": 26,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 10,
-          "avg_wait_count": 13.209677419354838,
-          "avg_percentage": 0.6891935483870968,
-          "samples": 62
+          "avg_wait_count": 21.0,
+          "peak_wait_count": 22,
+          "samples": 3
         },
         {
+          "date": "2026-12-23",
           "hour": 11,
-          "avg_wait_count": 9.942857142857143,
-          "avg_percentage": 0.547,
-          "samples": 70
+          "avg_wait_count": 14.25,
+          "peak_wait_count": 17,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 12,
-          "avg_wait_count": 8.405797101449275,
-          "avg_percentage": 0.4646376811594203,
-          "samples": 69
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 12,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 13,
-          "avg_wait_count": 9.6625,
-          "avg_percentage": 0.536,
-          "samples": 80
+          "avg_wait_count": 11.8,
+          "peak_wait_count": 14,
+          "samples": 5
         },
         {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 8.342857142857143,
-          "avg_percentage": 0.4635714285714286,
-          "samples": 70
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 12,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 9.2,
-          "avg_percentage": 0.5092307692307693,
-          "samples": 65
+          "avg_wait_count": 12.25,
+          "peak_wait_count": 13,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 16,
-          "avg_wait_count": 5.627906976744186,
-          "avg_percentage": 0.31046511627906975,
-          "samples": 43
+          "avg_wait_count": 6.666666666666667,
+          "peak_wait_count": 9,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 8,
+          "avg_wait_count": 13.0,
+          "peak_wait_count": 13,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 18.0,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 20,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 13.5,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 11.2,
+          "peak_wait_count": 12,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 11.25,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 11.75,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 16,
+          "avg_wait_count": 5.333333333333333,
+          "peak_wait_count": 6,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 8,
+          "avg_wait_count": 12.0,
+          "peak_wait_count": 12,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 14.75,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 14,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 11.2,
+          "peak_wait_count": 12,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 10.5,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 12.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 16,
+          "avg_wait_count": 4.666666666666667,
+          "peak_wait_count": 8,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 8,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 11,
+          "samples": 1
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 13.75,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 16.5,
+          "peak_wait_count": 18,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 11.25,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 11.8,
+          "peak_wait_count": 17,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 11.75,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 16,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 8,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 13.0,
+          "peak_wait_count": 14,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 16.0,
+          "peak_wait_count": 18,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 19.0,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 13.5,
+          "peak_wait_count": 17,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 10.25,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 14.0,
+          "peak_wait_count": 18,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 13.0,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 14.75,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 16,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 16,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 15.5,
+          "peak_wait_count": 17,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 25.75,
+          "peak_wait_count": 30,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 25.75,
+          "peak_wait_count": 33,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 21,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 13.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 15.4,
+          "peak_wait_count": 19,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 15.25,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 17.75,
+          "peak_wait_count": 19,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 16,
+          "avg_wait_count": 13.5,
+          "peak_wait_count": 19,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 22.0,
+          "peak_wait_count": 24,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 22.5,
+          "peak_wait_count": 27,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 34.0,
+          "peak_wait_count": 42,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 27.5,
+          "peak_wait_count": 28,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 15.0,
+          "peak_wait_count": 15,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 17.2,
+          "peak_wait_count": 19,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 18.5,
+          "peak_wait_count": 19,
+          "samples": 2
         }
       ],
       "Sterling Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 33.6,
-          "avg_percentage": 0.972,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 40.0,
+          "peak_wait_count": 44,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 47.75,
+          "peak_wait_count": 51,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 51.75,
+          "peak_wait_count": 56,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 48.75,
+          "peak_wait_count": 50,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 47.4,
+          "peak_wait_count": 50,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 40.44117647058823,
-          "avg_percentage": 0.9802941176470589,
-          "samples": 68
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 50.89230769230769,
-          "avg_percentage": 0.99,
-          "samples": 65
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 50.92857142857143,
-          "avg_percentage": 0.9787142857142858,
-          "samples": 70
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 48.95652173913044,
-          "avg_percentage": 0.9886956521739131,
-          "samples": 69
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 51.7375,
-          "avg_percentage": 0.9895,
-          "samples": 80
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 41.92857142857143,
-          "avg_percentage": 0.9754285714285714,
-          "samples": 70
+          "avg_wait_count": 43.5,
+          "peak_wait_count": 48,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 31.428571428571427,
-          "avg_percentage": 0.9271428571428572,
-          "samples": 49
+          "avg_wait_count": 32.0,
+          "peak_wait_count": 35,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 50.5,
+          "peak_wait_count": 54,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 62.25,
+          "peak_wait_count": 66,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 64.0,
+          "peak_wait_count": 66,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 68.0,
+          "peak_wait_count": 70,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 76.8,
+          "peak_wait_count": 79,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 50.25,
+          "peak_wait_count": 58,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 33.666666666666664,
+          "peak_wait_count": 35,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 38.75,
+          "peak_wait_count": 45,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 55.5,
+          "peak_wait_count": 59,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 60.75,
+          "peak_wait_count": 64,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 64.5,
+          "peak_wait_count": 68,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 55.8,
+          "peak_wait_count": 60,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 52.25,
+          "peak_wait_count": 58,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 43.666666666666664,
+          "peak_wait_count": 46,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 47.75,
+          "peak_wait_count": 56,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 62.0,
+          "peak_wait_count": 72,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 68.25,
+          "peak_wait_count": 77,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 62.25,
+          "peak_wait_count": 70,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 62.6,
+          "peak_wait_count": 68,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 52.0,
+          "peak_wait_count": 56,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 34.666666666666664,
+          "peak_wait_count": 38,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 36.5,
+          "peak_wait_count": 38,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 64.75,
+          "peak_wait_count": 71,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 73.25,
+          "peak_wait_count": 76,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 72.25,
+          "peak_wait_count": 79,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 74.0,
+          "peak_wait_count": 78,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 82.4,
+          "peak_wait_count": 90,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 77.5,
+          "peak_wait_count": 80,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 52.666666666666664,
+          "peak_wait_count": 61,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 38.5,
+          "peak_wait_count": 42,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 64.75,
+          "peak_wait_count": 71,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 74.5,
+          "peak_wait_count": 80,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 79.75,
+          "peak_wait_count": 85,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 78.5,
+          "peak_wait_count": 84,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 82.0,
+          "peak_wait_count": 87,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 77.5,
+          "peak_wait_count": 87,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 53.333333333333336,
+          "peak_wait_count": 58,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 43.5,
+          "peak_wait_count": 54,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 66.75,
+          "peak_wait_count": 73,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 77.5,
+          "peak_wait_count": 85,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 82.0,
+          "peak_wait_count": 87,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 83.5,
+          "peak_wait_count": 88,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 88.4,
+          "peak_wait_count": 91,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 92.0,
+          "peak_wait_count": 98,
+          "samples": 2
         }
       ],
       "Sultan Express": [
         {
-          "hour": 8,
+          "date": "2026-12-23",
+          "hour": 9,
           "avg_wait_count": 0.0,
-          "avg_percentage": 0.0,
+          "peak_wait_count": 0,
           "samples": 4
         },
         {
-          "hour": 9,
-          "avg_wait_count": 0.1875,
-          "avg_percentage": 0.009375,
-          "samples": 32
-        },
-        {
+          "date": "2026-12-23",
           "hour": 10,
-          "avg_wait_count": 2.3125,
-          "avg_percentage": 0.115625,
-          "samples": 32
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 10,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 11,
-          "avg_wait_count": 9.5625,
-          "avg_percentage": 0.4046875,
-          "samples": 32
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 7,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 12,
-          "avg_wait_count": 6.8125,
-          "avg_percentage": 0.33,
-          "samples": 32
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 9,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 13,
-          "avg_wait_count": 3.6,
-          "avg_percentage": 0.18,
-          "samples": 40
+          "avg_wait_count": 1.4,
+          "peak_wait_count": 2,
+          "samples": 5
         },
         {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 1.65625,
-          "avg_percentage": 0.0828125,
-          "samples": 32
+          "avg_wait_count": 2.25,
+          "peak_wait_count": 4,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 0.6666666666666666,
-          "avg_percentage": 0.03333333333333333,
-          "samples": 24
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 3,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 4.25,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 20.0,
+          "peak_wait_count": 34,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 9.0,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 4.8,
+          "peak_wait_count": 13,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 1.3333333333333333,
+          "peak_wait_count": 2,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 0.25,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 4.75,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 8.5,
+          "peak_wait_count": 16,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 3.0,
+          "peak_wait_count": 6,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 0.3333333333333333,
+          "peak_wait_count": 1,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 5.25,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 15.0,
+          "peak_wait_count": 30,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 2.6,
+          "peak_wait_count": 6,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 0.3333333333333333,
+          "peak_wait_count": 1,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 1,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 19.75,
+          "peak_wait_count": 23,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 9.4,
+          "peak_wait_count": 18,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 0.5,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 0.75,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 1.75,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 19.5,
+          "peak_wait_count": 38,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 6.75,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 5.4,
+          "peak_wait_count": 9,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 5,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 5,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 6.0,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 12.5,
+          "peak_wait_count": 22,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 11.75,
+          "peak_wait_count": 23,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 5.4,
+          "peak_wait_count": 11,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 0.0,
+          "peak_wait_count": 0,
+          "samples": 2
         }
       ],
       "Wasatch Express": [
         {
-          "hour": 8,
-          "avg_wait_count": 1.4,
-          "avg_percentage": 0.07,
+          "date": "2026-12-23",
+          "hour": 9,
+          "avg_wait_count": 2.25,
+          "peak_wait_count": 3,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 10,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 11,
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 12,
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-23",
+          "hour": 13,
+          "avg_wait_count": 6.6,
+          "peak_wait_count": 8,
           "samples": 5
         },
         {
-          "hour": 9,
-          "avg_wait_count": 3.5217391304347827,
-          "avg_percentage": 0.17608695652173914,
-          "samples": 69
-        },
-        {
-          "hour": 10,
-          "avg_wait_count": 5.0,
-          "avg_percentage": 0.25,
-          "samples": 66
-        },
-        {
-          "hour": 11,
-          "avg_wait_count": 5.0285714285714285,
-          "avg_percentage": 0.25142857142857145,
-          "samples": 70
-        },
-        {
-          "hour": 12,
-          "avg_wait_count": 3.7681159420289854,
-          "avg_percentage": 0.18840579710144928,
-          "samples": 69
-        },
-        {
-          "hour": 13,
-          "avg_wait_count": 4.3375,
-          "avg_percentage": 0.216875,
-          "samples": 80
-        },
-        {
+          "date": "2026-12-23",
           "hour": 14,
-          "avg_wait_count": 3.76056338028169,
-          "avg_percentage": 0.1880281690140845,
-          "samples": 71
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 7,
+          "samples": 4
         },
         {
+          "date": "2026-12-23",
           "hour": 15,
-          "avg_wait_count": 3.306122448979592,
-          "avg_percentage": 0.1653061224489796,
-          "samples": 49
+          "avg_wait_count": 5.333333333333333,
+          "peak_wait_count": 9,
+          "samples": 3
         },
         {
-          "hour": 16,
-          "avg_wait_count": 0.0,
-          "avg_percentage": 0.0,
-          "samples": 1
+          "date": "2026-12-24",
+          "hour": 9,
+          "avg_wait_count": 4.5,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 10,
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 11,
+          "avg_wait_count": 9.25,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 12,
+          "avg_wait_count": 5.25,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 13,
+          "avg_wait_count": 7.0,
+          "peak_wait_count": 10,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 14,
+          "avg_wait_count": 2.0,
+          "peak_wait_count": 4,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-24",
+          "hour": 15,
+          "avg_wait_count": 3.3333333333333335,
+          "peak_wait_count": 6,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 9,
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 10,
+          "avg_wait_count": 7.0,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 11,
+          "avg_wait_count": 5.25,
+          "peak_wait_count": 6,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 12,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 13,
+          "avg_wait_count": 6.0,
+          "peak_wait_count": 8,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 14,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-25",
+          "hour": 15,
+          "avg_wait_count": 4.333333333333333,
+          "peak_wait_count": 6,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 9,
+          "avg_wait_count": 4.75,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 10,
+          "avg_wait_count": 10.25,
+          "peak_wait_count": 15,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 11,
+          "avg_wait_count": 7.75,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 12,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 13,
+          "avg_wait_count": 5.8,
+          "peak_wait_count": 7,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 14,
+          "avg_wait_count": 5.75,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-26",
+          "hour": 15,
+          "avg_wait_count": 2.6666666666666665,
+          "peak_wait_count": 3,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 8,
+          "avg_wait_count": 1.0,
+          "peak_wait_count": 2,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 9,
+          "avg_wait_count": 1.25,
+          "peak_wait_count": 2,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 10,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 11,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 9,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 12,
+          "avg_wait_count": 2.75,
+          "peak_wait_count": 5,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 13,
+          "avg_wait_count": 6.4,
+          "peak_wait_count": 9,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 14,
+          "avg_wait_count": 3.5,
+          "peak_wait_count": 5,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-27",
+          "hour": 15,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 5,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 8,
+          "avg_wait_count": 2.5,
+          "peak_wait_count": 3,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 9,
+          "avg_wait_count": 3.25,
+          "peak_wait_count": 8,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 10,
+          "avg_wait_count": 8.25,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 11,
+          "avg_wait_count": 10.75,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 12,
+          "avg_wait_count": 4.0,
+          "peak_wait_count": 7,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 13,
+          "avg_wait_count": 6.0,
+          "peak_wait_count": 8,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 14,
+          "avg_wait_count": 9.0,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-28",
+          "hour": 15,
+          "avg_wait_count": 7.333333333333333,
+          "peak_wait_count": 9,
+          "samples": 3
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 8,
+          "avg_wait_count": 5.5,
+          "peak_wait_count": 9,
+          "samples": 2
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 9,
+          "avg_wait_count": 6.25,
+          "peak_wait_count": 10,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 10,
+          "avg_wait_count": 9.25,
+          "peak_wait_count": 11,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 11,
+          "avg_wait_count": 11.5,
+          "peak_wait_count": 12,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 12,
+          "avg_wait_count": 11.25,
+          "peak_wait_count": 13,
+          "samples": 4
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 13,
+          "avg_wait_count": 10.0,
+          "peak_wait_count": 12,
+          "samples": 5
+        },
+        {
+          "date": "2026-12-29",
+          "hour": 14,
+          "avg_wait_count": 11.0,
+          "peak_wait_count": 13,
+          "samples": 2
         }
       ]
     },
@@ -2963,8 +6342,8 @@
       {
         "date": "2026-12-15",
         "hour": 14,
-        "avg_wait_count": 8.583333333333334,
-        "samples": 12
+        "avg_wait_count": 8.125,
+        "samples": 8
       },
       {
         "date": "2026-12-15",
@@ -3719,8 +7098,8 @@
       {
         "date": "2026-12-29",
         "hour": 14,
-        "avg_wait_count": 45.1,
-        "samples": 10
+        "avg_wait_count": 45.35,
+        "samples": 20
       }
     ],
     "lift_summary_today": [
@@ -3728,80 +7107,80 @@
         "name": "Carpenter Express",
         "peak_wait_count": 247,
         "peak_time": "10:24",
-        "avg_wait_count": 126.5,
-        "samples": 24,
+        "avg_wait_count": 124.44,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Quincy Express",
         "peak_wait_count": 153,
         "peak_time": "11:39",
-        "avg_wait_count": 106.41666666666667,
-        "samples": 24,
+        "avg_wait_count": 106.96,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Ruby Express",
         "peak_wait_count": 107,
         "peak_time": "13:23",
-        "avg_wait_count": 57.291666666666664,
-        "samples": 24,
+        "avg_wait_count": 58.96,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Sterling Express",
         "peak_wait_count": 98,
         "peak_time": "14:09",
-        "avg_wait_count": 77.75,
-        "samples": 24,
+        "avg_wait_count": 78.08,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Silver Lake Express",
         "peak_wait_count": 42,
         "peak_time": "10:24",
-        "avg_wait_count": 22.95,
-        "samples": 20,
+        "avg_wait_count": 22.761904761904763,
+        "samples": 21,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Mountaineer Express",
         "peak_wait_count": 33,
         "peak_time": "13:10",
-        "avg_wait_count": 19.458333333333332,
-        "samples": 24,
+        "avg_wait_count": 19.76,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Sultan Express",
         "peak_wait_count": 23,
         "peak_time": "12:25",
-        "avg_wait_count": 6.166666666666667,
-        "samples": 24,
+        "avg_wait_count": 5.92,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Jordanelle Express Gondola",
         "peak_wait_count": 22,
         "peak_time": "09:23",
-        "avg_wait_count": 4.0,
-        "samples": 24,
+        "avg_wait_count": 3.88,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Empire Express",
         "peak_wait_count": 20,
         "peak_time": "13:10",
-        "avg_wait_count": 8.708333333333334,
-        "samples": 24,
+        "avg_wait_count": 9.0,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Wasatch Express",
         "peak_wait_count": 13,
-        "peak_time": "12:09",
-        "avg_wait_count": 9.291666666666666,
-        "samples": 24,
+        "peak_time": "14:24",
+        "avg_wait_count": 9.44,
+        "samples": 25,
         "share_wait_4plus": 0.0
       }
     ]
@@ -3815,15 +7194,15 @@
     "elevation_m": 2203.0,
     "elevation_ft": 7228,
     "timezone": "America/Denver",
-    "current_time_local": "2026-12-29T14:00",
+    "current_time_local": "2026-12-29T14:15",
     "current": {
-      "temp_f": 33.9,
+      "temp_f": 33.7,
       "feels_like_f": 18.2,
       "weather_code": 0,
       "condition": "Clear",
       "is_day": true,
-      "wind_mph": 22.7,
-      "gust_mph": 35.1,
+      "wind_mph": 22.2,
+      "gust_mph": 33.6,
       "snowfall_in": 0.0
     },
     "today": {
