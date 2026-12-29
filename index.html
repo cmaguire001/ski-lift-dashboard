@@ -59,6 +59,14 @@
   .heat .cell{border-radius:4px;padding:.28rem 0;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
   .heat .lab{text-align:right;padding-right:.4rem;align-self:center}
   .note{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+  .chart-head{display:flex;flex-wrap:wrap;align-items:center;
+    justify-content:space-between;gap:.6rem 1rem;margin-bottom:.8rem}
+  .chart-head h2{margin:0}
+  .chart-view{display:flex;align-items:center;gap:.45rem;color:var(--muted);
+    font-size:.92rem}
+  .chart-view select{background:var(--panel2);color:var(--text);
+    border:1px solid var(--border);border-radius:8px;padding:.42rem .6rem;
+    font:inherit}
   .wx-icon{display:inline-block;width:1.4em;height:1.4em;vertical-align:-0.25em;
     margin-right:.35em;color:var(--accent)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -89,13 +97,21 @@
     <div class="insights" id="insights"><p class="sub">Loading trends…</p></div>
   </section>
 
-  <section class="card" aria-label="Today by lift">
-    <h2>Today — estimated people at each lift (Mountain Time)</h2>
-    <div id="today-chart"><p class="sub">Loading…</p></div>
-    <div class="legend" id="today-legend"></div>
-    <p class="note" id="today-note"></p>
+  <section class="card" aria-label="Lift trend graph">
+    <div class="chart-head">
+      <h2 id="chart-title">Daily — estimated people at each lift (Mountain Time)</h2>
+      <label class="chart-view" for="chart-view">View
+        <select id="chart-view" aria-label="Graph view">
+          <option value="daily" selected>Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </label>
+    </div>
+    <div id="trend-chart"><p class="sub">Loading…</p></div>
+    <div class="legend" id="chart-legend"></div>
+    <p class="note" id="chart-note"></p>
     <p class="note" id="today-weather"></p>
-    <p class="note">Dashed = typical day at that hour (last 28 days, excluding today). Sensor-zone headcount estimates, open lifts only; history before status tracking is approximate.</p>
+    <p class="note" id="chart-method-note"></p>
   </section>
 
   <section class="card" aria-label="Fourteen day heatmap">
@@ -206,6 +222,33 @@ function topLifts(trends, n){
   return summary.slice(0,n).map(r => r.name);
 }
 
+let latestTrends = null;
+let chartView = "daily";
+
+const parseDateOnly = (date) => date ? new Date(date + "T12:00:00") : null;
+const formatDateOnly = (date, options) => {
+  const parsed = parseDateOnly(date);
+  return parsed ? parsed.toLocaleDateString(undefined, options) : "";
+};
+const shiftDateOnly = (date, days) => {
+  const parsed = parseDateOnly(date);
+  if(!parsed) return null;
+  parsed.setDate(parsed.getDate() + days);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth()+1)}-${pad(parsed.getDate())}`;
+};
+function comparisonDate(trends){
+  if(trends.comparison_date) return trends.comparison_date;
+  const heat = trends.heatmap_14d || [];
+  const today = trends.today_date || (heat.length ? heat[heat.length-1].date : null);
+  return shiftDateOnly(today, -7);
+}
+function comparisonLabel(trends){
+  const date = comparisonDate(trends);
+  const weekday = formatDateOnly(date, {weekday:"long"});
+  return weekday ? `last ${weekday}` : "the same day last week";
+}
+
 function renderInsights(trends, meta){
   const el = $("insights");
   const summary = trends.lift_summary_today || [];
@@ -216,43 +259,57 @@ function renderInsights(trends, meta){
   const todayHeat = heat.filter(r => r.date === todayStr && r.avg_wait_count != null);
   const peakHour = todayHeat.length
     ? todayHeat.reduce((a,b) => b.avg_wait_count > a.avg_wait_count ? b : a) : null;
-  // Today vs typical at the latest hour with data
-  const typical = trends.typical_by_lift || {};
-  let vsTypical = null;
-  if(peakHour){
-    const vals = Object.values(typical).flat()
-      .filter(r => r.hour === peakHour.hour && r.avg_wait_count != null)
-      .map(r => r.avg_wait_count);
-    if(vals.length){
-      const typ = vals.reduce((a,b)=>a+b,0)/vals.length;
-      if(typ > 0) vsTypical = Math.round((peakHour.avg_wait_count/typ - 1) * 100);
-    }
-  }
+  // Compare today's peak hour with that same hour on the same
+  // weekday last week (Tuesday vs last Tuesday, and so on). The
+  // heatmap rows are already resort-wide averages per lift, so both
+  // sides use the same measure.
+  const compareDate = comparisonDate(trends);
+  const comparisonHour = peakHour && compareDate
+    ? heat.find(r => r.date === compareDate && r.hour === peakHour.hour
+        && r.avg_wait_count != null)
+    : null;
+  const vsLastWeek = comparisonHour && comparisonHour.avg_wait_count > 0
+    ? Math.round((peakHour.avg_wait_count / comparisonHour.avg_wait_count - 1) * 100)
+    : null;
+  const compareDay = formatDateOnly(compareDate,
+    {weekday:"short", month:"short", day:"numeric"});
   const card = (k,v,d) => `<div class="insight"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   el.innerHTML = [
     card("Busiest lift today", esc(busiest.name),
       `peak ~${busiest.peak_wait_count ?? "—"} people at ${esc(busiest.peak_time ?? "—")} MT`),
     peakHour ? card("Peak hour today", hourLabel(peakHour.hour),
       `avg ~${peakHour.avg_wait_count.toFixed(1)} people per lift`) : "",
-    vsTypical != null ? card("Vs typical day",
-      (vsTypical >= 0 ? "+" : "") + vsTypical + "%",
-      `at the ${hourLabel(peakHour.hour)} hour vs last 28 days`) : "",
+    vsLastWeek != null ? card(`Vs ${comparisonLabel(trends)}`,
+      (vsLastWeek >= 0 ? "+" : "") + vsLastWeek + "%",
+      `at the ${hourLabel(peakHour.hour)} hour vs ${compareDay}`) : "",
     card("Open now", meta.open_lift_count ?? "—",
       `${meta.reporting_lift_count ?? meta.active_lift_count ?? "—"} sensors reporting`),
   ].join("");
 }
 
-function renderToday(trends){
-  const el = $("today-chart"), legend = $("today-legend"), note = $("today-note");
+function renderDaily(trends){
+  const el = $("trend-chart"), legend = $("chart-legend"), note = $("chart-note");
+  const methodNote = $("chart-method-note");
+  $("chart-title").textContent =
+    "Daily — estimated people at each lift (Mountain Time)";
+  $("today-weather").style.display = "";
   const today = trends.today_by_lift || {};
-  const typical = trends.typical_by_lift || {};
   const names = topLifts(trends, 5).filter(n => (today[n]||[]).length);
-  if(!names.length){ el.innerHTML = "<p class='sub'>No lift-hours data yet today.</p>"; legend.innerHTML=""; if(note) note.textContent=""; return; }
-  if(note) note.textContent = `Showing the ${names.length} busiest lift${names.length===1?"":"s"} with sensor data today (chart capped at 5). Open lifts without a reporting sensor have no line.`;
+  methodNote.textContent =
+    "Sensor-zone headcount estimates, open lifts only; history before status tracking is approximate.";
+  if(!names.length){
+    el.innerHTML = "<p class='sub'>No lift-hours data yet today.</p>";
+    legend.innerHTML = "";
+    note.textContent = "";
+    return;
+  }
+  note.textContent = `Showing the ${names.length} busiest lift${names.length===1?"":"s"} with sensor data today (chart capped at 5). Open lifts without a reporting sensor have no line.`;
   const W=820,H=260,padL=38,padR=10,padT=12,padB=30;
   const x0=8.5,x1=16.5;
   let maxY=5;
-  names.forEach(n => (today[n]||[]).forEach(pt => { if(pt.wait_count!=null) maxY=Math.max(maxY,pt.wait_count); }));
+  names.forEach(n => (today[n]||[]).forEach(pt => {
+    if(pt.wait_count!=null) maxY=Math.max(maxY,pt.wait_count);
+  }));
   maxY *= 1.15;
   const X = t => padL + (W-padL-padR) * (t-x0)/(x1-x0);
   const Y = v => H-padB - (H-padT-padB) * v/maxY;
@@ -266,7 +323,7 @@ function renderToday(trends){
     });
     return d;
   };
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated people at top lifts today versus typical day">`
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated people at top lifts today">`;
   // Shade collection gaps (>36 min between samples) so a break in the
   // lines reads as "no data collected", not a rendering bug.
   const sampleTimes = [...new Set(names.flatMap(n =>
@@ -285,15 +342,135 @@ function renderToday(trends){
   }
   svg += `<text x="2" y="${Y(maxY/1.15)+4}" fill="#9db4c6" font-size="12">${Math.round(maxY/1.15)}</text>`;
   names.forEach((n,i) => {
-    const typ = (typical[n]||[]).filter(r=>r.avg_wait_count!=null);
-    if(typ.length>1)
-      svg += `<path d="${line(typ, r=>r.avg_wait_count)}" fill="none" stroke="${COLORS[i]}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".55"/>`;
     svg += `<path d="${line(today[n], pt=>pt.wait_count)}" fill="none" stroke="${COLORS[i]}" stroke-width="2.6" stroke-linejoin="round"/>`;
   });
   svg += "</svg>";
   el.innerHTML = svg;
   legend.innerHTML = names.map((n,i)=>
     `<span><i style="background:${COLORS[i]}"></i>${esc(n)}</span>`).join("");
+}
+
+function renderWeekly(trends){
+  const el = $("trend-chart"), legend = $("chart-legend"), note = $("chart-note");
+  const methodNote = $("chart-method-note");
+  $("chart-title").textContent =
+    "Weekly — estimated people at each lift by hour";
+  $("today-weather").style.display = "none";
+  methodNote.textContent =
+    "Thin lines are hourly averages during lift hours (Mountain Time); bold lines and dots are each day's average of those hourly values, so collection cadence does not weight one part of the day more heavily. Open lifts only; history before status tracking is approximate.";
+  const weekly = trends.weekly_hourly_by_lift || {};
+  const dates = [...new Set(Object.values(weekly).flat()
+    .map(r => r.date).filter(Boolean))].sort();
+  if(!dates.length){
+    el.innerHTML = "<p class='sub'>Weekly data will appear after the next snapshot export.</p>";
+    legend.innerHTML = "";
+    note.textContent = "";
+    return;
+  }
+
+  // Rank lifts by their daily averages, derived from the hourly
+  // points. Prefer lifts with more than one day of data so a single
+  // busy partial day does not displace a consistently busy lift.
+  const dailyByLift = {};
+  const ranked = Object.entries(weekly).map(([name, rows]) => {
+    const byDate = {};
+    rows.filter(r => r.date && r.avg_wait_count != null).forEach(r => {
+      (byDate[r.date] ||= []).push(r.avg_wait_count);
+    });
+    const daily = Object.fromEntries(Object.entries(byDate).map(
+      ([date, vals]) => [date, vals.reduce((a,b)=>a+b,0) / vals.length]));
+    dailyByLift[name] = daily;
+    const vals = Object.values(daily);
+    return {
+      name,
+      days: vals.length,
+      average: vals.length ? vals.reduce((a,b)=>a+b,0) / vals.length : -1,
+    };
+  }).filter(r => r.days).sort((a,b) => b.average - a.average);
+  const multiDay = ranked.filter(r => r.days > 1);
+  const names = (multiDay.length >= 5 ? multiDay : ranked)
+    .slice(0,5).map(r => r.name);
+  const todayDate = trends.today_date || dates[dates.length-1];
+  note.textContent =
+    `Showing the ${names.length} busiest lift${names.length===1?"":"s"} over the last 7 days (chart capped at 5). Thin lines show each hour; bold dots show the daily average.` +
+    (dates.includes(todayDate) ? " Today is partial until lifts close." : "");
+
+  const W=820,H=300,padL=38,padR=18,padT=12,padB=44;
+  const plotW = W-padL-padR;
+  let maxY=5;
+  names.forEach(n => (weekly[n]||[]).forEach(pt => {
+    if(pt.avg_wait_count!=null) maxY=Math.max(maxY,pt.avg_wait_count);
+  }));
+  maxY *= 1.15;
+  const dayIndex = Object.fromEntries(dates.map((date,i) => [date,i]));
+  // Each date gets an equal band; the hour positions the point within
+  // that day, from the 8am bucket at the left edge to 4pm at the right.
+  const XHour = (date, hour) => padL + plotW *
+    (dayIndex[date] + (hour + 0.5 - 8.5) / 8) / dates.length;
+  const XDay = (index) => padL + plotW * (index + 0.5) / dates.length;
+  const Y = v => H-padB - (H-padT-padB) * v/maxY;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly estimated people at top lifts over the last seven days, with daily averages">`;
+  dates.forEach((date,i) => {
+    const left = padL + plotW * i / dates.length;
+    const weekday = formatDateOnly(date, {weekday:"short"});
+    const monthDay = formatDateOnly(date, {month:"numeric", day:"numeric"});
+    svg += `<line x1="${left}" y1="${padT}" x2="${left}" y2="${H-padB}" stroke="#1e3a52" stroke-width="1"/>`
+      + `<text x="${XDay(i)}" y="${H-24}" fill="#9db4c6" font-size="12" text-anchor="middle">${esc(weekday)}</text>`
+      + `<text x="${XDay(i)}" y="${H-8}" fill="#9db4c6" font-size="12" text-anchor="middle">${esc(monthDay)}</text>`;
+  });
+  svg += `<line x1="${W-padR}" y1="${padT}" x2="${W-padR}" y2="${H-padB}" stroke="#1e3a52" stroke-width="1"/>`;
+  svg += `<text x="2" y="${Y(maxY/1.15)+4}" fill="#9db4c6" font-size="12">${Math.round(maxY/1.15)}</text>`;
+
+  // Hourly detail first, then the bold daily-average trend on top.
+  names.forEach((n,i) => {
+    const rows = (weekly[n]||[])
+      .filter(r => r.date && r.hour != null && r.avg_wait_count != null)
+      .sort((a,b) => a.date.localeCompare(b.date) || a.hour-b.hour);
+    let d = "", prev = null;
+    rows.forEach(pt => {
+      const connected = prev && prev.date === pt.date && pt.hour-prev.hour <= 1;
+      d += (connected ? "L" : "M")
+        + XHour(pt.date, pt.hour).toFixed(1) + "," + Y(pt.avg_wait_count).toFixed(1) + " ";
+      prev = pt;
+    });
+    if(d)
+      svg += `<path d="${d}" fill="none" stroke="${COLORS[i]}" stroke-width="1.6" stroke-linejoin="round" opacity=".42"/>`;
+    rows.forEach(pt => {
+      const label = `${n}, ${formatDateOnly(pt.date, {weekday:"long", month:"short", day:"numeric"})} ${hourLabel(pt.hour)} hour: average ~${pt.avg_wait_count.toFixed(1)} people` +
+        (pt.peak_wait_count != null ? `, peak ~${pt.peak_wait_count}` : "");
+      svg += `<circle cx="${XHour(pt.date, pt.hour).toFixed(1)}" cy="${Y(pt.avg_wait_count).toFixed(1)}" r="2" fill="${COLORS[i]}" opacity=".55"><title>${esc(label)}</title></circle>`;
+    });
+  });
+  names.forEach((n,i) => {
+    const daily = dailyByLift[n] || {};
+    let d = "", prevIndex = null;
+    dates.forEach((date,index) => {
+      const value = daily[date];
+      if(value == null) return;
+      d += (prevIndex == null || index-prevIndex > 1 ? "M" : "L")
+        + XDay(index).toFixed(1) + "," + Y(value).toFixed(1) + " ";
+      prevIndex = index;
+    });
+    if(d)
+      svg += `<path d="${d}" fill="none" stroke="${COLORS[i]}" stroke-width="2.8" stroke-linejoin="round"/>`;
+    dates.forEach((date,index) => {
+      const value = daily[date];
+      if(value == null) return;
+      const label = `${n}, ${formatDateOnly(date, {weekday:"long", month:"short", day:"numeric"})}: daily average ~${value.toFixed(1)} people`;
+      svg += `<circle cx="${XDay(index).toFixed(1)}" cy="${Y(value).toFixed(1)}" r="3.6" fill="${COLORS[i]}"><title>${esc(label)}</title></circle>`;
+    });
+  });
+  svg += "</svg>";
+  el.innerHTML = svg;
+  legend.innerHTML = names.map((n,i)=>
+    `<span><i style="background:${COLORS[i]}"></i>${esc(n)}</span>`).join("");
+}
+
+function renderChart(trends){
+  latestTrends = trends;
+  $("chart-view").value = chartView;
+  if(chartView === "weekly") renderWeekly(trends);
+  else renderDaily(trends);
 }
 
 function renderHeatmap(trends){
@@ -464,7 +641,7 @@ async function load(){
     const trends = data.trends || {};
     renderWeather(data.weather);
     renderInsights(trends, meta);
-    renderToday(trends);
+    renderChart(trends);
     renderHeatmap(trends);
     renderSummary(trends);
     renderLifts(data.lifts || []);
@@ -473,6 +650,10 @@ async function load(){
     $("active-lifts").innerHTML = `<p class="error">Could not load data.json (${esc(err.message)}).</p>`;
   }
 }
+$("chart-view").addEventListener("change", (event) => {
+  chartView = event.target.value === "weekly" ? "weekly" : "daily";
+  if(latestTrends) renderChart(latestTrends);
+});
 load();
 setInterval(load, 5 * 60 * 1000);
 </script>

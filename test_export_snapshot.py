@@ -129,11 +129,16 @@ class BuildTrendsTest(unittest.TestCase):
 
         trends = build_trends(
             {
+                "today_date": date(2026, 12, 29),
+                "comparison_date": date(2026, 12, 22),
                 "today": [
                     ("Carpenter Express", datetime(2026, 12, 12, 9, 15), 40, 0.99),
                     ("Carpenter Express", datetime(2026, 12, 12, 9, 30), 22, 0.99),
                 ],
-                "typical": [("Carpenter Express", 9, 18.5, 0.8, 12)],
+                "weekly_hourly": [
+                    ("Carpenter Express", date(2026, 12, 28), 10, 31.5, 74, 4),
+                    ("Carpenter Express", date(2026, 12, 29), 11, 40.0, 90, 4),
+                ],
                 "heatmap": [(date(2026, 12, 12), 9, 11.2, 36)],
                 "summary": [
                     (
@@ -151,8 +156,26 @@ class BuildTrendsTest(unittest.TestCase):
             trends["today_by_lift"]["Carpenter Express"][0],
             {"time": "09:15", "wait_count": 40, "percentage": 0.99},
         )
+        self.assertEqual(trends["today_date"], "2026-12-29")
+        self.assertEqual(trends["comparison_date"], "2026-12-22")
         self.assertEqual(
-            trends["typical_by_lift"]["Carpenter Express"][0]["hour"], 9
+            trends["weekly_hourly_by_lift"]["Carpenter Express"],
+            [
+                {
+                    "date": "2026-12-28",
+                    "hour": 10,
+                    "avg_wait_count": 31.5,
+                    "peak_wait_count": 74,
+                    "samples": 4,
+                },
+                {
+                    "date": "2026-12-29",
+                    "hour": 11,
+                    "avg_wait_count": 40.0,
+                    "peak_wait_count": 90,
+                    "samples": 4,
+                },
+            ],
         )
         self.assertEqual(trends["heatmap_14d"][0]["date"], "2026-12-12")
         summary = trends["lift_summary_today"][0]
@@ -162,7 +185,21 @@ class BuildTrendsTest(unittest.TestCase):
     def test_empty_trends(self):
         trends = build_trends({})
         self.assertEqual(trends["today_by_lift"], {})
+        self.assertEqual(trends["weekly_hourly_by_lift"], {})
+        self.assertIsNone(trends["today_date"])
+        self.assertIsNone(trends["comparison_date"])
         self.assertEqual(trends["heatmap_14d"], [])
+
+    def test_weekly_hourly_sql_window(self):
+        weekly = " ".join(export_snapshot.WEEKLY_HOURLY_SQL.split())
+        self.assertIn(
+            "local_ts::date > ((NOW() AT TIME ZONE 'America/Denver')::date - 7)",
+            weekly,
+        )
+        self.assertIn(
+            "local_ts::date <= (NOW() AT TIME ZONE 'America/Denver')::date",
+            weekly,
+        )
 
 
 def sample_weather_payload():

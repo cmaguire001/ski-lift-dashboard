@@ -417,22 +417,26 @@ def today_series_to_dict(rows):
     return series
 
 
-def typical_profile_to_dict(rows):
-    """rows: (lift_name, hour_local, avg_wait, avg_pct, samples).
 
-    Returns {lift: [{hour, avg_wait_count, avg_percentage, samples}]}.
+def weekly_hourly_series_to_dict(rows):
+    """rows: (lift_name, local_date, hour_local, avg_wait, peak_wait,
+    samples).
+
+    Returns {lift: [{date, hour, avg_wait_count, peak_wait_count,
+    samples}]} in date/hour order for the trailing seven days.
     """
-    profile = {}
-    for lift_name, hour, avg_wait, avg_pct, samples in rows:
-        profile.setdefault(lift_name, []).append(
+    series = {}
+    for lift_name, local_date, hour, avg_wait, peak_wait, samples in rows:
+        series.setdefault(lift_name, []).append(
             {
+                "date": local_date.isoformat() if local_date else None,
                 "hour": _int(hour),
                 "avg_wait_count": _num(avg_wait),
-                "avg_percentage": _num(avg_pct),
+                "peak_wait_count": _int(peak_wait),
                 "samples": _int(samples),
             }
         )
-    return profile
+    return series
 
 
 def heatmap_row_to_dict(row):
@@ -519,11 +523,20 @@ def build_trends(trend_rows):
     Mountain), and lifts known open; pre-status history (status NULL)
     is included and flagged via meta in the UI as approximate.
     """
+    today_date = trend_rows.get("today_date")
+    comparison_date = trend_rows.get("comparison_date")
     return {
         "timezone": "America/Denver",
+        "today_date": today_date.isoformat() if today_date else None,
+        # The comparison baseline is the same weekday one week ago
+        # (for example, this Tuesday is compared with last Tuesday),
+        # not an average across unlike weekdays.
+        "comparison_date": (
+            comparison_date.isoformat() if comparison_date else None
+        ),
         "today_by_lift": today_series_to_dict(trend_rows.get("today", [])),
-        "typical_by_lift": typical_profile_to_dict(
-            trend_rows.get("typical", [])
+        "weekly_hourly_by_lift": weekly_hourly_series_to_dict(
+            trend_rows.get("weekly_hourly", [])
         ),
         "heatmap_14d": [
             heatmap_row_to_dict(r) for r in trend_rows.get("heatmap", [])
@@ -601,18 +614,31 @@ WHERE local_ts::date = (NOW() AT TIME ZONE 'America/Denver')::date
 ORDER BY lift_name, local_ts
 """
 
-TYPICAL_SQL = _TREND_BASE + """
+TREND_DATES_SQL = """
+SELECT
+    (NOW() AT TIME ZONE 'America/Denver')::date AS today_date,
+    ((NOW() AT TIME ZONE 'America/Denver')::date - 7) AS comparison_date
+"""
+
+
+# Trailing seven calendar days including today, at hourly granularity.
+# The page derives each lift's daily average from these hourly values,
+# so collection cadence does not weight one part of a day more heavily.
+WEEKLY_HOURLY_SQL = _TREND_BASE + """
 SELECT
     lift_name,
+    local_ts::date AS local_date,
     EXTRACT(HOUR FROM local_ts)::int AS hour_local,
     AVG(wait_count) AS avg_wait_count,
-    AVG(percentage) AS avg_percentage,
+    MAX(wait_count) AS peak_wait_count,
     COUNT(*) AS samples
 FROM base
-WHERE local_ts >= (NOW() AT TIME ZONE 'America/Denver') - INTERVAL '28 days'
-  AND local_ts::date < (NOW() AT TIME ZONE 'America/Denver')::date
-GROUP BY lift_name, hour_local
-ORDER BY lift_name, hour_local
+WHERE local_ts::date >
+      ((NOW() AT TIME ZONE 'America/Denver')::date - 7)
+  AND local_ts::date <=
+      (NOW() AT TIME ZONE 'America/Denver')::date
+GROUP BY lift_name, local_date, hour_local
+ORDER BY lift_name, local_date, hour_local
 """
 
 HEATMAP_SQL = _TREND_BASE + """
@@ -663,9 +689,12 @@ def fetch_snapshot(conn):
 
         hourly = run(HOURLY_7D_SQL)
         busiest = run(BUSIEST_SQL)
+        today_date, comparison_date = run(TREND_DATES_SQL)[0]
         trend_rows = {
+            "today_date": today_date,
+            "comparison_date": comparison_date,
             "today": run(TODAY_SQL),
-            "typical": run(TYPICAL_SQL),
+            "weekly_hourly": run(WEEKLY_HOURLY_SQL),
             "heatmap": run(HEATMAP_SQL),
             "summary": run(SUMMARY_SQL),
         }

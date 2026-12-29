@@ -18,10 +18,12 @@ Occuspace API ──► private collector repo (GitHub Actions, ~every 15 min)
 
 - `index.html` — single-file static dashboard, no build step. Fetches
   `data.json` and leads with trends: insight cards (busiest lift, peak
-  hour, today vs typical), today's per-lift curve against a typical
-  day, a 14-day day×hour heatmap, lift peaks, then current open lifts
-  with Deer Valley's wait buckets and closed / sensor-offline lifts
-  collapsed.
+  hour, today vs the same weekday last week), a Daily/Weekly graph
+  dropdown (Daily by default; Weekly shows hourly lines plus a bold
+  daily-average trend for the trailing seven days), a 14-day day×hour
+  heatmap, lift peaks, then
+  current open lifts with Deer Valley's wait buckets and closed /
+  sensor-offline lifts collapsed.
 - `collect_lift_data.py` records MtnPowder open/closed status with
   each snapshot (status column added idempotently), so trend
   aggregates can exclude closed-but-reporting lifts. Trend queries
