@@ -1,8 +1,8 @@
 {
   "meta": {
     "resort": "Deer Valley",
-    "generated_at": "2026-12-31T21:23:27Z",
-    "latest_data_at": "2026-12-31T21:23:22.361000Z",
+    "generated_at": "2026-12-31T21:38:35Z",
+    "latest_data_at": "2026-12-31T21:38:29.395000Z",
     "timezone_assumption": "lift_wait_times.timestamp is naive; treated as UTC",
     "active_lift_count": 9,
     "reporting_lift_count": 9,
@@ -17,49 +17,49 @@
       "name": "Carpenter Express",
       "base_name": "Carpenter Express",
       "variant": null,
-      "wait_count": 63,
+      "wait_count": 35,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Quincy Express",
       "base_name": "Quincy Express",
       "variant": null,
-      "wait_count": 77,
+      "wait_count": 94,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Ruby Express",
       "base_name": "Ruby Express",
       "variant": null,
-      "wait_count": 67,
+      "wait_count": 83,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Sterling Express",
       "base_name": "Sterling Express",
       "variant": null,
-      "wait_count": 63,
+      "wait_count": 58,
       "percentage": 0.99,
       "is_active": true,
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Silver Lake Express",
@@ -71,11 +71,23 @@
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Mountaineer Express",
       "base_name": "Mountaineer Express",
+      "variant": null,
+      "wait_count": 12,
+      "percentage": 0.6,
+      "is_active": true,
+      "sensor_reporting": true,
+      "status": "Open",
+      "wait_bucket": "0 - 3 Minutes",
+      "timestamp": "2026-12-31T21:38:29.395000Z"
+    },
+    {
+      "name": "Sultan Express",
+      "base_name": "Sultan Express",
       "variant": null,
       "wait_count": 8,
       "percentage": 0.4,
@@ -83,19 +95,7 @@
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
-    },
-    {
-      "name": "Sultan Express",
-      "base_name": "Sultan Express",
-      "variant": null,
-      "wait_count": 1,
-      "percentage": 0.05,
-      "is_active": true,
-      "sensor_reporting": true,
-      "status": "Open",
-      "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Jordanelle Express Gondola",
@@ -107,7 +107,7 @@
       "sensor_reporting": true,
       "status": "Open",
       "wait_bucket": "0 - 3 Minutes",
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Wasatch Express",
@@ -119,7 +119,7 @@
       "sensor_reporting": true,
       "status": "Mechanical Hold",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Aurora",
@@ -131,7 +131,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Carpenter Express - Hub3",
@@ -143,7 +143,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Crown Point",
@@ -155,7 +155,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Crown Point - Hub3",
@@ -167,7 +167,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "East Village Gondola",
@@ -179,7 +179,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Empire Express",
@@ -191,7 +191,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Empire Express - Hub3",
@@ -203,7 +203,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Galena Express",
@@ -215,7 +215,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Homestake - Summer",
@@ -227,7 +227,7 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Homestake Express",
@@ -239,7 +239,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Homestake Express Winter - Hub3",
@@ -251,7 +251,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Hoodoo Express",
@@ -275,7 +275,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Judge",
@@ -287,7 +287,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Judge - Hub3",
@@ -299,7 +299,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Keetley Express",
@@ -311,7 +311,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Lady Morgan Express",
@@ -323,7 +323,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Lady Morgan Express - Hub3",
@@ -335,7 +335,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Mountaineer Express - Hub3",
@@ -347,7 +347,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Neptune Express",
@@ -359,7 +359,7 @@
       "sensor_reporting": false,
       "status": "Closed",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Northside Express",
@@ -371,7 +371,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Northside Express - Hub3",
@@ -383,7 +383,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Pinyon Express",
@@ -395,7 +395,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Pioche Express",
@@ -407,7 +407,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Quincy Express - Hub3",
@@ -419,7 +419,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Red Cloud",
@@ -431,7 +431,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Revelator Express",
@@ -443,7 +443,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Ruby Express - Hub3",
@@ -455,7 +455,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Silver Lake Express - Summer",
@@ -467,7 +467,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Silver Lake Express Winter - Hub3",
@@ -479,7 +479,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Silver Strike Express",
@@ -491,7 +491,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Silver Strike Express - Hub3",
@@ -503,7 +503,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Sterling Express - Summer",
@@ -515,7 +515,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Sterling Express Winter - Hub3",
@@ -527,7 +527,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Sultan Express - Hub3",
@@ -539,7 +539,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Viking",
@@ -551,7 +551,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Vulcan Express",
@@ -563,7 +563,7 @@
       "sensor_reporting": false,
       "status": "Open",
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     },
     {
       "name": "Wasatch Expresss - Hub3",
@@ -575,15 +575,15 @@
       "sensor_reporting": false,
       "status": null,
       "wait_bucket": null,
-      "timestamp": "2026-12-31T21:23:22.361000Z"
+      "timestamp": "2026-12-31T21:38:29.395000Z"
     }
   ],
   "trend_7d_hourly": [
     {
       "hour": "2026-12-24T14:00:00",
-      "avg_percentage": 0.6433333333333333,
-      "avg_wait_count": 30.181818181818183,
-      "samples": 33
+      "avg_percentage": 0.6536363636363637,
+      "avg_wait_count": 28.818181818181817,
+      "samples": 22
     },
     {
       "hour": "2026-12-24T15:00:00",
@@ -959,9 +959,9 @@
     },
     {
       "hour": "2026-12-31T14:00:00",
-      "avg_percentage": 0.6625,
-      "avg_wait_count": 36.625,
-      "samples": 16
+      "avg_percentage": 0.67375,
+      "avg_wait_count": 36.958333333333336,
+      "samples": 24
     }
   ],
   "busiest_hours": [
@@ -996,9 +996,9 @@
     {
       "hour_local": 14,
       "hour_utc": 14,
-      "avg_percentage": 0.5991338582677166,
-      "avg_wait_count": 26.014173228346458,
-      "samples": 635
+      "avg_percentage": 0.6003421461897356,
+      "avg_wait_count": 26.158631415241057,
+      "samples": 643
     },
     {
       "hour_local": 9,
@@ -1159,6 +1159,11 @@
           "time": "14:23",
           "wait_count": 63,
           "percentage": 0.99
+        },
+        {
+          "time": "14:38",
+          "wait_count": 35,
+          "percentage": 0.99
         }
       ],
       "Jordanelle Express Gondola": [
@@ -1284,6 +1289,11 @@
         },
         {
           "time": "14:23",
+          "wait_count": 0,
+          "percentage": 0.0
+        },
+        {
+          "time": "14:38",
           "wait_count": 0,
           "percentage": 0.0
         }
@@ -1413,6 +1423,11 @@
           "time": "14:23",
           "wait_count": 8,
           "percentage": 0.4
+        },
+        {
+          "time": "14:38",
+          "wait_count": 12,
+          "percentage": 0.6
         }
       ],
       "Quincy Express": [
@@ -1539,6 +1554,11 @@
         {
           "time": "14:23",
           "wait_count": 77,
+          "percentage": 0.99
+        },
+        {
+          "time": "14:38",
+          "wait_count": 94,
           "percentage": 0.99
         }
       ],
@@ -1667,6 +1687,11 @@
           "time": "14:23",
           "wait_count": 67,
           "percentage": 0.99
+        },
+        {
+          "time": "14:38",
+          "wait_count": 83,
+          "percentage": 0.99
         }
       ],
       "Silver Lake Express": [
@@ -1792,6 +1817,11 @@
         },
         {
           "time": "14:23",
+          "wait_count": 11,
+          "percentage": 0.61
+        },
+        {
+          "time": "14:38",
           "wait_count": 11,
           "percentage": 0.61
         }
@@ -1921,6 +1951,11 @@
           "time": "14:23",
           "wait_count": 63,
           "percentage": 0.99
+        },
+        {
+          "time": "14:38",
+          "wait_count": 58,
+          "percentage": 0.99
         }
       ],
       "Sultan Express": [
@@ -2043,6 +2078,11 @@
           "time": "14:23",
           "wait_count": 1,
           "percentage": 0.05
+        },
+        {
+          "time": "14:38",
+          "wait_count": 8,
+          "percentage": 0.4
         }
       ],
       "Wasatch Express": [
@@ -2529,9 +2569,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 56.5,
+          "avg_wait_count": 49.333333333333336,
           "peak_wait_count": 63,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Crown Point": [
@@ -3258,7 +3298,7 @@
           "hour": 14,
           "avg_wait_count": 0.0,
           "peak_wait_count": 0,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Mountaineer Express": [
@@ -3671,9 +3711,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 10.0,
+          "avg_wait_count": 10.666666666666666,
           "peak_wait_count": 12,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Quincy Express": [
@@ -4044,9 +4084,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 79.0,
-          "peak_wait_count": 81,
-          "samples": 2
+          "avg_wait_count": 84.0,
+          "peak_wait_count": 94,
+          "samples": 3
         }
       ],
       "Ruby Express": [
@@ -4417,9 +4457,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 75.0,
+          "avg_wait_count": 77.66666666666667,
           "peak_wait_count": 83,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Silver Lake Express": [
@@ -4846,9 +4886,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 12.0,
+          "avg_wait_count": 11.666666666666666,
           "peak_wait_count": 13,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Sterling Express": [
@@ -5205,9 +5245,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 57.0,
+          "avg_wait_count": 57.333333333333336,
           "peak_wait_count": 63,
-          "samples": 2
+          "samples": 3
         }
       ],
       "Sultan Express": [
@@ -5578,9 +5618,9 @@
         {
           "date": "2026-12-31",
           "hour": 14,
-          "avg_wait_count": 3.5,
-          "peak_wait_count": 6,
-          "samples": 2
+          "avg_wait_count": 5.0,
+          "peak_wait_count": 8,
+          "samples": 3
         }
       ],
       "Wasatch Express": [
@@ -5947,8 +5987,8 @@
       {
         "date": "2026-12-17",
         "hour": 14,
-        "avg_wait_count": 11.0,
-        "samples": 15
+        "avg_wait_count": 8.6,
+        "samples": 10
       },
       {
         "date": "2026-12-17",
@@ -6703,8 +6743,8 @@
       {
         "date": "2026-12-31",
         "hour": 14,
-        "avg_wait_count": 36.625,
-        "samples": 16
+        "avg_wait_count": 36.958333333333336,
+        "samples": 24
       }
     ],
     "lift_summary_today": [
@@ -6712,64 +6752,64 @@
         "name": "Carpenter Express",
         "peak_wait_count": 187,
         "peak_time": "09:37",
-        "avg_wait_count": 92.12,
-        "samples": 25,
+        "avg_wait_count": 89.92307692307692,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Quincy Express",
         "peak_wait_count": 141,
         "peak_time": "10:53",
-        "avg_wait_count": 107.6,
-        "samples": 25,
+        "avg_wait_count": 107.07692307692308,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Ruby Express",
         "peak_wait_count": 117,
         "peak_time": "12:08",
-        "avg_wait_count": 71.0,
-        "samples": 25,
+        "avg_wait_count": 71.46153846153847,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Sterling Express",
         "peak_wait_count": 87,
         "peak_time": "10:38",
-        "avg_wait_count": 69.72,
-        "samples": 25,
+        "avg_wait_count": 69.26923076923077,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Silver Lake Express",
         "peak_wait_count": 30,
-        "peak_time": "09:52",
-        "avg_wait_count": 15.96,
-        "samples": 25,
+        "peak_time": "09:37",
+        "avg_wait_count": 15.76923076923077,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Mountaineer Express",
         "peak_wait_count": 26,
         "peak_time": "10:38",
-        "avg_wait_count": 15.0,
-        "samples": 25,
+        "avg_wait_count": 14.884615384615385,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Sultan Express",
         "peak_wait_count": 24,
         "peak_time": "12:23",
-        "avg_wait_count": 6.083333333333333,
-        "samples": 24,
+        "avg_wait_count": 6.16,
+        "samples": 25,
         "share_wait_4plus": 0.0
       },
       {
         "name": "Jordanelle Express Gondola",
         "peak_wait_count": 20,
         "peak_time": "10:23",
-        "avg_wait_count": 6.12,
-        "samples": 25,
+        "avg_wait_count": 5.884615384615385,
+        "samples": 26,
         "share_wait_4plus": 0.0
       },
       {
@@ -6791,23 +6831,23 @@
     "elevation_m": 2203.0,
     "elevation_ft": 7228,
     "timezone": "America/Denver",
-    "current_time_local": "2026-12-31T14:15",
+    "current_time_local": "2026-12-31T14:30",
     "current": {
-      "temp_f": 34.5,
-      "feels_like_f": 22.3,
+      "temp_f": 34.9,
+      "feels_like_f": 22.1,
       "weather_code": 61,
       "condition": "Light rain",
       "is_day": true,
-      "wind_mph": 19.7,
-      "gust_mph": 32.2,
+      "wind_mph": 21.1,
+      "gust_mph": 30.2,
       "snowfall_in": 0.0
     },
     "today": {
       "date": "2026-12-31",
       "snowfall_so_far_in": 0.63,
-      "snowfall_forecast_in": 2.15,
-      "temp_high_f": 35.0,
-      "temp_low_f": 29.3
+      "snowfall_forecast_in": 1.87,
+      "temp_high_f": 34.9,
+      "temp_low_f": 29.7
     },
     "hourly_today": [
       {
@@ -6917,90 +6957,90 @@
       {
         "time": "13:00",
         "hour": 13,
-        "temp_f": 34.1,
+        "temp_f": 32.7,
         "snowfall_in": 0.0,
         "weather_code": 63,
-        "wind_mph": 22.3
+        "wind_mph": 22.6
       },
       {
         "time": "14:00",
         "hour": 14,
-        "temp_f": 34.2,
+        "temp_f": 34.4,
         "snowfall_in": 0.0,
         "weather_code": 63,
-        "wind_mph": 21.4
+        "wind_mph": 20.1
       },
       {
         "time": "15:00",
         "hour": 15,
-        "temp_f": 34.4,
-        "snowfall_in": 0.0,
-        "weather_code": 63,
-        "wind_mph": 20.8
-      },
-      {
-        "time": "16:00",
-        "hour": 16,
-        "temp_f": 33.2,
-        "snowfall_in": 0.0,
-        "weather_code": 55,
-        "wind_mph": 20.8
-      },
-      {
-        "time": "17:00",
-        "hour": 17,
-        "temp_f": 32.2,
+        "temp_f": 34.8,
         "snowfall_in": 0.0,
         "weather_code": 61,
         "wind_mph": 18.6
       },
       {
+        "time": "16:00",
+        "hour": 16,
+        "temp_f": 33.8,
+        "snowfall_in": 0.0,
+        "weather_code": 61,
+        "wind_mph": 20.6
+      },
+      {
+        "time": "17:00",
+        "hour": 17,
+        "temp_f": 32.5,
+        "snowfall_in": 0.0,
+        "weather_code": 61,
+        "wind_mph": 19.5
+      },
+      {
         "time": "18:00",
         "hour": 18,
-        "temp_f": 31.3,
+        "temp_f": 31.6,
         "snowfall_in": 0.55,
         "weather_code": 75,
-        "wind_mph": 21.5
+        "wind_mph": 20.2
       },
       {
         "time": "19:00",
         "hour": 19,
-        "temp_f": 30.7,
-        "snowfall_in": 0.22,
-        "weather_code": 73,
-        "wind_mph": 21.8
+        "temp_f": 31.1,
+        "snowfall_in": 0.33,
+        "weather_code": 75,
+        "wind_mph": 21.5
       },
       {
         "time": "20:00",
         "hour": 20,
-        "temp_f": 30.0,
-        "snowfall_in": 0.28,
+        "temp_f": 30.3,
+        "snowfall_in": 0.3,
         "weather_code": 73,
-        "wind_mph": 21.0
+        "wind_mph": 21.3
       },
       {
         "time": "21:00",
         "hour": 21,
-        "temp_f": 30.0,
-        "snowfall_in": 0.0,
-        "weather_code": 3,
+        "temp_f": 29.9,
+        "snowfall_in": 0.06,
+        "weather_code": 71,
         "wind_mph": 19.7
       },
       {
         "time": "22:00",
         "hour": 22,
-        "temp_f": 30.6,
-        "snowfall_in": 0.03,
-        "weather_code": 71,
-        "wind_mph": 24.0
+        "temp_f": 30.5,
+        "snowfall_in": 0.0,
+        "weather_code": 3,
+        "wind_mph": 21.4
       },
       {
         "time": "23:00",
         "hour": 23,
-        "temp_f": 29.8,
-        "snowfall_in": 0.44,
-        "weather_code": 75,
-        "wind_mph": 21.4
+        "temp_f": 31.2,
+        "snowfall_in": 0.0,
+        "weather_code": 3,
+        "wind_mph": 20.5
       }
     ]
   }
